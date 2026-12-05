@@ -1,6 +1,6 @@
 # ADR-002 : multi-concession (multi-tenant)
 
-Statut : **proposé** (2026-12-05). Classe C (RLS).
+Statut : **accepté** le 2026-12-05 par Moussa (« Applique default » : Q2 option A). Classe C (RLS) : chaque migration RLS reste un lot C relu.
 
 ## Contexte
 Moussa veut un système réplicable pour d'autres concessionnaires. Le client pilote a 20-50 véhicules et 5-10 employés ; une cible de 50 concessions reste un petit volume pour Postgres.

@@ -1,6 +1,6 @@
 # ADR-003 : Postgres local (Docker) puis Supabase
 
-Statut : **proposé** (2026-12-05).
+Statut : **accepté** le 2026-12-05 par Moussa (conséquence de Q1 option A, « Applique default »).
 
 ## Contexte
 Développement sur le Docker Postgres de Moussa ; production sur Supabase. La veille web signale que la RLS et les rôles ne se migrent pas correctement par un simple `pg_dump` : il faut des migrations versionnées, pas une copie de base.

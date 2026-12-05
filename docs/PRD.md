@@ -143,7 +143,7 @@ Le détail par module (M0 à M15) est dans le CDC v2 §3, les règles de gestion
 
 ## 10. Hypothèses et dépendances
 
-| Hypothèse / dépendance | Si elle tombe |
+| Hypothèse / dépendance (Q1-Q5 : défauts adoptés le 2026-12-05) | Si elle tombe |
 |---|---|
 | Pile A : Next.js + Postgres → Supabase + Expo (Q1, ADR-001) | option B Laravel + Filament sur Postgres ; le modèle de données reste valable |
 | Multi-concession dès le schéma (Q2) | sinon refonte coûteuse plus tard |
@@ -159,7 +159,7 @@ Registre complet : `docs/cadrage/RISQUES.md`. Les trois qui pèsent le plus sur 
 
 ## 12. Questions ouvertes (à trancher avec les porteurs)
 
-`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16. Bloquantes pour G2 : Q1 (pile), Q2 (réplicable), Q3 (mobile), Q4 (paiement en ligne), Q5 (identité). Avant M3 : Q8 (conditions de location). Avant M9 : Q14 (régime fiscal, mentions de facture).
+`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16 : **réponses par défaut adoptées par Moussa le 2026-12-05** (DEC-008). Pile A, multi-concession dès la V1, PWA puis app terrain, paiement en ligne en V2, charte provisoire « auto-biz » ; à confirmer avec les porteurs, chaque changement passe par une décision datée. Avant M3 : Q8 (conditions de location). Avant M9 : Q14 (régime fiscal, mentions de facture).
 
 ## 13. Jalons
 

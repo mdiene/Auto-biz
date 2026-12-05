@@ -2,6 +2,8 @@
 
 Chaque question a une réponse par défaut, appliquée si rien n'est dit avant la porte indiquée. Répondre en une ligne : « Q1 : A ; Q2 : défaut ».
 
+**Décision de Moussa du 2026-12-05 : « Applique default ». Les réponses par défaut de Q1 à Q16 sont adoptées.** Elles restent révisables avec les porteurs ; un changement passe par une nouvelle décision datée. Q9 et Q14 (classe C) : le défaut ne fixe aucun chiffre ; les taux restent « à confirmer » dans `parametres_legaux`.
+
 ## Bloquantes pour G1-G2 (à trancher avec les porteurs)
 
 | # | Question | Options | Défaut | Porte |

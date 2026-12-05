@@ -1,6 +1,6 @@
 # ADR-001 : pile technique
 
-Statut : **proposé** (2026-12-05). Décision : Moussa avec les porteurs (Q1). À réviser après l'essai de pile (G1).
+Statut : **accepté** le 2026-12-05 par Moussa (« Applique default » : Q1 option A). Révisable si l'essai de pile web et mobile (EP-05, EP-06, EP-08) échoue.
 
 ## Contexte
 Le CDC v1.0 envisage Laravel 12 / PHP 8.2 / MySQL / Blade / Bootstrap 5, sans application mobile. Les besoins de Moussa : site public de dernière génération avec motion design, back-office, application mobile moderne, Postgres local puis Supabase, produit réplicable. Versions vues par la veille web du 2026-12-05 (à revérifier à l'essai) : Next.js 16.x, Laravel 13, Filament v4, Expo SDK 55, Flutter 3.x.
