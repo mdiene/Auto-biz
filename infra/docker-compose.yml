@@ -1,0 +1,28 @@
+# Postgres local d'auto-biz (développement uniquement).
+# Écoute sur 127.0.0.1 seulement : toute ouverture réseau exige d'abord un ADR d'authentification.
+# Le mot de passe local vient de infra/.env (non suivi, voir infra/.env.example).
+name: autobiz
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: autobiz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: autobiz
+      POSTGRES_USER: autobiz
+      POSTGRES_PASSWORD: ${AUTOBIZ_PG_PASSWORD:?Definir AUTOBIZ_PG_PASSWORD dans infra/.env}
+      TZ: Africa/Dakar
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - autobiz_pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autobiz -d autobiz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  autobiz_pgdata:

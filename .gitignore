@@ -1,0 +1,24 @@
+# Secrets et environnements
+.env
+.env.*
+!.env.example
+infra/.env
+
+# Dépendances et builds
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+.expo/
+vendor/
+
+# Essais jetables (porte G1)
+essais/
+
+# Outils locaux
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
+.claude/HANDOFF*.md

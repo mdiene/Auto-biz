@@ -1,0 +1,29 @@
+# Tableau de bord : auto-biz
+
+Mis à jour : 2026-12-05 (session de cadrage initiale).
+
+## État
+- Porte courante : **G0-G1** (recherche, benchmark). Aucun code produit.
+- Trousse Tabax : non installée (conteneur cloud sans PowerShell ni `C:\IT-Mozaic`). À faire par Moussa sur son poste.
+
+## Fait
+- [x] Lecture et analyse du CDC v1.0 (17 pages, 12 modules) → `docs/cadrage/00_ETAPE0_BRIEF.md`
+- [x] CDC renforcé v2.0 (brouillon) → `docs/cadrage/CDC_v2_renforce.md`
+- [x] Planning et lots `ROAD-` (brouillon) → `docs/cadrage/ROADMAP.md`
+- [x] Décisions et ADR proposés → `docs/cadrage/DECISIONS.md`, `docs/adr/`
+- [x] Risques → `docs/cadrage/RISQUES.md`
+- [x] Bëkk-néeg : fiches de benchmark BK-001 à BK-006 et leurs prompts (Claude, NotebookLM, Gemini, Perplexity)
+- [x] Veille web préliminaire → `jaraaf/auto-biz/bekneeg/benchmarks/BK-001_veille-web-preliminaire.md`
+- [x] Protocole d'essai de pile → `docs/cadrage/ESSAI_DE_PILE.md` ; Postgres local → `infra/docker-compose.yml`
+- [x] Maquette v0 du site public → `maquettes/site-public/index.html`
+
+## À faire (Moussa)
+1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.
+2. Répondre aux questions Q1 à Q5 de `docs/QUESTIONS_PROPRIETAIRE.md` (avec les porteurs).
+3. Lancer les prompts de `jaraaf/auto-biz/bekneeg/prompts/` dans NotebookLM, Gemini, recherche approfondie Claude ; rapporter les résultats.
+4. Sur le poste Windows : `pwsh -File outils\installer-auto-biz.ps1` (déclare le projet dans Jaraaf, copie Bëkk-néeg, installe les agents, init Tabax).
+5. Valider la direction visuelle de la maquette v0 avec les porteurs.
+
+## Prochaines étapes (orchestrateur)
+- Après retour des benchmarks : `benchmarks/BK-00x.md` notés, recommandation, ADR-001 accepté ou modifié.
+- Essai de pile G1 selon le protocole, puis PRD (G2).

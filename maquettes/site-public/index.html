@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auto-biz · Maquette v0 du site public</title>
+<meta name="description" content="Maquette v0 : site public d'un concessionnaire automobile à Dakar (vente, location avec ou sans chauffeur, importation).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a;
+  --rayon:18px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--texte);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3.2rem);margin:.4rem 0 1rem}
+.lead{color:var(--doux);font-size:1.08rem;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;
+  padding:.85rem 1.3rem;border-radius:999px;text-decoration:none;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;box-shadow:0 8px 30px -10px rgba(232,176,75,.6)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(232,176,75,.75)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--texte);border:1px solid var(--ligne)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-wa{background:#167d3f;color:#fff}
+
+/* Navigation */
+header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.nav.solide{background:rgba(11,13,18,.78);backdrop-filter:blur(14px);border-color:var(--ligne)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--sable)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;color:var(--doux);font-weight:500;transition:color .2s}
+.nav ul a:hover{color:var(--texte)}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* Héros */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:120px 0 5rem}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;
+  background:radial-gradient(60% 50% at 70% 45%,rgba(232,176,75,.22),transparent 70%),radial-gradient(40% 40% at 15% 20%,rgba(201,115,59,.18),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sable-2),var(--cuivre));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:1.2rem 0 2rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.scene{position:relative;aspect-ratio:16/10}
+.scene .sol{position:absolute;left:5%;right:5%;bottom:12%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,176,75,.35),transparent);filter:blur(8px)}
+.voiture{position:absolute;inset:auto 0 16% 0;will-change:transform}
+.voiture .reflet{animation:balayage 5s var(--ease) infinite}
+@keyframes balayage{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(760px) skewX(-20deg)}}
+.badge-flottant{position:absolute;background:rgba(18,21,29,.85);border:1px solid var(--ligne);backdrop-filter:blur(8px);border-radius:14px;padding:.7rem .9rem;font-size:.85rem;animation:flotte 6s ease-in-out infinite}
+.badge-flottant b{display:block;color:var(--sable);font-size:1.05rem}
+@keyframes flotte{50%{transform:translateY(-8px)}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1;margin-top:1rem}}
+
+/* Recherche rapide */
+.recherche{margin-top:-3rem;position:relative;z-index:5}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
+.recherche .carte{padding:1rem;display:grid;gap:1rem}
+.onglets{display:flex;gap:.4rem;background:var(--nuit);padding:.3rem;border-radius:999px;width:max-content;max-width:100%;overflow:auto}
+.onglets button{background:none;border:0;color:var(--doux);font:inherit;font-weight:600;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--nuit-3);color:var(--texte)}
+.champs{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:.7rem;align-items:end}
+.champs label{display:grid;gap:.25rem;font-size:.78rem;color:var(--doux)}
+select,input{font:inherit;color:var(--texte);background:var(--nuit);border:1px solid var(--ligne);border-radius:12px;padding:.7rem .8rem;width:100%}
+@media (max-width:860px){.champs{grid-template-columns:1fr 1fr}.champs .btn{grid-column:1/-1;justify-content:center}}
+
+/* Sections */
+section.bloc{padding:clamp(4rem,9vw,7.5rem) 0}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.chiffres div{padding:1.4rem;border-radius:var(--rayon);background:var(--nuit-2);border:1px solid var(--ligne)}
+.chiffres b{display:block;font-size:2.4rem;font-weight:800;color:var(--sable)}
+.chiffres span{color:var(--doux);font-size:.9rem}
+@media (max-width:760px){.chiffres{grid-template-columns:1fr 1fr}}
+
+/* Catalogue */
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem}
+.filtres button{font:inherit;font-weight:600;font-size:.9rem;color:var(--doux);background:var(--nuit-2);border:1px solid var(--ligne);padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:all .25s}
+.filtres button[aria-pressed=true]{background:var(--texte);color:var(--nuit);border-color:var(--texte)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.vehicule{overflow:hidden;transition:transform .45s var(--ease),border-color .3s,opacity .9s var(--ease)}
+.vehicule:hover{transform:translateY(-6px);border-color:#3a4152}
+.vehicule.cache{display:none}
+.vehicule .visuel{aspect-ratio:16/10;display:grid;place-items:center;padding:1.2rem;position:relative}
+.vehicule .visuel svg{width:88%;transition:transform .6s var(--ease)}
+.vehicule:hover .visuel svg{transform:translateX(6px) scale(1.03)}
+.pastille{position:absolute;top:.8rem;left:.8rem;font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;background:rgba(63,191,138,.15);color:var(--vert);border:1px solid rgba(63,191,138,.35)}
+.vehicule .infos{padding:1rem 1.2rem 1.2rem;border-top:1px solid var(--ligne)}
+.vehicule h3{font-size:1.1rem}
+.meta{color:var(--doux);font-size:.85rem;margin:.2rem 0 .8rem}
+.prix{display:flex;justify-content:space-between;align-items:end}
+.prix b{font-size:1.25rem}
+.prix small{color:var(--doux)}
+
+/* Location */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.estimateur{padding:1.6rem;display:grid;gap:1rem}
+.estimateur label{display:grid;gap:.25rem;font-size:.85rem;color:var(--doux)}
+.estimateur .ligne2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.interrupteur{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border:1px solid var(--ligne);border-radius:12px}
+.interrupteur input{width:auto;accent-color:var(--sable);transform:scale(1.4)}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;border-top:1px dashed var(--ligne)}
+.total output{font-size:2rem;font-weight:800;color:var(--sable)}
+.note{font-size:.78rem;color:var(--doux)}
+
+/* Import : frise */
+.frise{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-top:2.5rem;counter-reset:etape;position:relative}
+.frise::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:2px;background:var(--ligne)}
+.frise::after{content:"";position:absolute;top:22px;left:8%;height:2px;width:0;background:linear-gradient(90deg,var(--sable),var(--cuivre));transition:width 2.2s var(--ease)}
+.frise.vu::after{width:51%}
+.frise li{position:relative;text-align:center;font-size:.88rem;color:var(--doux)}
+.frise li::before{counter-increment:etape;content:counter(etape);display:grid;place-items:center;width:44px;height:44px;margin:0 auto .7rem;border-radius:50%;background:var(--nuit-2);border:2px solid var(--ligne);color:var(--texte);font-weight:700;position:relative;z-index:1}
+.frise li.fait::before{background:var(--sable);border-color:var(--sable);color:#1a1206}
+.frise li b{display:block;color:var(--texte)}
+@media (max-width:760px){.frise{grid-template-columns:1fr 1fr 1fr;row-gap:1.6rem}.frise::before,.frise::after{display:none}}
+
+/* Inspection */
+.inspection .scene2{position:relative;padding:2rem}
+.point{position:absolute;width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;background:var(--sable);color:#1a1206;font-weight:800;box-shadow:0 0 0 0 rgba(232,176,75,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(232,176,75,0)}100%{box-shadow:0 0 0 0 rgba(232,176,75,0)}}
+.bulle{margin-top:1rem;min-height:4.5rem;padding:1rem;border-left:3px solid var(--sable);background:var(--nuit);border-radius:0 12px 12px 0}
+.liste-check{list-style:none;display:grid;gap:.6rem;margin-top:1.2rem}
+.liste-check li{display:flex;gap:.6rem;align-items:start}
+.liste-check li::before{content:"✓";color:var(--vert);font-weight:800}
+
+/* Avis, appel, pied */
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.avis blockquote{padding:1.4rem}
+.avis cite{display:block;margin-top:.8rem;color:var(--doux);font-style:normal;font-size:.88rem}
+@media (max-width:860px){.avis{grid-template-columns:1fr}}
+.appel{text-align:center;padding:3.5rem 1.5rem;background:radial-gradient(70% 120% at 50% 0%,rgba(232,176,75,.18),transparent),var(--nuit-2)}
+footer{padding:3rem 0 5rem;color:var(--doux);font-size:.88rem;border-top:1px solid var(--ligne)}
+.wa-flottant{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;box-shadow:0 10px 30px -8px rgba(22,125,63,.7)}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+
+/* Révélations au défilement */
+.revele{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.revele.vu{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .revele{opacity:1;transform:none}
+  .frise::after{width:51%}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="bandeau-maquette" role="note">Maquette v0 · contenus, marques et prix fictifs · direction visuelle à valider</div>
+  <div class="wrap">
+    <a href="#haut" class="logo" aria-label="auto-biz, accueil">auto<span>·</span>biz</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#catalogue">Acheter</a></li>
+        <li><a href="#location">Louer</a></li>
+        <li><a href="#import">Importer</a></li>
+        <li><a href="#inspection">Reprise &amp; inspection</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ghost" href="#espace">Espace client</a>
+  </div>
+</header>
+
+<main id="haut">
+  <section class="hero" aria-labelledby="titre-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow revele">Vente · Location · Importation — Dakar</p>
+        <h1 id="titre-hero" class="revele d1">Votre prochaine voiture, <em>inspectée, garantie, livrée.</em></h1>
+        <p class="lead revele d2">Véhicules neufs et d'occasion contrôlés point par point, location avec ou sans chauffeur, import sur mesure suivi étape par étape. Paiement Wave, Orange Money ou en agence.</p>
+        <div class="hero-actions revele d3">
+          <a class="btn btn-or" href="#catalogue">Voir les véhicules</a>
+          <a class="btn btn-ghost" href="#location">Réserver une location</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="sol"></div>
+        <svg class="voiture" id="voiture-hero" viewBox="0 0 600 220">
+          <defs>
+            <linearGradient id="carrosserie" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1f3f7"/><stop offset="1" stop-color="#8d94a5"/></linearGradient>
+            <linearGradient id="vitre" x1="0" x2="1"><stop offset="0" stop-color="#1b2130"/><stop offset="1" stop-color="#3b465f"/></linearGradient>
+            <clipPath id="clip-corps"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z"/></clipPath>
+          </defs>
+          <path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="url(#carrosserie)"/>
+          <path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="url(#vitre)"/>
+          <path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="url(#vitre)"/>
+          <g clip-path="url(#clip-corps)"><rect class="reflet" x="0" y="40" width="90" height="140" fill="rgba(255,255,255,.35)"/></g>
+          <rect x="520" y="124" width="40" height="8" rx="4" fill="#e8b04b"/>
+          <circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="22" fill="#525a6b"/>
+          <circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="22" fill="#525a6b"/>
+        </svg>
+        <div class="badge-flottant" style="top:8%;left:2%"><b>Inspection</b>publiée sur chaque fiche</div>
+        <div class="badge-flottant" style="top:2%;right:4%;animation-delay:-2s"><b>Wave · OM</b>acompte en ligne</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap recherche">
+    <form class="carte" aria-label="Recherche rapide" onsubmit="event.preventDefault();location.hash='catalogue'">
+      <div class="onglets" role="tablist" aria-label="Type de recherche">
+        <button type="button" role="tab" aria-selected="true">Acheter</button>
+        <button type="button" role="tab" aria-selected="false">Louer</button>
+        <button type="button" role="tab" aria-selected="false">Importer</button>
+      </div>
+      <div class="champs">
+        <label>Marque<select><option>Toutes</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Peugeot</option></select></label>
+        <label>Type<select><option>Tous</option><option>SUV</option><option>Berline</option><option>Pick-up</option></select></label>
+        <label>Budget max<select><option>Sans limite</option><option>10 000 000 FCFA</option><option>20 000 000 FCFA</option><option>35 000 000 FCFA</option></select></label>
+        <label>Boîte<select><option>Indifférent</option><option>Automatique</option><option>Manuelle</option></select></label>
+        <button class="btn btn-or" type="submit">Rechercher</button>
+      </div>
+    </form>
+  </div>
+
+  <section class="bloc" aria-labelledby="titre-confiance">
+    <div class="wrap">
+      <p class="eyebrow revele">Pourquoi nous</p>
+      <h2 id="titre-confiance" class="revele d1">La transparence comme standard.</h2>
+      <div class="chiffres">
+        <div class="revele"><b data-compte="48">48</b><span>véhicules disponibles</span></div>
+        <div class="revele d1"><b data-compte="120">120</b><span>points d'inspection</span></div>
+        <div class="revele d2"><b data-compte="12">12</b><span>mois de garantie (VO)</span></div>
+        <div class="revele d3"><b data-compte="24">24</b><span>h pour une réponse WhatsApp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="catalogue" aria-labelledby="titre-catalogue" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow revele">Catalogue</p>
+      <h2 id="titre-catalogue" class="revele d1">En stock à Dakar</h2>
+      <div class="filtres" role="group" aria-label="Filtrer par type">
+        <button type="button" aria-pressed="true" data-filtre="tous">Tous</button>
+        <button type="button" aria-pressed="false" data-filtre="suv">SUV</button>
+        <button type="button" aria-pressed="false" data-filtre="berline">Berline</button>
+        <button type="button" aria-pressed="false" data-filtre="pickup">Pick-up</button>
+        <button type="button" aria-pressed="false" data-filtre="location">Aussi à louer</button>
+      </div>
+      <p class="sr" aria-live="polite" id="nb-resultats"></p>
+      <div class="grille" id="grille"></div>
+    </div>
+  </section>
+
+  <section class="bloc" id="location" aria-labelledby="titre-location" style="background:var(--nuit-2)">
+    <div class="wrap duo">
+      <div>
+        <p class="eyebrow revele">Location</p>
+        <h2 id="titre-location" class="revele d1">Avec ou sans chauffeur, réservé en deux minutes.</h2>
+        <p class="lead revele d2">Choisissez vos dates d'abord : seuls les véhicules réellement libres sont proposés. Aéroport, mariage, mission à l'intérieur du pays : un chauffeur expérimenté vous est affecté.</p>
+        <ul class="liste-check revele d3">
+          <li>Permis et pièce d'identité envoyés en ligne, contrat signé sur téléphone</li>
+          <li>État des lieux photo au départ et au retour</li>
+          <li>Caution restituée sur Wave ou Orange Money</li>
+        </ul>
+      </div>
+      <form class="carte estimateur revele" id="estimateur" aria-label="Estimation de location">
+        <label>Catégorie
+          <select id="categorie">
+            <option value="35000">Citadine — 35 000 FCFA / jour</option>
+            <option value="55000" selected>Berline — 55 000 FCFA / jour</option>
+            <option value="85000">SUV 7 places — 85 000 FCFA / jour</option>
+            <option value="120000">Prestige — 120 000 FCFA / jour</option>
+          </select>
+        </label>
+        <div class="ligne2">
+          <label>Départ<input type="date" id="depart"></label>
+          <label>Retour<input type="date" id="retour"></label>
+        </div>
+        <div class="interrupteur"><label for="chauffeur" style="color:var(--texte)">Avec chauffeur (+ 20 000 FCFA / jour)</label><input type="checkbox" id="chauffeur"></div>
+        <div class="total"><span><span id="jours">3</span> jour(s)</span><output id="total" aria-live="polite">165 000 FCFA</output></div>
+        <p class="note">Estimation indicative, tarifs fictifs. Hors caution et kilométrage supplémentaire.</p>
+        <button class="btn btn-or" type="button">Demander la réservation</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloc" id="import" aria-labelledby="titre-import">
+    <div class="wrap">
+      <p class="eyebrow revele">Importation sur mesure</p>
+      <h2 id="titre-import" class="revele d1">Votre véhicule, suivi comme un colis.</h2>
+      <p class="lead revele d2">Europe, Dubaï, États-Unis : nous trouvons, contrôlons, expédions et dédouanons. Vous suivez chaque étape depuis votre espace client, coût de revient détaillé à l'appui.</p>
+      <ol class="frise" id="frise">
+        <li class="fait"><b>Commande</b>acompte versé</li>
+        <li class="fait"><b>Achat</b>inspection sur place</li>
+        <li class="fait"><b>Expédition</b>navire et conteneur</li>
+        <li class="fait"><b>Port de Dakar</b>arrivée</li>
+        <li><b>Douane</b>dédouanement</li>
+        <li><b>Livraison</b>immatriculé, remis</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc inspection" id="inspection" aria-labelledby="titre-inspection" style="background:var(--nuit-2)">
+    <div class="wrap duo">
+      <div class="carte scene2 revele" style="background:var(--nuit-3)">
+        <div style="position:relative">
+          <svg viewBox="0 0 600 220" aria-hidden="true">
+            <path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="#4a5265"/>
+            <path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/>
+            <circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/>
+          </svg>
+          <button type="button" class="point" style="left:3%;top:52%" aria-label="Défaut 1 : pare-chocs avant" data-defaut="Pare-chocs avant : micro-rayure de 4 cm, photo jointe. Sans incidence mécanique.">1</button>
+          <button type="button" class="point" style="left:47%;top:18%" aria-label="Défaut 2 : pare-brise" data-defaut="Pare-brise : impact de 2 mm hors champ de vision, remplacement offert à la livraison.">2</button>
+          <button type="button" class="point" style="left:74%;top:62%" aria-label="Défaut 3 : pneus arrière" data-defaut="Pneus arrière : 6 mm de gomme sur 8. Pneus avant remplacés récemment.">3</button>
+        </div>
+        <p class="bulle" id="bulle" aria-live="polite">Touchez un point pour voir le défaut annoté.</p>
+      </div>
+      <div>
+        <p class="eyebrow revele">Inspection &amp; reprise</p>
+        <h2 id="titre-inspection" class="revele d1">Chaque défaut est montré, pas caché.</h2>
+        <p class="lead revele d2">Rapport d'inspection public sur chaque fiche, défauts photographiés et localisés. Vous vendez votre voiture ? Estimation en ligne, expertise en agence, offre ferme datée et déduite de votre achat.</p>
+        <div class="hero-actions revele d3" style="margin-top:1.5rem">
+          <a class="btn btn-or" href="#espace">Estimer ma reprise</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="titre-avis">
+    <div class="wrap">
+      <p class="eyebrow revele">Ils nous ont fait confiance</p>
+      <h2 id="titre-avis" class="revele d1">Avis clients (fictifs)</h2>
+      <div class="avis">
+        <blockquote class="carte revele">« Import depuis la Belgique suivi chaque semaine, aucune surprise sur le prix final. »<cite>Awa D., Dakar</cite></blockquote>
+        <blockquote class="carte revele d1">« Location avec chauffeur pour un mariage à Thiès : ponctuel, voiture impeccable. »<cite>Mamadou S., Thiès</cite></blockquote>
+        <blockquote class="carte revele d2">« Acheté depuis Paris pour ma mère, livré à Saint-Louis avec tous les papiers. »<cite>Fatou N., diaspora</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="espace" aria-labelledby="titre-appel" style="padding-bottom:5rem">
+    <div class="carte appel revele">
+      <h2 id="titre-appel">Un projet ? Parlons-en sur WhatsApp.</h2>
+      <p class="lead" style="margin:0 auto 1.5rem">Réponse en moins de 24 h, du lundi au samedi.</p>
+      <a class="btn btn-wa" href="#espace">Écrire sur WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div>
+</footer>
+<a class="btn btn-wa wa-flottant" href="#espace" aria-label="Écrire sur WhatsApp">WhatsApp</a>
+
+<script>
+(() => {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nombre = n => new Intl.NumberFormat('fr-FR').format(n);
+  const fcfa = n => nombre(n) + ' FCFA';
+  document.documentElement.classList.add('js');
+
+  // Catalogue fictif
+  const vehicules = [
+    {m:'Toyota Land Cruiser Prado', a:2021, km:48000, c:'Diesel', b:'Auto', t:'suv', p:32500000, loc:true, col:'#d9dde6'},
+    {m:'Hyundai Tucson', a:2022, km:31000, c:'Essence', b:'Auto', t:'suv', p:18900000, loc:true, col:'#9fb4d8'},
+    {m:'Toyota Hilux', a:2020, km:76000, c:'Diesel', b:'Manuelle', t:'pickup', p:17500000, loc:false, col:'#e8e2d4'},
+    {m:'Kia K5', a:2022, km:22000, c:'Essence', b:'Auto', t:'berline', p:15800000, loc:true, col:'#c84b4b'},
+    {m:'Peugeot 508', a:2019, km:64000, c:'Diesel', b:'Auto', t:'berline', p:11200000, loc:false, col:'#7d889c'},
+    {m:'Mitsubishi L200', a:2021, km:55000, c:'Diesel', b:'Manuelle', t:'pickup', p:16400000, loc:true, col:'#f0f0f0'},
+  ];
+  const silhouette = col => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="${col}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>`;
+  const grille = document.getElementById('grille');
+  grille.innerHTML = vehicules.map((v,i) => `
+    <article class="carte vehicule revele d${i%3}" data-type="${v.t}" data-loc="${v.loc}">
+      <div class="visuel" style="background:radial-gradient(70% 60% at 50% 70%, ${v.col}22, transparent)">${v.loc ? '<span class="pastille">Aussi à louer</span>' : ''}${silhouette(v.col)}</div>
+      <div class="infos">
+        <h3>${v.m}</h3>
+        <p class="meta">${v.a} · ${nombre(v.km)} km · ${v.c} · ${v.b}</p>
+        <div class="prix"><b>${fcfa(v.p)}</b><small>Inspecté ✓</small></div>
+      </div>
+    </article>`).join('');
+
+  const boutons = document.querySelectorAll('[data-filtre]');
+  const annonce = document.getElementById('nb-resultats');
+  boutons.forEach(b => b.addEventListener('click', () => {
+    boutons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.filtre; let n = 0;
+    grille.querySelectorAll('.vehicule').forEach(c => {
+      const ok = f === 'tous' || c.dataset.type === f || (f === 'location' && c.dataset.loc === 'true');
+      c.classList.toggle('cache', !ok); if (ok) n++;
+    });
+    annonce.textContent = n + ' véhicule(s) affiché(s)';
+  }));
+
+  // Révélations au défilement, compteurs, frise
+  const compter = el => {
+    const fin = +el.dataset.compte;
+    if (reduit) return;
+    const t0 = performance.now(), d = 1400;
+    const pas = t => { const k = Math.min(1,(t-t0)/d); el.textContent = Math.round(fin*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu');
+      e.target.querySelectorAll('[data-compte]').forEach(compter);
+      obs.unobserve(e.target);
+    }), {threshold:.15});
+    document.querySelectorAll('.revele, .frise').forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.revele, .frise').forEach(el => el.classList.add('vu'));
+  }
+
+  // Navigation qui se solidifie + parallaxe légère du véhicule héros
+  const nav = document.getElementById('nav'), voiture = document.getElementById('voiture-hero');
+  let attente = false;
+  addEventListener('scroll', () => {
+    if (attente) return; attente = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      nav.classList.toggle('solide', y > 40);
+      if (!reduit && y < innerHeight) voiture.style.transform = `translateX(${y*0.12}px)`;
+      attente = false;
+    });
+  }, {passive:true});
+
+  // Onglets de recherche
+  const onglets = document.querySelectorAll('[role=tab]');
+  onglets.forEach(t => t.addEventListener('click', () => onglets.forEach(x => x.setAttribute('aria-selected', x === t))));
+
+  // Estimateur de location
+  const jour = n => { const d = new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+  const $ = id => document.getElementById(id);
+  $('depart').value = jour(1); $('retour').value = jour(4);
+  const estimer = () => {
+    const tarif = +$('categorie').value;
+    const jours = Math.max(1, Math.round((new Date($('retour').value) - new Date($('depart').value)) / 864e5) || 1);
+    const chauffeur = $('chauffeur').checked ? 20000 : 0;
+    $('jours').textContent = jours;
+    $('total').textContent = fcfa(jours * (tarif + chauffeur));
+  };
+  $('estimateur').addEventListener('input', estimer);
+  $('estimateur').addEventListener('change', estimer);
+  estimer();
+
+  // Défauts annotés
+  const bulle = $('bulle');
+  document.querySelectorAll('.point').forEach(p => p.addEventListener('click', () => { bulle.textContent = p.dataset.defaut; }));
+})();
+</script>
+</body>
+</html>

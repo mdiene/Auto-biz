@@ -1,0 +1,25 @@
+{
+  "_commentaire": "Extrait à fusionner par Moussa dans C:\\IT-Mozaic\\jaraaf\\jaraaf.config.json (outils\\installer-auto-biz.ps1 l'affiche). Proposition du 2026-12-05.",
+  "projets": {
+    "auto-biz": {
+      "depot": "C:\\IT-Mozaic\\auto-biz",
+      "dossier_jaraaf": "C:\\IT-Mozaic\\jaraaf\\auto-biz",
+      "branche_principale": "main",
+      "chemins_c": [
+        "supabase/migrations/**",
+        "db/**",
+        "packages/db/**",
+        "apps/web/**/auth/**",
+        "apps/web/**/finances/**",
+        "apps/web/**/paiements/**",
+        "packages/core/finances/**",
+        "packages/core/parametres-legaux/**"
+      ],
+      "regles_revue": "REVIEW.md",
+      "skills_exclus": [
+        "ecc:taste*", "ecc:orch-*", "ecc:dev-team", "ecc:devfleet", "ecc:gan-*",
+        "ecc:loop-start", "ecc:continuous-learning*", "ecc:learn", "ecc:instinct-*"
+      ]
+    }
+  }
+}
