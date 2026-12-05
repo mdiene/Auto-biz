@@ -20,6 +20,7 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 - [x] Essai de pile, partie base (G1) : EP-01 à EP-04 et numérotation EP-07 verts sur Postgres 16 jetable ; **faille d'isolation trouvée et corrigée** (clés étrangères composées, R-05) → `docs/cadrage/ESSAI_DE_PILE.md`
 - [x] Plan de recette brouillon (G6), 44 critères `EX-` → `docs/RECETTE.md`
 - [x] Agent `gewel` (marketing) ajouté à l'équipe → `docs/agents/definitions/gewel.md`
+- [x] PRD v1.0 (G2, brouillon) → `docs/PRD.md`
 - [x] Architecture et modèle de données logique (G4, brouillon, ~70 tables par module, clés composées) → `docs/ARCHITECTURE.md`
 - [x] Maquettes v0 des fonctionnalités et captures par l'agent designer → `maquettes/index.html`, `maquettes/captures/`
 
