@@ -18,4 +18,14 @@ Charger chaque skill juste avant son étape. Un skill absent se note dans le HAN
 | Relecture | `/code-review`, `/security-review`, `seetkat` (lots C sur `chemins_c`) |
 | Documents | `anthropic-skills:docx`, `anthropic-skills:pdf`, `anthropic-skills:xlsx` |
 
+## ECC (everything-claude-code) : rappel
+
+Les skills `ecc:*` ci-dessus viennent du plugin ECC, déjà disponible. Utiles aussi : `ecc:search-first` (avant d'ajouter une dépendance), `ecc:docker-patterns` (Postgres local), `ecc:security-review`, `ecc:deployment-patterns` (préproduction), `ecc:remotion-video-creation` (vidéos de véhicules, V2).
+
+## À valider (Jaraaf, classe J) : BK-008
+
+| Outil | Usage | Point d'attention |
+|---|---|---|
+| Graphify (`pip install graphifyy`, skill `/graphify`) | graphe de connaissance du dépôt (CDC, benchmarks, code) interrogé avant Glob/Grep | modifie CLAUDE.md et ajoute un hook ; envoie docs, PDF et images à l'API Anthropic ; tester d'abord sur une copie (`jaraaf/auto-biz/bekneeg/tests/BK-008_outillage.md`) |
+
 Exclus : `ecc:taste*`, `ecc:orch-*`, `ecc:dev-team`, `ecc:devfleet`, `ecc:gan-*`, `ecc:loop-start`, `ecc:continuous-learning*`, `ecc:learn`, `ecc:instinct-*`.

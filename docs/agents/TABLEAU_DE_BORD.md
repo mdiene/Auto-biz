@@ -15,7 +15,8 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 - [x] Bëkk-néeg : fiches de benchmark BK-001 à BK-006 et leurs prompts (Claude, NotebookLM, Gemini, Perplexity)
 - [x] Veille web préliminaire → `jaraaf/auto-biz/bekneeg/benchmarks/BK-001_veille-web-preliminaire.md`
 - [x] Protocole d'essai de pile → `docs/cadrage/ESSAI_DE_PILE.md` ; Postgres local → `infra/docker-compose.yml`
-- [x] Maquette v0 du site public → `maquettes/site-public/index.html`
+- [x] Maquette v0 du site public → `maquettes/site-public/index.html` (testée 1440 px / 390 px, mouvement réduit)
+- [x] Bëkk-néeg, demandes de Moussa du 2026-12-05 : BK-007 CRM open source (Twenty), BK-008 outillage ECC + Graphify (programme de tests), BK-009 motion design et outils visuels
 
 ## À faire (Moussa)
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.

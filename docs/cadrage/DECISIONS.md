@@ -9,6 +9,8 @@ Statuts : proposé · accepté (date + décideur) · refusé · remplacé. Seule
 | DEC-003 | Ordre des modules : M0 → M5 minimal → M1 → M13 → M2 → … | oui | proposé | Moussa | GAP-02 |
 | DEC-004 | Paie et déclarations sociales hors périmètre | oui | proposé | Moussa | GAP-17 |
 | DEC-005 | Aucune 3D temps réel lourde en V1 sur le site ; 360° par photos | oui | proposé | Moussa | BK-001 |
+| DEC-006 | CRM : module intégré inspiré de Twenty (UX), plutôt qu'un CRM AGPL séparé | option B de BK-007 | proposé | Jaraaf (J), Moussa si AGPL | `jaraaf/auto-biz/bekneeg/idees/BK-007.md` |
+| DEC-007 | Graphify : tester sur une copie avant toute installation dans le dépôt | programme BK-008 | proposé | Jaraaf (J) | `jaraaf/auto-biz/bekneeg/tests/BK-008_outillage.md` |
 | ADR-001 | Pile technique | TypeScript : Next.js + Expo + Postgres/Supabase | proposé | Moussa + porteurs (Q1) | `docs/adr/ADR-001_pile-technique.md` |
 | ADR-002 | Multi-concession (multi-tenant) | colonne `concession_id` + RLS, une base partagée | proposé | Moussa | `docs/adr/ADR-002_multi-concession.md` |
 | ADR-003 | Base locale et migration vers Supabase | migrations SQL Supabase rejouées sur Postgres Docker local | proposé | Moussa | `docs/adr/ADR-003_postgres-local-vers-supabase.md` |
