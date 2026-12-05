@@ -1,10 +1,13 @@
 {
-  "_commentaire": "Extrait à fusionner par Moussa dans C:\\IT-Mozaic\\jaraaf\\jaraaf.config.json (outils\\installer-auto-biz.ps1 l'affiche). Proposition du 2026-12-05.",
+  "_commentaire": "Trois ajouts à faire par Moussa dans C:\\IT-Mozaic\\jaraaf\\jaraaf.config.json (outils\\installer-auto-biz.ps1 les affiche, n'écrit rien). Format Tabax 0.19, 2026-12-05.",
+  "depots": {
+    "auto-biz": "C:\\IT-Mozaic\\auto-biz"
+  },
+  "alias": {
+    "ab": "auto-biz"
+  },
   "projets": {
     "auto-biz": {
-      "depot": "C:\\IT-Mozaic\\auto-biz",
-      "dossier_jaraaf": "C:\\IT-Mozaic\\jaraaf\\auto-biz",
-      "branche_principale": "main",
       "chemins_c": [
         "supabase/migrations/**",
         "db/**",
@@ -15,10 +18,18 @@
         "packages/core/finances/**",
         "packages/core/parametres-legaux/**"
       ],
-      "regles_revue": "REVIEW.md",
-      "skills_exclus": [
-        "ecc:taste*", "ecc:orch-*", "ecc:dev-team", "ecc:devfleet", "ecc:gan-*",
-        "ecc:loop-start", "ecc:continuous-learning*", "ecc:learn", "ecc:instinct-*"
+      "regles_revue": [
+        "R-01 concession_id NOT NULL + RLS + test d'étanchéité sur toute table métier",
+        "R-05 clés étrangères composées (concession_id, x_id) -> (concession_id, id) ; déclencheurs security definer, search_path vide",
+        "R-12 pas de chevauchement de locations : contrainte d'exclusion Postgres",
+        "R-13 paiement jamais supprimé, annulation avec motif et auteur",
+        "R-14 cautions séparées des recettes",
+        "R-16 montants FCFA en bigint, devises en numeric(14,2), jamais de float",
+        "R-17 numérotation séquentielle sans trou par concession",
+        "R-20 autorisation vérifiée côté serveur pour chaque action",
+        "R-22 aucune constante légale ou fiscale en dur (parametres_legaux)",
+        "R-30 migration livrée avec son retour arrière",
+        "Détail complet : REVIEW.md du dépôt"
       ]
     }
   }

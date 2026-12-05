@@ -27,9 +27,9 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.
 2. Répondre aux questions Q1 à Q5 de `docs/QUESTIONS_PROPRIETAIRE.md` (avec les porteurs).
 3. Lancer les prompts de `jaraaf/auto-biz/bekneeg/prompts/` dans NotebookLM, Gemini, recherche approfondie Claude ; rapporter les résultats.
-4. Sur le poste Windows : `pwsh -File outils\installer-auto-biz.ps1` (déclare le projet dans Jaraaf, copie Bëkk-néeg, installe les agents, init Tabax).
+4. Sur le poste Windows (trousse Tabax 0.19 avec Xamxam) : cloner le dépôt dans `C:\IT-Mozaic\auto-biz`, puis `pwsh -File outils\installer-auto-biz.ps1`. Il enchaîne `scratch.ps1 init -Criticality 3`, `maj-depot.ps1` (crée `.xamxam\`, taper OUI), la copie de Bëkk-néeg, l'affichage des ajouts à `jaraaf.config.json` (depots, alias, projets), les agents, l'envoi des fiches BK à Jaraaf et les commandes de démarrage.
 5. Valider la direction visuelle de la maquette v0 avec les porteurs.
-6. Chaîne de travail : vérifier que Xamxam est installé avec Jaraaf (l'installateur le cherche et avertit sinon), puis faire passer les fiches BK-001 à BK-011 par `jaraaf.ps1 proposer`. Si `proposer` exige une fiche créée par `jaraaf.ps1 idee`, recréer chaque fiche par `idee` en recopiant son texte. BK-011 (suggestions design de la session Salya-RH) est déjà en cours chez le designer : à régulariser par Jaraaf.
+6. Après `maj-depot` : reporter dans les fichiers de la trousse les règles propres à auto-biz si `REVIEW.md` ou `.scratch\skills.md` ont été remplacés (sauvegarde indiquée par l'installateur) ; compléter `.scratch\host-profile.md`. Si `jaraaf.ps1 proposer` refuse une fiche BK, la recréer par `jaraaf.ps1 idee`. BK-011 et BK-012 sont déjà chez le designer : à régulariser par Jaraaf.
 
 ## Prochaines étapes (orchestrateur)
 - Après retour des benchmarks : `benchmarks/BK-00x.md` notés, recommandation, ADR-001 accepté ou modifié.
