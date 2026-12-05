@@ -14,10 +14,15 @@
 param(
     [string]$Depot = (Split-Path -Parent $PSScriptRoot),
     [string]$Racine = 'C:\IT-Mozaic',
-    [ValidateRange(1,3)][int]$Criticality = 3
+    [ValidateRange(1,3)][int]$Criticality = 3,
+    # Mode sans question (lancé par Jaraaf) : fait 0, 1, la copie Bëkk-néeg et les agents ; laisse à Moussa maj-depot (OUI), jaraaf.config.json et l'envoi des fiches.
+    [switch]$SansQuestion
 )
 $ErrorActionPreference = 'Stop'
-function Confirmer([string]$q) { (Read-Host "$q (o/n)") -match '^[oOyY]' }
+function Confirmer([string]$q, [switch]$ReserveMoussa) {
+    if ($SansQuestion) { if ($ReserveMoussa) { Write-Host "réservé à Moussa : $q"; return $false } ; Write-Host "oui (sans question) : $q"; return $true }
+    (Read-Host "$q (o/n)") -match '^[oOyY]'
+}
 $kit = Join-Path $Racine 'scratch-kit'
 
 # 0. Prérequis
@@ -36,7 +41,7 @@ if (Confirmer "1. scratch.ps1 init -HostRepo $Depot -Criticality $Criticality ?"
 
 # 2. Niveau complet de la trousse (Xamxam, crochets, scellé)
 $sauve = Join-Path $env:TEMP ("auto-biz-avant-maj-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-if (Confirmer "2. maj-depot.ps1 (crée .xamxam\, remplace REVIEW.md et .scratch\skills.md ; sauvegarde dans $sauve) ?") {
+if (Confirmer -ReserveMoussa "2. maj-depot.ps1 (crée .xamxam\, remplace REVIEW.md et .scratch\skills.md ; sauvegarde dans $sauve) ?") {
     New-Item -ItemType Directory -Force -Path $sauve | Out-Null
     foreach ($f in 'REVIEW.md', '.scratch\skills.md') {
         $src = Join-Path $Depot $f
@@ -71,7 +76,7 @@ if (Confirmer "3. Copier Bëkk-néeg ($srcJaraaf) vers $dstJaraaf (fichiers exis
 }
 Write-Host "`nTrois ajouts à faire à la main dans $Racine\jaraaf\jaraaf.config.json (depots, alias, projets) :"
 Get-Content (Join-Path $srcJaraaf 'jaraaf.config.extrait.json')
-Read-Host "Entrée quand c'est fait"
+if (-not $SansQuestion) { Read-Host "Entrée quand c'est fait" }
 
 # 4. Agents, fiches, démarrage
 if (Confirmer "4. Installer les agents dans .claude\agents ?") {
@@ -79,9 +84,10 @@ if (Confirmer "4. Installer les agents dans .claude\agents ?") {
 }
 $jaraafPs1 = Join-Path $kit 'jaraaf\jaraaf.ps1'
 $fiches = Get-ChildItem (Join-Path $dstJaraaf 'bekneeg\idees') -Filter 'BK-*.md' -ErrorAction SilentlyContinue | Sort-Object Name
-if ((Test-Path $jaraafPs1) -and $fiches -and (Confirmer "Proposer à Jaraaf les $($fiches.Count) fiches Bëkk-néeg (jaraaf.ps1 proposer) ?")) {
+if ((Test-Path $jaraafPs1) -and $fiches -and (Confirmer -ReserveMoussa "Proposer à Jaraaf les $($fiches.Count) fiches Bëkk-néeg (jaraaf.ps1 proposer) ?")) {
     foreach ($f in $fiches) { pwsh -File $jaraafPs1 proposer -Projet auto-biz -Ticket $f.BaseName }
 }
+if ($SansQuestion) { Write-Host "`nReste à Moussa : pwsh -File $Depot\outils\installer-auto-biz.ps1 (étapes 2, 3 et envoi des fiches ; répondre n aux étapes déjà faites)." }
 Write-Host @"
 
 Démarrage :
