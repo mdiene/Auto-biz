@@ -11,6 +11,7 @@ Charger chaque skill juste avant son étape. Un skill absent se note dans le HAN
 | Base de données | `ecc:postgres-patterns`, `ecc:database-migrations`, Supabase agent skills (`npx skills add supabase/agent-skills`, à valider en J) |
 | Web (Next.js, si ADR-001 A) | `vercel:react-best-practices`, `ecc:frontend-patterns`, `ecc:nextjs-turbopack`, `modern-web-guidance:modern-web-guidance` |
 | Design et motion | `ecc:design-system`, `ecc:frontend-design-direction`, `ecc:motion-foundations`, `ecc:motion-patterns`, `ecc:motion-advanced`, `ecc:make-interfaces-feel-better` |
+| Marketing (agent `gewel`) | `anthropic-skills:mozais-marketing-strategy-pmm`, `ecc:brand-voice`, `ecc:brand-discovery`, `ecc:content-engine`, `ecc:marketing-campaign`, `ecc:market-research`, `ecc:seo` |
 | Accessibilité, SEO | `ecc:accessibility`, `ecc:frontend-a11y`, `ecc:seo` |
 | Mobile (Expo) | `ecc:react-native-patterns` |
 | API | `ecc:api-design`, `ecc:backend-patterns`, `ecc:contract-first` |

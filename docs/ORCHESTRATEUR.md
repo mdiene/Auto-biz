@@ -38,4 +38,4 @@ classe: courant | C
 ```
 
 ## Équipe
-`orchestrateur`, `base-donnees`, `controleur`, `securite` (minimale) ; `architecte`, `designer`, `developpeur-web`, `developpeur-mobile`, `testeur`, `chercheur`, `conformite`, `redacteur`, `executant`.
+`orchestrateur`, `base-donnees`, `controleur`, `securite` (minimale) ; `architecte`, `designer` (maquettes, captures, design system, motion), `gewel` (marketing : marque, contenus, SEO, réseaux, WhatsApp, lancement ; brouillons seulement), `developpeur-web`, `developpeur-mobile`, `testeur`, `chercheur`, `conformite`, `redacteur`, `executant`.

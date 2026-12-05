@@ -16,6 +16,7 @@ Hypothèses : Moussa + sessions Claude Code (méthode Tabax, lots parallèles en
 | P7 Pilotage | S26-S28 | M10 documents et signatures, M8 secrétariat, M12 tableaux de bord et notifications | tableau de bord patron |
 | P8 Mobile (parallèle) | S20-S30 | M14 phase B : app Expo terrain (patron, état des lieux hors ligne, chauffeurs) | app en test interne |
 | P9 Mise en service | S29-S31 | recette complète, reprise des données, formation, préproduction puis production (Moussa) | mise en ligne |
+| Marketing (parallèle, `gewel`) | S4-S31 | marque (S4-S6), textes et SEO du site (S7-S10), calendrier éditorial et modèles WhatsApp (S9), plan de lancement (S28-S31) | marque validée par les porteurs |
 | V2 | après S31 | paiement en ligne Wave/OM, app client (M14 C), anglais, OCR, GPS, 2ᵉ concession | |
 
 Repères : **MVP ≈ 14 semaines** (mi-mars 2027) ; **V1 complète ≈ 31 semaines** (début juillet 2027).

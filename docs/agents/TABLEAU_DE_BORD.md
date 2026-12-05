@@ -16,7 +16,9 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 - [x] Veille web préliminaire → `jaraaf/auto-biz/bekneeg/benchmarks/BK-001_veille-web-preliminaire.md`
 - [x] Protocole d'essai de pile → `docs/cadrage/ESSAI_DE_PILE.md` ; Postgres local → `infra/docker-compose.yml`
 - [x] Maquette v0 du site public → `maquettes/site-public/index.html` (testée 1440 px / 390 px, mouvement réduit)
-- [x] Bëkk-néeg, demandes de Moussa du 2026-12-05 : BK-007 CRM open source (Twenty), BK-008 outillage ECC + Graphify (programme de tests), BK-009 motion design et outils visuels
+- [x] Bëkk-néeg, demandes de Moussa du 2026-12-05 : BK-007 CRM open source (Twenty), BK-008 outillage ECC + Graphify (programme de tests), BK-009 motion design et outils visuels, BK-010 marketing et lancement
+- [x] Agent `gewel` (marketing) ajouté à l'équipe → `docs/agents/definitions/gewel.md`
+- [x] Maquettes v0 des fonctionnalités et captures par l'agent designer → `maquettes/index.html`, `maquettes/captures/`
 
 ## À faire (Moussa)
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.
