@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script src="../photo.js"></script>
+<title>Ventes · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : pipeline des ventes en colonnes (demande, devis, négociation, réservé, livraison) et panneau du devis.">
+<link rel="stylesheet" href="bo.css">
+<style>
+.ventes{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:1rem;align-items:start}
+@media (max-width:1200px){.ventes{grid-template-columns:minmax(0,1fr)}}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+@media (max-width:1000px){.kanban{grid-template-columns:repeat(5,minmax(220px,1fr));overflow-x:auto;padding-bottom:.4rem}}
+
+.col{overflow:hidden;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:12px;padding:.6rem;display:grid;gap:.5rem;align-content:start;min-height:330px}
+.col h3{font-size:.82rem;display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.col h3 b{font-size:.72rem;color:var(--doux);background:var(--nuit-3);border-radius:999px;padding:0 .45rem}
+.col .somme{font-size:.74rem;color:var(--doux);margin-top:-.25rem}
+.dossier{all:unset;box-sizing:border-box;cursor:pointer;background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.6rem .65rem;display:grid;gap:.25rem;font-size:.78rem;width:100%;min-width:0;transition:border-color .2s,transform .2s var(--ease)}
+.dossier:hover{border-color:#3a4152;transform:translateY(-2px)}
+.dossier:focus-visible{outline:3px solid var(--sable);outline-offset:2px}
+.dossier[aria-pressed=true]{border-color:var(--sable);box-shadow:0 0 0 3px rgba(232,176,75,.18)}
+.dossier b{font-size:.86rem}
+.dossier .veh{color:var(--doux)}
+.dossier .mt{font-weight:800;color:var(--sable-t,var(--sable-2));font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dossier .pied{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;margin-top:.15rem}
+.dossier .rep{color:var(--doux);font-size:.72rem}
+.detail{padding:1rem 1.1rem;display:grid;gap:.8rem}
+.detail header{display:flex;justify-content:space-between;gap:.6rem;align-items:start}
+.detail h2{font-size:1.15rem}
+.detail .sous{font-size:.8rem;color:var(--doux)}
+.apercu{background:#fbf8f2;color:#1c1914;border-radius:10px;padding:.9rem 1rem;font-size:.76rem;display:grid;gap:.45rem;box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
+.apercu .ent{display:flex;justify-content:space-between;align-items:start;border-bottom:1px solid #e3d9c6;padding-bottom:.45rem}
+.apercu .ent b{font-size:.95rem;letter-spacing:-.02em}
+.apercu .ent b span{color:#865509}
+.apercu .ent strong{font-size:.95rem;letter-spacing:.08em;text-align:right;display:block}
+.apercu .ent small{color:#5b5347;display:block;text-align:right}
+.apercu dl{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem}
+.apercu dt{color:#5b5347}.apercu dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.apercu .total{border-top:1px solid #e3d9c6;padding-top:.35rem;font-weight:800;font-size:.86rem}
+.apercu .ac{font-size:.7rem;color:#865509;font-weight:700}
+.ligne-com{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem}
+.empile{display:grid;gap:.45rem}
+.empile .btn{min-height:42px;width:100%}
+.liens{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.liens .btn{flex:1}
+.droit{font-size:.76rem;color:var(--doux);line-height:1.5}
+
+.relances{padding:.9rem 1rem;margin-top:.8rem}
+.relances h3{font-size:.92rem;margin-bottom:.5rem}
+.relances ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+@media (max-width:1000px){.relances ul{grid-template-columns:minmax(0,1fr)}}
+.relances li{background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.55rem .7rem;font-size:.8rem;display:grid;gap:.1rem}
+.relances li span{color:var(--doux)}
+.relances li b.h{color:var(--sable-t,var(--sable));font-size:.76rem}
+.dossier .vignette-dossier{border-radius:7px;margin-bottom:.15rem}
+</style>
+<link rel="stylesheet" href="../photo.css">
+<link rel="stylesheet" href="../theme-jour.css">
+</head>
+<body data-module="ventes.html">
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, ventes (module M2)</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="tableau-de-bord.html" aria-label="auto-biz back-office, tableau de bord">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules"><ul id="menu"></ul></nav>
+  </aside>
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Ventes</h1><span class="date">Samedi 5 décembre 2026 · 28 dossiers actifs</span></div>
+      <label class="recherche"><span class="sr">Client, véhicule, n° de devis</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Client, véhicule, n° de devis…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+    <main class="contenu">
+      <div class="tete-page">
+        <div><h2>Pipeline des ventes</h2><p>Opportunités, devis et commandes en cours · cliquez une carte pour ouvrir le dossier</p></div>
+        <div class="actions"><button class="btn btn-ghost" type="button">Filtres</button><button class="btn btn-or" type="button">+ Nouveau dossier</button></div>
+      </div>
+      <section class="kpis-4" aria-label="Indicateurs des ventes">
+        <div class="carte kpi revele"><span class="lib">CA ventes (novembre)</span><span class="val">104,2 M <small>FCFA</small></span><span class="sous"><span class="tend up">▲ 12 %</span> sur un an · 9 véhicules</span></div>
+        <div class="carte kpi revele d1"><span class="lib">Dossiers actifs</span><span class="val">28</span><span class="sous">Valeur en cours 512,6 M FCFA</span></div>
+        <div class="carte kpi revele d2"><span class="lib">Acomptes encaissés</span><span class="val">18,5 M <small>FCFA</small></span><span class="sous">4 dossiers · Wave, Orange Money, virement</span></div>
+        <div class="carte kpi revele d3"><span class="lib">Objectif du mois</span><span class="val">78 <small>%</small></span><span class="sous">7 ventes sur 9 visées</span><span class="barre-obj" aria-hidden="true"><i style="width:78%"></i></span></div>
+      </section>
+      <div class="ventes">
+        <section aria-labelledby="t-kanban">
+          <h2 id="t-kanban" class="sr">Dossiers par étape</h2>
+          <div class="kanban" id="kanban"></div>
+          <div class="carte relances revele">
+            <h3>Relances prévues aujourd'hui</h3>
+            <ul>
+              <li><b class="h">10:30 · appel</b><b>Awa Diallo</b><span>Devis Hyundai Tucson envoyé il y a 3 jours</span></li>
+              <li><b class="h">14:00 · essai</b><b>Babacar Sy</b><span>Essai Peugeot 508 au showroom</span></li>
+              <li><b class="h">16:30 · WhatsApp</b><b>Teranga BTP</b><span>Confirmer l'offre pour 2 pick-up</span></li>
+            </ul>
+          </div>
+        </section>
+        <aside class="carte detail panneau-lateral revele" aria-labelledby="t-detail" id="detail">
+          <header>
+            <div><p class="sous">Dossier VD-2026-0231</p><h2 id="t-detail">Pape Mbaye</h2><p class="sous">Toyota Land Cruiser Prado 2021 · DK-0421-AX</p></div>
+            <span class="puce p-sable">En attente</span>
+          </header>
+          <div class="apercu" aria-label="Aperçu du devis">
+            <div class="ent"><b>auto<span>·</span>biz</b><span><strong>DEVIS</strong><small>N° DV-2026-0108 · 3 déc. 2026</small></span></div>
+            <dl>
+              <dt>Land Cruiser Prado 2021</dt><dd>32 500 000</dd>
+              <dt>Préparation, carte grise</dt><dd>350 000</dd>
+              <dt>Remise</dt><dd>− 350 000</dd>
+              <dt>Taxes</dt><dd><span class="ac">paramètres légaux, à confirmer</span></dd>
+            </dl>
+            <dl class="total"><dt>Total (FCFA)</dt><dd>32 500 000</dd></dl>
+            <p class="ac">Acompte proposé : 6 500 000 FCFA · Wave, Orange Money ou virement</p>
+          </div>
+          <div class="ligne-com"><span>Commission du conseiller (Khady)</span><span class="a-confirmer">taux à confirmer</span></div>
+          <div class="empile">
+            <button class="btn btn-or" type="button">Valider la vente</button>
+            <button class="btn btn-ghost" type="button">Générer le contrat (PDF)</button>
+          </div>
+          <p class="droit"><span class="serveur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Droit vérifié côté serveur</span> · validation réservée à la direction</p>
+          <div class="liens"><button class="btn btn-ghost" type="button">Modifier le devis</button><button class="btn btn-ghost" type="button">WhatsApp</button></div>
+        </aside>
+      </div>
+      <p class="credit-photos">Photos de véhicules : Wikimedia Commons, licences libres, auteurs cités · <a href="../photos/CREDITS.md">crédits photos</a></p>
+    </main>
+  </div>
+</div>
+<script src="bo.js"></script>
+<script>
+(() => {
+  const PH = {'Kia Sorento 2022':'sorento-1','Toyota RAV4 Hybride':'rav4-1','Toyota Land Cruiser Prado':'prado-1','Hyundai Tucson':'tucson-1','Peugeot 508':'p508-1','2 × Toyota Hilux':'hilux-1','Toyota Hilux 4x4':'hilux-1','Toyota Corolla Hybride':'corolla-1','Mitsubishi Pajero Sport':'pajero-1'};
+  const cols = [
+    ['Demande', 9, [['Fatou Ndiaye','Kia Sorento 2022',24500000,'p-bleu','Nouveau','Khady'],['Ibrahima Fall','Toyota RAV4 Hybride',21500000,'p-gris','Rappel lundi','Ousmane']]],
+    ['Devis envoyé', 7, [['Pape Mbaye','Toyota Land Cruiser Prado',32500000,'p-sable','Devis v2','Khady',1],['Awa Diallo','Hyundai Tucson',18200000,'p-gris','Relance J+3','Ousmane']]],
+    ['Négociation', 5, [['Babacar Sy','Peugeot 508',15900000,'p-sable','Offre finale','Khady'],['Teranga BTP','2 × Toyota Hilux',33600000,'p-violet','Entreprise','Ousmane']]],
+    ['Réservé', 4, [['Amadou Cissé','Toyota Hilux 4x4',16800000,'p-vert','Acompte Wave','Khady'],['Khady Touré','Toyota Corolla Hybride',17400000,'p-vert','Acompte OM','Ousmane']]],
+    ['Livraison', 3, [['Samba Ndoye','Mitsubishi Pajero Sport',14500000,'p-bleu','Prêt pour retrait','Khady']]]
+  ];
+  document.getElementById('kanban').innerHTML = cols.map(([t,n,ds],i) => `<div class="col revele d${i}"><h3>${t} <b aria-label="${n} dossiers">${n}</b></h3><span class="somme">${millions(ds.reduce((a,d)=>a+d[2],0))} FCFA</span>${ds.map(([c,v,m,p,e,r,sel]) => `<button type="button" class="dossier" aria-pressed="${!!sel}">${photoV(PH[v], `${v}, photo d'illustration`, {ratio:'16/9', classe:'vignette-dossier'})}<b>${c}</b><span class="veh">${v}</span><span class="mt">${fcfa(m)}</span><span class="pied"><span class="puce sans-point ${p}">${e}</span><span class="rep">${r}</span></span></button>`).join('')}</div>`).join('');
+  document.getElementById('kanban').addEventListener('click', e => { const b = e.target.closest('.dossier'); if (!b) return;
+    document.querySelectorAll('.dossier').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('t-detail').textContent = b.querySelector('b').textContent; });
+  reveler();
+})();
+</script>
+</body>
+</html>

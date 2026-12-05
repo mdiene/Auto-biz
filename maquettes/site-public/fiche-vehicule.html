@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../theme.js"></script>
+<script src="../photo.js"></script>
 <title>Toyota Land Cruiser Prado 2021 · auto-biz · Maquette v0 fiche véhicule</title>
 <meta name="description" content="Maquette v0 : fiche véhicule du site public (galerie, vue 360°, défauts annotés, inspection, fiche technique, prix et réservation).">
 <style>
@@ -62,6 +63,14 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdr
 .galerie .vue{position:absolute;inset:8% 6% 10%;display:grid;place-items:center;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .galerie .vue svg{width:100%;height:100%}
 .galerie .vue.sort{opacity:0;transform:scale(.97)}
+.galerie .scene.en-photo .vue{inset:0}
+.rotation[hidden]{display:none}
+.vignettes .photo-v.manquante::after{content:none}
+.galerie .scene.en-photo .sol{display:none}
+.galerie .vue .photo-v{border-radius:0;height:100%;aspect-ratio:auto}
+.vignettes .photo-v{position:relative;bottom:auto;border-radius:8px;height:100%;aspect-ratio:auto}
+.vehicule .visuel-photo{padding:0;display:block;aspect-ratio:auto}
+.vehicule .visuel-photo .photo-v{border-radius:0}
 #voiture-360{transition:transform .25s var(--ease)}
 .legende-vue{position:absolute;left:1rem;top:1rem;font-size:.8rem;background:rgba(11,13,18,.75);border:1px solid var(--ligne);padding:.3rem .7rem;border-radius:999px}
 .compteur-photos{position:absolute;right:1rem;top:1rem;font-size:.8rem;background:rgba(11,13,18,.75);border:1px solid var(--ligne);padding:.3rem .7rem;border-radius:999px}
@@ -74,7 +83,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdr
 .vignettes button:hover{transform:translateY(-2px)}
 .vignettes button[aria-pressed=true]{border-color:var(--sable)}
 .vignettes svg{width:100%;height:100%}
-@media (max-width:600px){.vignettes span{display:none}}
+@media (max-width:600px){.vignettes span:not(.photo-v){display:none}}
 .vignettes span{position:absolute;bottom:2px;left:0;right:0;font-size:.62rem;text-align:center;color:var(--doux)}
 
 /* Bloc prix */
@@ -105,10 +114,17 @@ section.bloc{padding:3.5rem 0 0}
 .point[aria-pressed=true]{transform:scale(1.18);background:var(--sable-2)}
 @keyframes pulse{70%{box-shadow:0 0 0 14px rgba(232,176,75,0)}100%{box-shadow:0 0 0 0 rgba(232,176,75,0)}}
 .liste-defauts{list-style:none;display:grid;gap:.6rem}
-.liste-defauts button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:14px;padding:.8rem 1rem;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;transition:border-color .25s,background .25s}
+.liste-defauts button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:14px;padding:.8rem 1rem;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem .8rem;transition:border-color .25s,background .25s;align-items:start}
 .liste-defauts button[aria-pressed=true]{border-color:var(--sable);background:var(--nuit-3)}
 .liste-defauts .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--sable);color:#1a1206;font-weight:800;display:grid;place-items:center;font-size:.85rem}
 .liste-defauts b{font-size:.95rem}
+.liste-defauts b,.liste-defauts small{grid-column:2}
+.photo-slot{grid-column:3;grid-row:1 / span 2;width:92px;aspect-ratio:4/3;border-radius:10px;position:relative;overflow:hidden;border:1.5px dashed #5b6478;background:linear-gradient(160deg,#2a3142,#171b26)}
+.photo-slot svg{position:absolute;inset:0;width:100%;height:100%}
+.photo-slot span{position:absolute;left:0;right:0;bottom:0;font-size:.62rem;font-weight:700;line-height:1.15;padding:.2rem .3rem;background:rgba(11,13,18,.85);color:#eef0f4;text-align:center}
+.note-photos{font-size:.82rem;color:var(--doux);margin-top:.2rem;display:flex;gap:.45rem;align-items:center}
+.note-photos i{flex:none;width:16px;height:12px;border:1.5px dashed currentColor;border-radius:3px}
+@media (max-width:420px){.photo-slot{width:76px}}
 .liste-defauts small{color:var(--doux);font-size:.83rem}
 .gravite{font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
 .g-leger{background:rgba(63,191,138,.14);color:var(--vert-t,var(--vert))}
@@ -174,6 +190,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
   details.cat summary .barre i{width:var(--v)}
 }
 </style>
+<link rel="stylesheet" href="../photo.css">
 <link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
@@ -210,7 +227,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
         <div class="scene">
           <div class="sol" aria-hidden="true"></div>
           <div class="vue" id="vue" role="img" aria-label="Vue extérieure, profil gauche"></div>
-          <span class="legende-vue" id="legende" aria-hidden="true">Vue 360° · extérieur</span>
+          <span class="legende-vue" id="legende" aria-hidden="true">Photo · extérieur</span>
           <span class="compteur-photos" aria-hidden="true">36 photos</span>
           <div class="rotation" id="rotation">
             <label for="angle">Faire tourner</label>
@@ -219,8 +236,8 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
           </div>
         </div>
         <div class="vignettes" role="group" aria-label="Choisir une vue">
-          <button type="button" aria-pressed="true" data-vue="360" aria-label="Vue 360° extérieur"></button>
-          <button type="button" aria-pressed="false" data-vue="avant" aria-label="Face avant"></button>
+          <button type="button" aria-pressed="true" data-vue="photo" aria-label="Photo principale, extérieur"></button>
+          <button type="button" aria-pressed="false" data-vue="360" aria-label="Vue 360° extérieur (schéma)"></button>
           <button type="button" aria-pressed="false" data-vue="interieur" aria-label="Intérieur et tableau de bord"></button>
           <button type="button" aria-pressed="false" data-vue="arriere" aria-label="Face arrière"></button>
           <button type="button" aria-pressed="false" data-vue="jante" aria-label="Jante et pneu"></button>
@@ -272,7 +289,10 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
           </svg>
         </div>
       </div>
-      <ul class="liste-defauts" id="liste-defauts"></ul>
+      <div>
+        <ul class="liste-defauts" id="liste-defauts"></ul>
+        <p class="note-photos"><i aria-hidden="true"></i>Emplacements photo : gros plans réels à fournir par la concession (droits d'image).</p>
+      </div>
     </div>
   </section>
 
@@ -319,7 +339,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
   </section>
 </main>
 
-<footer><div class="wrap">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div></footer>
+<footer><div class="wrap"><p class="credit-photos">Photos de véhicules : Wikimedia Commons, licences libres, auteurs cités · <a href="../photos/CREDITS.md">crédits photos</a></p></div><div class="wrap mention-maquette">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div></footer>
 
 <div class="barre-mobile" aria-label="Réservation rapide" role="region">
   <div><b id="prix-mobile"></b><small>ou <span id="mens-mobile"></span> / mois indicatif</small></div>
@@ -345,10 +365,18 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
     interieur: `<svg viewBox="0 0 600 220"><rect x="20" y="20" width="560" height="190" rx="24" fill="#151925"/><path d="M20,120 C150,90 450,90 580,120 L580,210 L20,210 Z" fill="#2a2420"/><rect x="250" y="70" width="110" height="60" rx="8" fill="#0b0d12" stroke="#3b465f"/><rect x="258" y="78" width="94" height="44" rx="4" fill="#1b2a3f"/><path d="M266,108 L290,92 L310,104 L344,86" stroke="#e8b04b" stroke-width="3" fill="none"/><circle cx="150" cy="140" r="56" fill="none" stroke="#0b0d12" stroke-width="14"/><circle cx="150" cy="140" r="14" fill="#0b0d12"/><line x1="150" y1="140" x2="96" y2="140" stroke="#0b0d12" stroke-width="10"/><line x1="150" y1="140" x2="204" y2="140" stroke="#0b0d12" stroke-width="10"/><rect x="420" y="90" width="120" height="18" rx="9" fill="#3b465f"/><circle cx="460" cy="160" r="20" fill="#3b465f"/><circle cx="510" cy="160" r="20" fill="#3b465f"/></svg>`,
     jante: `<svg viewBox="0 0 600 220"><circle cx="300" cy="110" r="100" fill="#0b0d12"/><circle cx="300" cy="110" r="66" fill="#8d94a5"/><circle cx="300" cy="110" r="58" fill="#525a6b"/><g fill="#a9b0bf">${[0,72,144,216,288].map(a=>`<rect x="294" y="56" width="12" height="54" rx="5" transform="rotate(${a} 300 110)"/>`).join('')}</g><circle cx="300" cy="110" r="14" fill="#e8b04b"/><text x="300" y="214" text-anchor="middle" fill="#a4abbb" font-size="13">265/65 R17 · gomme 7 mm</text></svg>`
   };
-  const mini = {
-    '360': vues.profil.replace('id="voiture-360"',''), avant: vues.avant, interieur: vues.interieur, arriere: vues.arriere, jante: vues.jante
+  // Photos réelles (BK-012) : maquettes/photos/prado-N.webp ; la vue 360° reste un schéma interactif
+  const PHOTOS = {
+    photo:['prado-1','Toyota Land Cruiser Prado 2021, extérieur, photo d\'illustration'],
+    interieur:['prado-2','Toyota Land Cruiser Prado, intérieur et tableau de bord, photo d\'illustration'],
+    arriere:['prado-3','Toyota Land Cruiser Prado, face arrière, photo d\'illustration'],
+    jante:['prado-4','Toyota Land Cruiser Prado, jante et pneu, photo d\'illustration']
   };
-  const legendes = {'360':'Vue 360° · extérieur', avant:'Face avant', interieur:'Intérieur · tableau de bord', arriere:'Face arrière', jante:'Jante et pneu'};
+  Object.keys(PHOTOS).forEach(k => { vues[k] = photoV(PHOTOS[k][0], PHOTOS[k][1], {lazy:false, ratio:'16/10'}); });
+  const mini = {
+    '360': vues.profil.replace('id="voiture-360"',''), photo: vues.photo, interieur: vues.interieur, arriere: vues.arriere, jante: vues.jante
+  };
+  const legendes = {'360':'Vue 360° · schéma', photo:'Photo · extérieur', interieur:'Intérieur · tableau de bord', arriere:'Face arrière', jante:'Jante et pneu'};
 
   const vue = $('vue'), rotation = $('rotation'), angle = $('angle');
   const vignettes = document.querySelectorAll('.vignettes button');
@@ -379,7 +407,8 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
     rotation.hidden = v !== '360';
     const appliquer = () => {
       if (v === '360') { vue.dataset.face = ''; dessiner360(); }
-      else { vue.innerHTML = vues[v]; vue.dataset.face = ''; vue.setAttribute('aria-label', legendes[v]); }
+      else { vue.innerHTML = vues[v]; vue.dataset.face = ''; vue.setAttribute('aria-label', PHOTOS[v] ? PHOTOS[v][1] : legendes[v]); }
+      vue.closest('.scene').classList.toggle('en-photo', !!PHOTOS[v]);
       vue.classList.remove('sort');
     };
     if (reduit) return appliquer();
@@ -387,7 +416,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
   };
   vignettes.forEach(b => b.addEventListener('click', () => changerVue(b.dataset.vue)));
   angle.addEventListener('input', dessiner360);
-  changerVue('360');
+  changerVue('photo');
 
   // Prix et mensualité (indicatif, sans taux)
   $('prix').textContent = fcfa(PRIX); $('prix-mobile').textContent = fcfa(PRIX);
@@ -400,9 +429,12 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
 
   // Défauts annotés
   const defauts = [
-    {x:5, y:62, t:'Pare-chocs avant gauche', d:'Micro-rayure de 4 cm, vernis seulement. Sans incidence.', g:'léger'},
-    {x:44, y:24, t:'Pare-brise', d:'Impact de 2 mm hors champ de vision. Remplacé à la livraison.', g:'moyen'},
-    {x:78, y:74, t:'Jante arrière gauche', d:'Frottement de trottoir sur 3 cm. Retouche proposée.', g:'léger'}
+    {x:5, y:62, t:'Pare-chocs avant gauche', d:'Micro-rayure de 4 cm, vernis seulement. Sans incidence.', g:'léger',
+      v:'<path d="M0,40 C30,34 70,30 120,26 L120,90 L0,90 Z" fill="#4a5265"/><path d="M28,52 L70,44" stroke="#c9ced8" stroke-width="1.6" stroke-linecap="round"/><path d="M34,55 L60,50" stroke="#8b93a5" stroke-width="1"/>'},
+    {x:44, y:24, t:'Pare-brise', d:'Impact de 2 mm hors champ de vision. Remplacé à la livraison.', g:'moyen',
+      v:'<rect width="120" height="90" fill="#1d2740"/><path d="M0,0 L50,0 L20,90 L0,90 Z" fill="rgba(255,255,255,.07)"/><circle cx="72" cy="34" r="4" fill="none" stroke="#dfe4ee" stroke-width="1.4"/><path d="M72,30 L74,22 M76,34 L84,32 M71,38 L66,45 M68,33 L61,30" stroke="#dfe4ee" stroke-width=".9"/>'},
+    {x:78, y:74, t:'Jante arrière gauche', d:'Frottement de trottoir sur 3 cm. Retouche proposée.', g:'léger',
+      v:'<circle cx="60" cy="70" r="58" fill="#0b0d12"/><circle cx="60" cy="70" r="40" fill="#7b8396"/><circle cx="60" cy="70" r="12" fill="#3a4152"/><path d="M60,30 L60,58 M28,52 L50,64 M92,52 L70,64" stroke="#3a4152" stroke-width="6"/><path d="M26,46 C34,36 42,32 52,30" stroke="#c9ced8" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}
   ];
   const plan = $('plan'), liste = $('liste-defauts');
   defauts.forEach((d,i) => {
@@ -411,7 +443,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
     p.setAttribute('aria-label', `Défaut ${i+1} : ${d.t}`); p.setAttribute('aria-pressed','false'); p.dataset.i=i;
     plan.appendChild(p);
     const li = document.createElement('li');
-    li.innerHTML = `<button type="button" aria-pressed="false" data-i="${i}"><span class="n" aria-hidden="true">${i+1}</span><b>${d.t}<span class="gravite ${d.g==='léger'?'g-leger':'g-moyen'}">${d.g}</span></b><small>${d.d}</small></button>`;
+    li.innerHTML = `<button type="button" aria-pressed="false" data-i="${i}"><span class="n" aria-hidden="true">${i+1}</span><b>${d.t}<span class="gravite ${d.g==='léger'?'g-leger':'g-moyen'}">${d.g}</span></b><small>${d.d}</small><span class="photo-slot" aria-hidden="true"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">${d.v}</svg><span>Photo à fournir</span></span></button>`;
     liste.appendChild(li);
   });
   const choisir = i => document.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
@@ -436,13 +468,13 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
   // Similaires
   const sil = col => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="${CORPS}" fill="${col}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>`;
   const sim = [
-    ['Hyundai Santa Fe', '2022 · 29 000 km · Diesel · Auto', 24900000, '#9fb4d8'],
-    ['Mitsubishi Pajero Sport', '2021 · 52 000 km · Diesel · Auto', 21500000, '#c9ccd3'],
-    ['Kia Sorento', '2022 · 35 000 km · Essence · Auto', 23800000, '#6b7488']
+    ['Hyundai Santa Fe', '2022 · 29 000 km · Diesel · Auto', 24900000, '#9fb4d8', 'santafe-1'],
+    ['Mitsubishi Pajero Sport', '2021 · 52 000 km · Diesel · Auto', 21500000, '#c9ccd3', 'pajero-1'],
+    ['Kia Sorento', '2022 · 35 000 km · Essence · Auto', 23800000, '#6b7488', 'sorento-1']
   ];
-  $('similaires').innerHTML = sim.map(([m,meta,p,col],i) => `
+  $('similaires').innerHTML = sim.map(([m,meta,p,col,f],i) => `
     <a class="carte vehicule revele d${i}" href="#">
-      <div class="visuel" style="background:radial-gradient(70% 60% at 50% 70%, ${col}22, transparent)">${sil(col)}</div>
+      <div class="visuel visuel-photo">${photoV(f, m + ', photo d\'illustration', {ratio:'16/9'})}</div>
       <div class="infos"><h3>${m}</h3><p class="meta">${meta}</p><b>${fcfa(p)}</b></div>
     </a>`).join('');
 

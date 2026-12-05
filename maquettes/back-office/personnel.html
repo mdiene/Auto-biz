@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script src="../photo.js"></script>
+<title>Personnel et habilitations · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : équipe, rôles et matrice des habilitations (droits vérifiés côté serveur), journal des actions sensibles.">
+<link rel="stylesheet" href="bo.css">
+<style>
+.perso{display:grid;grid-template-columns:320px minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:1100px){.perso{grid-template-columns:minmax(0,1fr)}}
+.equipe{padding:.8rem;display:grid;gap:.5rem}
+.equipe ul{list-style:none;display:grid;gap:.4rem}
+.membre{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:10px;border:1px solid var(--ligne);background:var(--nuit);font-size:.82rem}
+.membre:focus-visible{outline:3px solid var(--sable);outline-offset:2px}
+.membre[aria-pressed=true]{border-color:var(--sable);box-shadow:inset 3px 0 0 var(--sable)}
+.membre .ini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.75rem;background:var(--nuit-3)}
+.membre b{display:block;font-size:.86rem}
+.membre small{color:var(--doux)}
+.etat{font-size:.74rem;font-weight:700;white-space:nowrap}
+.matrice{padding:1rem 1.1rem}
+.bandeau-serveur{display:flex;gap:.6rem;align-items:flex-start;border:1px solid rgba(63,191,138,.45);background:rgba(63,191,138,.08);border-radius:12px;padding:.7rem .85rem;font-size:.84rem;margin-bottom:.8rem}
+.bandeau-serveur svg{width:20px;height:20px;stroke:var(--vert-t,var(--vert));fill:none;stroke-width:2;flex:none;margin-top:.1rem}
+table.droits{width:100%;border-collapse:collapse;font-size:.84rem}
+table.droits th,table.droits td{padding:.5rem .55rem;border-bottom:1px solid var(--ligne);text-align:center}
+table.droits th:first-child,table.droits td:first-child{text-align:left}
+table.droits thead th{font-size:.72rem;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+table.droits input{width:18px;height:18px;accent-color:#e8b04b;cursor:pointer}
+table.droits td.niv{text-align:left;color:var(--doux);font-size:.78rem;white-space:nowrap}
+.interdit{color:var(--doux);font-size:.78rem}
+.pied-mat{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.journal{list-style:none;display:grid;gap:.35rem;font-size:.82rem}
+.journal li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:.6rem;padding:.45rem .6rem;border-radius:9px;background:var(--nuit);align-items:center}
+.journal time{color:var(--doux);font-variant-numeric:tabular-nums}
+.journal li.refus{border:1px solid rgba(239,107,91,.45)}
+.pied-mat .actions{max-width:100%;min-width:0}
+</style>
+<link rel="stylesheet" href="../photo.css">
+<link rel="stylesheet" href="../theme-jour.css">
+</head>
+<body data-module="personnel.html">
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, personnel et habilitations (module M11)</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="tableau-de-bord.html" aria-label="auto-biz back-office, tableau de bord">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules"><ul id="menu"></ul></nav>
+  </aside>
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Personnel et habilitations</h1><span class="date">Samedi 5 décembre 2026 · 18 collaborateurs</span></div>
+      <label class="recherche"><span class="sr">Collaborateur, rôle</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Collaborateur, rôle…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+    <main class="contenu">
+      <section class="kpis-4" aria-label="Synthèse du personnel">
+        <div class="carte kpi revele"><span class="lib">Collaborateurs actifs</span><span class="val">16 <small>sur 18</small></span><span class="sous">1 suspendu · 1 en congé</span></div>
+        <div class="carte kpi revele d1"><span class="lib">Rôles configurés</span><span class="val">6</span><span class="sous">Direction, ventes, location, import, chauffeur, comptable</span></div>
+        <div class="carte kpi revele d2"><span class="lib">Demandes d'accès</span><span class="val">3 <small>en attente</small></span><span class="sous">À valider par la direction</span></div>
+        <div class="carte kpi revele d3"><span class="lib">Contrôle des droits</span><span class="val" style="font-size:1.05rem;white-space:normal"><span class="serveur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Côté serveur</span></span><span class="sous">À chaque action, pour chaque rôle</span></div>
+      </section>
+      <div class="perso">
+        <section class="carte equipe revele" aria-labelledby="t-equipe">
+          <header style="display:flex;justify-content:space-between;align-items:center"><h2 id="t-equipe" style="font-size:1rem">Équipe</h2><button class="btn btn-or" type="button">+ Ajouter</button></header>
+          <label><span class="sr">Filtrer par rôle</span><select class="champ" style="width:100%"><option>Tous les rôles</option><option>Responsable location</option><option>Commercial</option><option>Chauffeur</option></select></label>
+          <ul id="equipe"></ul>
+        </section>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;min-width:0">
+          <section class="carte matrice revele" aria-labelledby="t-mat">
+            <header style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem"><div><h2 id="t-mat" style="font-size:1rem">Habilitations du rôle : Responsable location</h2><span class="sous" style="font-size:.8rem;color:var(--doux)">Appliqué à Aïssatou K. et à 1 autre collaborateur</span></div>
+              <label><span class="sr">Rôle affiché</span><select class="champ"><option>Responsable location</option><option>Commercial</option><option>Comptable</option><option>Chauffeur</option></select></label></header>
+            <p class="bandeau-serveur" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Ces droits sont vérifiés par le serveur à chaque action.</b> L'interface masque les boutons non autorisés pour le confort, mais ce masquage ne protège rien : une requête refusée est journalisée.</span></p>
+            <div class="tableau-defile">
+              <table class="droits">
+                <caption class="sr">Matrice des droits par module : consulter, créer, modifier, valider, annuler</caption>
+                <thead><tr><th scope="col">Module</th><th scope="col">Consulter</th><th scope="col">Créer</th><th scope="col">Modifier</th><th scope="col">Valider</th><th scope="col">Annuler</th><th scope="col">Portée</th></tr></thead>
+                <tbody id="droits"></tbody>
+              </table>
+            </div>
+            <div class="pied-mat"><span class="interdit">Supprimer une opération financière : aucun rôle (annulation tracée uniquement).</span><span class="actions"><button class="btn btn-ghost" type="button">Annuler les changements</button><button class="btn btn-or" type="button">Enregistrer (journalisé)</button></span></div>
+          </section>
+          <section class="carte panneau revele" aria-labelledby="t-audit">
+            <header><div><h2 id="t-audit">Journal des actions sensibles</h2><span class="sous">Aujourd'hui · conservé et non modifiable</span></div></header>
+            <ul class="journal">
+              <li><time>16:42</time><span>Moustapha N. a donné l'accès « ventes » à Khady N.</span><span class="puce p-vert">Accordé</span></li>
+              <li><time>15:18</time><span>Modification des droits du rôle Chauffeur (consulter les missions)</span><span class="puce p-bleu">Modifié</span></li>
+              <li class="refus"><time>09:15</time><span>Tentative de validation d'un paiement par un compte sans ce droit · refusée par le serveur</span><span class="puce p-rouge">Refusé</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="bo.js"></script>
+<script>
+(() => {
+  const eq = [
+    ['MN','Moustapha N.','Direction','p-vert','Actif'],['AK','Aïssatou K.','Responsable location','p-vert','Actif',1],['AD','Abdoulaye D.','Responsable import','p-vert','Actif'],
+    ['KN','Khady N.','Commerciale','p-vert','Actif'],['OS','Ousmane S.','Chauffeur','p-bleu','En mission'],['MD','Mariama D.','Comptable','p-vert','Actif'],['IF','Ibrahima F.','Chauffeur','p-rouge','Suspendu']
+  ];
+  document.getElementById('equipe').innerHTML = eq.map(([i,n,r,p,e,sel]) => `<li><button type="button" class="membre" aria-pressed="${!!sel}"><span class="ini" aria-hidden="true">${i}</span><span><b>${n}</b><small>${r}</small></span><span class="puce ${p}">${e}</span></button></li>`).join('');
+  document.getElementById('equipe').addEventListener('click', e => { const b = e.target.closest('.membre'); if (!b) return; document.querySelectorAll('.membre').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  const acts = ['Consulter','Créer','Modifier','Valider','Annuler'];
+  const m = [
+    ['Parc','11000','Lecture et réservation'],['Locations et contrats','11111','Complète'],['Cautions (restitution, retenue)','11110','Retenue sur justificatif'],
+    ['Ventes et devis','10000','Lecture seule'],['Finances, encaissements','11000','Saisie, sans validation'],['Importations','10000','Lecture seule'],['Personnel et habilitations','00000','Aucun accès']
+  ];
+  document.getElementById('droits').innerHTML = m.map(([mod,d,n]) => `<tr><th scope="row" style="font-weight:600">${mod}</th>${[...d].map((v,i) => `<td><input type="checkbox" ${v==='1'?'checked':''} aria-label="${acts[i]} : ${mod}"></td>`).join('')}<td class="niv">${n}</td></tr>`).join('');
+  reveler();
+})();
+</script>
+</body>
+</html>

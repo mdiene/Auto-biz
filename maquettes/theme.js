@@ -1,10 +1,15 @@
-/* auto-biz · maquettes v0 · bascule mode nuit / mode jour.
+/* auto-biz · maquettes v0 · bascule mode nuit / mode jour, et mode présentation.
    Nuit par défaut. ?theme=jour (ou nuit) dans l'URL l'emporte ; sinon le choix mémorisé par le bouton.
+   ?presentation=1 masque le bandeau « Maquette v0 » et les mentions techniques (pour les planches) ;
+   sans ce paramètre, le bandeau reste affiché.
    Chargé en tête de page pour éviter le flash ; aucune ressource externe. */
 (function () {
   var CLE = 'autobiz-theme';
   var d = document.documentElement;
-  var parametre = new URLSearchParams(location.search).get('theme');
+  var params = new URLSearchParams(location.search);
+  var parametre = params.get('theme');
+  var presentation = params.get('presentation') === '1';
+  if (presentation) d.setAttribute('data-presentation', '1');
   var memoire = null;
   try { memoire = localStorage.getItem(CLE); } catch (e) { /* stockage indisponible (file://, mode privé) */ }
   var theme = (parametre === 'jour' || parametre === 'nuit') ? parametre : (memoire === 'jour' ? 'jour' : 'nuit');
@@ -16,19 +21,22 @@
   var morceaux = location.pathname.split('/').filter(Boolean).slice(-2);
   d.setAttribute('data-page', morceaux.join('-').replace(/\.html$/, ''));
 
-  // Propage ?theme=jour aux liens internes vers d'autres maquettes
+  // Propage ?theme=jour et ?presentation=1 aux liens internes vers d'autres maquettes
   var propager = function (t) {
-    document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+    document.querySelectorAll('a[href$=".html"], a[href*=".html#"], a[href*=".html?"]').forEach(function (a) {
       var h = a.getAttribute('href');
-      if (/^[a-z]+:/i.test(h)) return;
+      if (/^[a-z]+:/i.test(h) || a.hasAttribute('data-sans-propagation')) return;
       var base = h.split('#')[0].split('?')[0], ancre = h.indexOf('#') >= 0 ? h.slice(h.indexOf('#')) : '';
-      a.setAttribute('href', base + (t === 'jour' ? '?theme=jour' : '') + ancre);
+      var q = [];
+      if (t === 'jour') q.push('theme=jour');
+      if (presentation) q.push('presentation=1');
+      a.setAttribute('href', base + (q.length ? '?' + q.join('&') : '') + ancre);
     });
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     var hote = document.querySelector('.bandeau-maquette');
-    if (!hote) return;
+    if (!hote) { if (theme === 'jour' || presentation) propager(theme); return; }
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'bouton-theme';
@@ -49,6 +57,6 @@
     });
     hote.appendChild(b);
     maj();
-    if (theme === 'jour') propager('jour');
+    if (theme === 'jour' || presentation) propager(theme);
   });
 })();

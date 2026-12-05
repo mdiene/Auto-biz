@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script src="../photo.js"></script>
+<title>Parc automobile · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : gestion du parc automobile (stock, statuts, provenance, prix, ancienneté en stock).">
+<link rel="stylesheet" href="bo.css">
+<style>
+.vehicule-cell{display:flex;align-items:center;gap:.75rem;min-width:240px}
+.vehicule-cell b{font-size:.9rem;display:block;white-space:nowrap}
+.vehicule-cell .ref{white-space:nowrap}
+table.liste td{white-space:nowrap;padding-left:.55rem;padding-right:.55rem}
+table.liste th{padding-left:.55rem;padding-right:.55rem}
+.vehicule-cell{min-width:0}
+.vehicule-cell .ref{font-size:.76rem;color:var(--doux);font-variant-numeric:tabular-nums}
+.age{font-variant-numeric:tabular-nums;white-space:nowrap}
+.age.vieux{color:var(--sable-t,var(--sable));font-weight:700}
+.prix b{display:block;font-size:.92rem}
+.btns{display:flex;gap:.35rem;justify-content:flex-end}
+.btns .btn{min-height:32px;padding:.3rem .65rem;font-size:.78rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn-ic{width:32px;padding:0}
+.repart{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:.5rem;gap:2px}
+.repart i{display:block;height:100%}
+.legende-parc{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.76rem;color:var(--doux);margin-top:.45rem}
+.legende-parc span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:.3rem;background:var(--c);vertical-align:-1px}
+.barre-filtres{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.vehicule-cell .photo-v.mini{width:72px;border-radius:8px}
+abbr{text-decoration:none}
+.btn-ic svg{width:16px;height:16px;flex:none}
+.btns .btn-ic{padding:0;width:34px}
+</style>
+<link rel="stylesheet" href="../photo.css">
+<link rel="stylesheet" href="../theme-jour.css">
+</head>
+<body data-module="parc.html">
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, parc automobile (module M1)</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="tableau-de-bord.html" aria-label="auto-biz back-office, tableau de bord">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules"><ul id="menu"></ul></nav>
+  </aside>
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Parc automobile</h1><span class="date">Samedi 5 décembre 2026 · 48 véhicules</span></div>
+      <label class="recherche"><span class="sr">Plaque, modèle, VIN</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Plaque, modèle, VIN…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+    <main class="contenu">
+      <div class="tete-page">
+        <div><h2>Gestion du parc</h2><p>48 véhicules · valeur du stock 812,4 M FCFA · concession Dakar Plateau</p></div>
+        <div class="actions"><button class="btn btn-ghost" type="button">Exporter (CSV)</button><button class="btn btn-or" type="button">+ Ajouter un véhicule</button></div>
+      </div>
+      <section class="kpis-4" aria-label="Répartition du parc">
+        <div class="carte kpi revele"><span class="lib">Disponibles à la vente</span><span class="val">26 <small>véh.</small></span><span class="sous">54 % du parc · 5 réservés en plus</span></div>
+        <div class="carte kpi revele d1"><span class="lib">En location</span><span class="val">9 <small>véh.</small></span><span class="sous"><span class="tend up">74 %</span> d'occupation sur 14 jours</span></div>
+        <div class="carte kpi alerte revele d2"><span class="lib">En maintenance</span><span class="val">5 <small>véh.</small></span><span class="sous"><span class="tend down">2 bloquants</span> · non réservables</span></div>
+        <div class="carte kpi revele d3"><span class="lib">Stock de plus de 90 jours</span><span class="val">6 <small>véh.</small></span><span class="sous"><span class="tend warn">98,4 M FCFA</span> immobilisés</span>
+        </div>
+      </section>
+      <section class="carte panneau revele" aria-labelledby="t-liste">
+        <h2 id="t-liste" class="sr">Liste des véhicules</h2>
+        <div class="barre-filtres">
+          <div class="onglets" role="group" aria-label="Filtrer par statut">
+            <button type="button" aria-pressed="true">Tous <b>48</b></button><button type="button" aria-pressed="false">Disponibles <b>26</b></button><button type="button" aria-pressed="false">Réservés <b>5</b></button><button type="button" aria-pressed="false">En location <b>9</b></button><button type="button" aria-pressed="false">Maintenance <b>5</b></button><button type="button" aria-pressed="false">En transit <b>3</b></button>
+          </div>
+          <div class="outils">
+            <label><span class="sr">Catégorie</span><select class="champ"><option>Toutes catégories</option><option>SUV</option><option>Berline</option><option>Pick-up</option><option>Minibus</option></select></label>
+            <label><span class="sr">Provenance</span><select class="champ"><option>Toutes provenances</option><option>Import</option><option>Achat local</option><option>Dépôt-vente</option></select></label>
+          </div>
+        </div>
+        <div class="tableau-defile">
+          <table class="liste">
+            <thead><tr><th scope="col">Véhicule</th><th scope="col">Catégorie</th><th scope="col">Provenance</th><th scope="col">Statut</th><th scope="col" class="num"><abbr title="Kilométrage">Km</abbr></th><th scope="col" class="num">En stock</th><th scope="col" class="num">Prix affiché</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="lignes"></tbody>
+          </table>
+        </div>
+        <div class="pagination"><span>1 à 8 sur 48 véhicules</span>
+          <span class="pages"><button type="button" aria-current="page" aria-label="Page 1">1</button><button type="button" aria-label="Page 2">2</button><button type="button" aria-label="Page 3">3</button><button type="button" aria-label="Page 6">6</button></span></div>
+      </section>
+      <p class="encart info">Un véhicule <b>vendu</b>, <b>retiré</b> ou <b>en maintenance</b> n'est ni réservable ni vendable : la règle est appliquée par la base, le bouton grisé n'en est que le reflet.</p>
+      <p class="credit-photos">Photos de véhicules : Wikimedia Commons, licences libres, auteurs cités · <a href="../photos/CREDITS.md">crédits photos</a></p>
+    </main>
+  </div>
+</div>
+<script src="bo.js"></script>
+<script>
+(() => {
+  const sil = c => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="${c}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="18" fill="#7b8396"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="18" fill="#7b8396"/></svg>`;
+  const statut = {dispo:['p-vert','Disponible'], resa:['p-violet','Réservé'], loc:['p-bleu','En location'], maint:['p-rouge','En maintenance'], transit:['p-sable','En transit']};
+  const prov = {imp:['p-gris','Import Belgique'], dub:['p-gris','Import Dubaï'], loc:['p-gris','Achat local'], dep:['p-gris','Dépôt-vente']};
+  const v = [
+    ['Toyota Land Cruiser Prado','2021','DK-0421-AX','…4821','SUV 7 places','imp','dispo',48200,'Diesel · auto',112,32500000,'#e9e6df'],
+    ['Hyundai Tucson','2020','DK-2231-AY','…9102','SUV compact','loc','loc',62400,'Diesel · auto',64,18200000,'#2f3542'],
+    ['Kia Sorento AWD','2022','DK-9042-AZ','…9014','SUV 7 places','dep','maint',38100,'Diesel · auto',41,24900000,'#2c4a73'],
+    ['Toyota RAV4 Hybride','2022','DK-1024-BA','…4851','Crossover','dub','transit',31480,'Hybride · auto',0,21576000,'#c9ccd2'],
+    ['Toyota Hilux 4x4','2019','DK-7710-AW','…4903','Pick-up','loc','dispo',84500,'Diesel · manuelle',97,16800000,'#f0efea'],
+    ['Peugeot 508','2021','DK-6025-BB','…1187','Berline','imp','resa',45900,'Essence · auto',23,15900000,'#7a1f24'],
+    ['Mitsubishi Pajero Sport','2020','DK-3307-AV','…7720','SUV 7 places','loc','maint',71200,'Diesel · manuelle',133,14500000,'#8b8f98'],
+    ['Toyota Corolla Hybride','2023','DK-1180-BC','…3346','Berline','imp','dispo',18700,'Hybride · auto',19,17400000,'#3a3f4a']
+  ];
+  const PH = {"Toyota Land Cruiser Prado": "prado-1", "Hyundai Tucson": "tucson-1", "Kia Sorento AWD": "sorento-1", "Toyota RAV4 Hybride": "rav4-1", "Toyota Hilux 4x4": "hilux-1", "Peugeot 508": "p508-1", "Toyota Corolla Hybride": "corolla-1", "Mitsubishi Pajero Sport": "pajero-1"};
+  document.getElementById('lignes').innerHTML = v.map(([m,a,pl,vin,cat,p,s,km,en,j,px,c]) => {
+    const bloque = s === 'maint' || s === 'resa';
+    return `<tr><td><div class="vehicule-cell">${photoV(PH[m], `${m} ${a}, photo d'illustration`, {ratio:'4/3', classe:'mini', lazy:false})}<span><b>${m}</b><span class="ref">${a} · ${pl} · VIN ${vin}</span></span></div></td>
+    <td>${cat}<small>${en}</small></td><td><span class="puce sans-point ${prov[p][0]}">${prov[p][1]}</span></td><td><span class="puce ${statut[s][0]}">${statut[s][1]}</span>${s==='maint'?'<small>Révision · freins</small>':''}${s==='transit'?'<small>Arrivée port 15 déc.</small>':''}</td>
+    <td class="num">${new Intl.NumberFormat('fr-FR').format(km)} km</td><td class="num"><span class="age ${j>90?'vieux':''}">${s==='transit'?'—':j+' j'}</span></td>
+    <td class="num prix"><b>${fcfa(px)}</b></td>
+    <td><div class="btns"><button type="button" class="btn btn-ghost" ${bloque?`disabled aria-disabled="true" title="${s==='maint'?'Non réservable : en maintenance':'Déjà réservé (acompte reçu)'}"`:''} aria-label="Réserver ${m}">Réserver</button><button type="button" class="btn btn-ghost btn-ic" aria-label="Modifier ${m}" title="Modifier"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></td></tr>`;
+  }).join('');
+  reveler();
+})();
+</script>
+</body>
+</html>

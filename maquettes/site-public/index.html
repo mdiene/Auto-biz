@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../theme.js"></script>
+<script src="../photo.js"></script>
 <title>auto-biz · Maquette v0 du site public</title>
 <meta name="description" content="Maquette v0 : site public d'un concessionnaire automobile à Dakar (vente, location avec ou sans chauffeur, importation).">
 <style>
@@ -92,6 +93,11 @@ section.bloc{padding:clamp(4rem,9vw,7.5rem) 0}
 .vehicule:hover{transform:translateY(-6px);border-color:#3a4152}
 .vehicule.cache{display:none}
 .vehicule .visuel{aspect-ratio:16/10;display:grid;place-items:center;padding:1.2rem;position:relative}
+.vehicule .visuel-photo{padding:0;display:block;aspect-ratio:auto}
+.vehicule .visuel-photo .photo-v{border-radius:0}
+.vehicule .visuel-photo .pastille{z-index:1}
+.vehicule:hover .photo-v img{transform:scale(1.03)}
+.photo-v img{transition:transform .6s var(--ease)}
 .vehicule .visuel svg{width:88%;transition:transform .6s var(--ease)}
 .vehicule:hover .visuel svg{transform:translateX(6px) scale(1.03)}
 .pastille{position:absolute;top:.8rem;left:.8rem;font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;background:rgba(63,191,138,.15);color:var(--vert-t,var(--vert));border:1px solid rgba(63,191,138,.35)}
@@ -155,6 +161,7 @@ footer{padding:3rem 0 5rem;color:var(--doux);font-size:.88rem;border-top:1px sol
   .frise::after{width:51%}
 }
 </style>
+<link rel="stylesheet" href="../photo.css">
 <link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
@@ -351,7 +358,8 @@ footer{padding:3rem 0 5rem;color:var(--doux);font-size:.88rem;border-top:1px sol
 </main>
 
 <footer>
-  <div class="wrap">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div>
+  <div class="wrap"><p class="credit-photos">Photos de véhicules : Wikimedia Commons, licences libres, auteurs cités · <a href="../photos/CREDITS.md">crédits photos</a></p></div>
+  <div class="wrap mention-maquette">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div>
 </footer>
 <a class="btn btn-wa wa-flottant" href="#espace" aria-label="Écrire sur WhatsApp">WhatsApp</a>
 
@@ -364,18 +372,18 @@ footer{padding:3rem 0 5rem;color:var(--doux);font-size:.88rem;border-top:1px sol
 
   // Catalogue fictif
   const vehicules = [
-    {m:'Toyota Land Cruiser Prado', a:2021, km:48000, c:'Diesel', b:'Auto', t:'suv', p:32500000, loc:true, col:'#d9dde6'},
-    {m:'Hyundai Tucson', a:2022, km:31000, c:'Essence', b:'Auto', t:'suv', p:18900000, loc:true, col:'#9fb4d8'},
-    {m:'Toyota Hilux', a:2020, km:76000, c:'Diesel', b:'Manuelle', t:'pickup', p:17500000, loc:false, col:'#e8e2d4'},
-    {m:'Kia K5', a:2022, km:22000, c:'Essence', b:'Auto', t:'berline', p:15800000, loc:true, col:'#c84b4b'},
-    {m:'Peugeot 508', a:2019, km:64000, c:'Diesel', b:'Auto', t:'berline', p:11200000, loc:false, col:'#7d889c'},
-    {m:'Mitsubishi L200', a:2021, km:55000, c:'Diesel', b:'Manuelle', t:'pickup', p:16400000, loc:true, col:'#f0f0f0'},
+    {f:'prado-1', m:'Toyota Land Cruiser Prado', a:2021, km:48000, c:'Diesel', b:'Auto', t:'suv', p:32500000, loc:true, col:'#d9dde6'},
+    {f:'tucson-1', m:'Hyundai Tucson', a:2022, km:31000, c:'Essence', b:'Auto', t:'suv', p:18900000, loc:true, col:'#9fb4d8'},
+    {f:'hilux-1', m:'Toyota Hilux', a:2020, km:76000, c:'Diesel', b:'Manuelle', t:'pickup', p:17500000, loc:false, col:'#e8e2d4'},
+    {f:'k5-1', m:'Kia K5', a:2022, km:22000, c:'Essence', b:'Auto', t:'berline', p:15800000, loc:true, col:'#c84b4b'},
+    {f:'p508-1', m:'Peugeot 508', a:2019, km:64000, c:'Diesel', b:'Auto', t:'berline', p:11200000, loc:false, col:'#7d889c'},
+    {f:'pajero-1', m:'Mitsubishi Pajero Sport', a:2021, km:55000, c:'Diesel', b:'Auto', t:'suv', p:16400000, loc:true, col:'#f0f0f0'},
   ];
   const silhouette = col => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="${col}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>`;
   const grille = document.getElementById('grille');
   grille.innerHTML = vehicules.map((v,i) => `
     <article class="carte vehicule revele d${i%3}" data-type="${v.t}" data-loc="${v.loc}">
-      <div class="visuel" style="background:radial-gradient(70% 60% at 50% 70%, ${v.col}22, transparent)">${v.loc ? '<span class="pastille">Aussi à louer</span>' : ''}${silhouette(v.col)}</div>
+      <div class="visuel visuel-photo">${photoV(v.f, v.m + ' ' + v.a + ', photo d\'illustration', {ratio:'16/10'})}${v.loc ? '<span class="pastille">Aussi à louer</span>' : ''}</div>
       <div class="infos">
         <h3>${v.m}</h3>
         <p class="meta">${v.a} · ${nombre(v.km)} km · ${v.c} · ${v.b}</p>

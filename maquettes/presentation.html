@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<title>Planche de présentation · auto-biz · Maquette v0</title>
+<meta name="description" content="Planche de présentation des maquettes auto-biz v0 : écrans dans des cadres de navigateur et de téléphone, détails agrandis.">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b; --bleu:#6fa8ff;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(70% 40% at 50% 0%,rgba(232,176,75,.10),transparent 70%),var(--nuit);color:var(--texte);line-height:1.45;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1320px,92vw);margin:0 auto}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.75rem;font-weight:700;padding:.2rem 1rem}
+header.tete{padding:2.6rem 0 1.6rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:-.03em}
+.logo span{color:var(--sable-t,var(--sable))}
+h1{font-size:clamp(1.8rem,3.2vw,2.7rem);letter-spacing:-.03em;line-height:1.1;margin-top:.5rem}
+h1 em{font-style:normal;color:var(--sable-t,var(--sable))}
+.tete p{color:var(--doux);max-width:60ch;margin-top:.5rem}
+.mention{font-size:.8rem;color:var(--doux);border:1px solid var(--ligne);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+section.planche{padding:1.2rem 0 2.4rem}
+.titre-sec{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
+.titre-sec h2{font-size:1.25rem;letter-spacing:-.02em}
+.titre-sec span{color:var(--doux);font-size:.9rem}
+
+/* Cadre navigateur */
+.navigateur{border-radius:14px;overflow:hidden;background:var(--nuit-2);border:1px solid #2f3546;box-shadow:0 30px 60px -30px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.25)}
+.navigateur .chrome{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;background:#161a24;border-bottom:1px solid #2f3546}
+.navigateur .pts{display:flex;gap:6px}
+.navigateur .pts i{width:11px;height:11px;border-radius:50%;background:#3a4152}
+.navigateur .url{flex:1;max-width:520px;margin:0 auto;font-size:.74rem;color:var(--doux);background:#0f1219;border:1px solid #2a3040;border-radius:8px;padding:.22rem .7rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecran{position:relative;aspect-ratio:1440/900;overflow:hidden;background:var(--nuit)}
+.ecran iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+
+/* Cadre téléphone */
+.telephone{width:100%;max-width:300px;border-radius:44px;padding:11px;background:#151821;box-shadow:0 0 0 1px #2a2f3d,0 40px 70px -30px rgba(0,0,0,.8)}
+.telephone .ecran{aspect-ratio:390/844;border-radius:34px}
+.telephone .ecran{padding-top:30px;background:var(--nuit)}
+.telephone .ecran iframe{width:390px;height:844px;top:30px}
+.telephone .encoche{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:999px;background:#05060a;z-index:2}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:2rem;align-items:center}
+.duo .telephone{justify-self:center}
+@media (max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.legende{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font-size:.85rem;color:var(--doux);flex-wrap:wrap}
+.legende a{color:var(--sable-t,var(--sable-2));font-weight:600}
+
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+@media (max-width:1000px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grille{grid-template-columns:minmax(0,1fr)}}
+.grille figure figcaption{margin-top:.6rem;font-size:.86rem;display:flex;justify-content:space-between;gap:.6rem}
+.grille figcaption b{font-weight:700}
+.grille figcaption a{color:var(--sable-t,var(--sable-2));font-weight:600;font-size:.82rem}
+
+/* Détails agrandis */
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+@media (max-width:1000px){.details{grid-template-columns:minmax(0,1fr)}}
+.zoom{position:relative;border-radius:20px;padding:1.4rem 1.4rem 1.2rem;background:var(--nuit-2);border:1px solid var(--ligne);box-shadow:0 24px 50px -28px rgba(0,0,0,.7);display:grid;gap:.75rem;align-content:start}
+.zoom .loupe{position:absolute;top:-12px;left:1.2rem;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--sable);color:#1a1206;border-radius:999px;padding:.2rem .65rem}
+.zoom .ou{font-size:.8rem;color:var(--doux)}
+.zoom h3{font-size:1.05rem}
+.zoom .gros{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.zoom dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;font-size:.88rem}
+.zoom dt{color:var(--doux)} .zoom dd{text-align:right}
+.zoom .btns{display:flex;gap:.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;flex:1;border:0;font:inherit;font-weight:700;min-height:44px;border-radius:12px;font-size:.92rem}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--texte);border:1px solid var(--ligne)}
+.puce{display:inline-flex;align-items:center;gap:.4rem;justify-self:start;font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:999px;background:rgba(232,176,75,.15);color:var(--sable-t,var(--sable))}
+.puce::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.puce.mer{background:rgba(111,168,255,.15);color:var(--bleu-t,var(--bleu))}
+.puce.vert{background:rgba(63,191,138,.15);color:var(--vert-t,var(--vert))}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:.2rem}
+.etapes li{height:8px;border-radius:4px;background:var(--nuit-3)}
+.etapes li.fait{background:var(--vert)}
+.etapes li.encours{background:var(--bleu);box-shadow:0 0 0 3px rgba(111,168,255,.25)}
+.etapes-lib{display:flex;justify-content:space-between;font-size:.78rem;color:var(--doux)}
+.navire{display:flex;align-items:center;gap:.9rem}
+.navire svg{width:64px;flex:none}
+.serveur{font-size:.8rem;color:var(--vert-t,var(--vert));font-weight:700}
+footer{padding:1.5rem 0 3rem;color:var(--doux);font-size:.85rem;border-top:1px solid var(--ligne)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="theme-jour.css">
+<style>
+html[data-theme="jour"] body{background:radial-gradient(70% 40% at 50% 0%,rgba(232,176,75,.16),transparent 70%),var(--nuit)}
+html[data-theme="jour"] .navigateur{border-color:#d6c9b2;box-shadow:0 30px 60px -32px rgba(70,50,20,.45),0 2px 6px rgba(70,50,20,.1)}
+html[data-theme="jour"] .navigateur .chrome{background:#efe6d5;border-color:#d6c9b2}
+html[data-theme="jour"] .navigateur .pts i{background:#c9bba2}
+html[data-theme="jour"] .navigateur .url{background:#fffdf9;border-color:#d6c9b2}
+html[data-theme="jour"] .telephone{background:#ddd3c1;box-shadow:0 0 0 1px #bdb09a,0 40px 70px -34px rgba(70,50,20,.45)}
+html[data-theme="jour"] .zoom{box-shadow:0 24px 50px -30px rgba(70,50,20,.45)}
+html[data-theme="jour"] .etapes li.fait{background:#1d8a57}
+html[data-theme="jour"] .etapes li.encours{background:#2f6fd0}
+</style>
+</head>
+<body>
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · planche de présentation</div>
+<div class="wrap">
+  <header class="tete">
+    <div>
+      <p class="logo">auto<span>·</span>biz</p>
+      <h1>Un concessionnaire, <em>trois écrans</em> :<br>le site, le back-office, le terrain.</h1>
+      <p>Site public, espace client, back-office et application terrain, pensés pour qu'on lise vite et que l'œil trouve ce qu'il cherche.</p>
+    </div>
+    <span class="mention">Maquette v0 · données fictives · décembre 2026</span>
+  </header>
+
+  <section class="planche" aria-labelledby="t1">
+    <div class="titre-sec"><h2 id="t1">Le site public</h2><span>Accueil sur ordinateur et sur téléphone</span></div>
+    <div class="duo">
+      <figure>
+        <div class="navigateur"><div class="chrome" aria-hidden="true"><span class="pts"><i></i><i></i><i></i></span><span class="url">concession.example · accueil</span></div>
+          <div class="ecran" inert><iframe title="Aperçu : accueil du site public, ordinateur" data-src="site-public/index.html" data-l="1440"></iframe></div></div>
+        <figcaption class="legende"><span>Accueil · catalogue, location, import, WhatsApp</span><a href="site-public/index.html">Ouvrir la maquette</a></figcaption>
+      </figure>
+      <figure>
+        <div class="telephone"><div class="ecran" inert><span class="encoche" aria-hidden="true"></span><iframe title="Aperçu : accueil du site public, téléphone" data-src="site-public/index.html" data-l="390"></iframe></div></div>
+        <figcaption class="legende" style="justify-content:center"><span>Téléphone, 390 px</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="planche" aria-labelledby="t2">
+    <div class="titre-sec"><h2 id="t2">Détails agrandis</h2><span>Ce que l'œil doit trouver du premier coup</span></div>
+    <div class="details">
+      <article class="zoom" aria-labelledby="z1">
+        <span class="loupe">Détail</span>
+        <p class="ou">Back-office · Finances, et application du patron</p>
+        <h3 id="z1">Paiement à valider</h3>
+        <span class="puce">Wave · en attente</span>
+        <span class="gros" id="montant-wave"></span>
+        <dl><dt>Opération</dt><dd>Acompte Kia Sorento</dd><dt>Client</dt><dd>Fatou Ndiaye</dd><dt>Référence</dt><dd>WV-90412</dd><dt>Saisi par</dt><dd>Khady N.</dd></dl>
+        <div class="btns"><span class="btn btn-or" aria-hidden="true">Valider</span><span class="btn btn-ghost" aria-hidden="true">Refuser</span></div>
+        <span class="serveur">Droit vérifié côté serveur, action journalisée</span>
+      </article>
+      <article class="zoom" aria-labelledby="z2">
+        <span class="loupe">Détail</span>
+        <p class="ou">Espace client · suivi d'importation</p>
+        <h3 id="z2">Toyota RAV4 Hybride · IMP-0187</h3>
+        <div class="navire">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4,26 L60,26 L52,36 L12,36 Z" fill="#6fa8ff"/><rect x="16" y="14" width="10" height="12" rx="1" fill="#e8b04b"/><rect x="28" y="10" width="10" height="16" rx="1" fill="#c9733b"/><rect x="40" y="16" width="10" height="10" rx="1" fill="#3fbf8a"/><path d="M2,39 C10,35 18,39 26,36 C34,39 42,35 50,38 C56,39 60,37 62,36" stroke="#6fa8ff" stroke-width="2" fill="none"/></svg>
+          <span class="puce mer" style="font-size:.95rem">En mer · étape 4 sur 7</span>
+        </div>
+        <ol class="etapes" aria-label="Étapes de l'import : 3 terminées, la 4e en cours, 3 à venir"><li class="fait"></li><li class="fait"></li><li class="fait"></li><li class="encours"></li><li></li><li></li><li></li></ol>
+        <div class="etapes-lib"><span>Commande</span><span>En mer</span><span>Livraison</span></div>
+        <dl><dt>Départ</dt><dd>Anvers, 20 nov.</dd><dt>Arrivée estimée</dt><dd>Port de Dakar, 15 déc.</dd><dt>Solde à régler</dt><dd>à l'arrivée</dd></dl>
+      </article>
+      <article class="zoom" aria-labelledby="z3">
+        <span class="loupe">Détail</span>
+        <p class="ou">Back-office · Locations</p>
+        <h3 id="z3">Caution, séparée des recettes</h3>
+        <span class="puce vert">Compte distinct</span>
+        <span class="gros" id="montant-caution"></span>
+        <dl><dt>Contrat</dt><dd>LOC-2026-0842</dd><dt>Reçue</dt><dd>Wave, 3 déc.</dd><dt>Retour prévu</dt><dd>9 déc.</dd><dt>Retenue</dt><dd>sur justificatif uniquement</dd></dl>
+        <div class="btns"><span class="btn btn-ghost" aria-hidden="true">Restituer</span><span class="btn btn-ghost" aria-hidden="true">Retenue</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="planche" aria-labelledby="t3">
+    <div class="titre-sec"><h2 id="t3">Le back-office</h2><span>Le tableau de bord du patron, puis les modules</span></div>
+    <figure>
+      <div class="navigateur"><div class="chrome" aria-hidden="true"><span class="pts"><i></i><i></i><i></i></span><span class="url">gestion.concession.example · tableau de bord</span></div>
+        <div class="ecran" inert><iframe title="Aperçu : tableau de bord du back-office" data-src="back-office/tableau-de-bord.html" data-l="1440"></iframe></div></div>
+      <figcaption class="legende"><span>Indicateurs, chiffre d'affaires et marge, alertes, planning des locations</span><a href="back-office/tableau-de-bord.html">Ouvrir la maquette</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="planche" aria-labelledby="t4">
+    <div class="titre-sec"><h2 id="t4">Les autres écrans</h2><span>Chaque vignette ouvre la maquette</span></div>
+    <div class="grille" id="grille"></div>
+  </section>
+
+  <footer>auto·biz — planche de présentation des maquettes v0 · Projet Mozaïc · marques citées à titre d'exemple ; noms, montants et entreprises fictifs.</footer>
+</div>
+<script>
+(() => {
+  const nf = new Intl.NumberFormat('fr-FR');
+  document.getElementById('montant-wave').textContent = nf.format(2500000) + ' FCFA';
+  document.getElementById('montant-caution').textContent = nf.format(500000) + ' FCFA';
+  const ecrans = [
+    ['site-public/fiche-vehicule.html','Fiche véhicule','défauts montrés, inspection'],
+    ['site-public/location.html','Réservation de location','5 étapes, caution à part'],
+    ['espace-client/suivi-import.html','Suivi d\'importation','espace client'],
+    ['back-office/parc.html','Parc automobile','statuts, ancienneté, prix'],
+    ['back-office/ventes.html','Ventes','pipeline et devis'],
+    ['back-office/locations.html','Locations','planning, état des lieux'],
+    ['back-office/clients.html','Clients','fiche, doublons, consentement'],
+    ['back-office/finances.html','Finances','validation, journal'],
+    ['back-office/personnel.html','Personnel','habilitations']
+  ];
+  document.getElementById('grille').innerHTML = ecrans.map(([u,t,s]) => `<figure><div class="navigateur"><div class="chrome" aria-hidden="true"><span class="pts"><i></i><i></i><i></i></span><span class="url">${t}</span></div><div class="ecran" inert><iframe title="Aperçu : ${t}" data-src="${u}" data-l="1440"></iframe></div></div><figcaption><span><b>${t}</b> · ${s}</span><a href="${u}" aria-label="Ouvrir la maquette : ${t}">Ouvrir</a></figcaption></figure>`).join('');
+
+  // Les aperçus s'affichent en mode présentation (sans bandeau) et dans le thème de la planche
+  const jour = document.documentElement.getAttribute('data-theme') === 'jour';
+  const q = '?presentation=1' + (jour ? '&theme=jour' : '&theme=nuit');
+  const iframes = [...document.querySelectorAll('iframe[data-src]')];
+  iframes.forEach(f => { f.src = f.dataset.src + q; });
+  const ajuster = () => iframes.forEach(f => { const l = +f.dataset.l; f.style.transform = `scale(${f.parentElement.clientWidth / l})`; });
+  ajuster(); addEventListener('resize', ajuster);
+})();
+</script>
+</body>
+</html>

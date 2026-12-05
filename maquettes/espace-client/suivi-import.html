@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../theme.js"></script>
+<script src="../photo.js"></script>
 <title>Suivi de mon import · Espace client auto-biz · Maquette v0</title>
 <meta name="description" content="Maquette v0 : espace client, suivi d'un dossier d'importation comme un colis (étapes, navire, documents, coût de revient, acomptes et solde).">
 <style>
@@ -80,6 +81,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .vehicule{padding:1.3rem;display:grid;gap:.8rem;align-content:start}
 .vehicule .visuel{aspect-ratio:16/8;border-radius:14px;background:radial-gradient(70% 60% at 50% 75%,rgba(232,176,75,.2),transparent),var(--nuit);display:grid;place-items:center;padding:.8rem}
 .vehicule .visuel svg{width:80%}
+.vehicule .visuel-photo{padding:0;overflow:hidden;aspect-ratio:auto;display:block;background:none}
 .vehicule dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.88rem}
 .vehicule dt{color:var(--doux)}
 .vehicule dd{text-align:right;font-weight:600}
@@ -161,6 +163,7 @@ tfoot td{color:var(--sable-t,var(--sable))}
   .revele{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="../photo.css">
 <link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
@@ -225,9 +228,7 @@ tfoot td{color:var(--sable-t,var(--sable))}
 
       <section class="carte vehicule revele d1" aria-labelledby="t-veh">
         <h2 id="t-veh" class="sr">Véhicule commandé</h2>
-        <div class="visuel" aria-hidden="true">
-          <svg viewBox="0 0 600 220"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="#6b8fb8"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>
-        </div>
+        <div class="visuel visuel-photo"><span class="photo-v" style="--ratio:16/9"><img src="../photos/rav4-1.webp" alt="Toyota RAV4 Hybride 2022, photo d'illustration" decoding="async" width="800" height="450"></span></div>
         <b style="font-size:1.1rem">Toyota RAV4 Hybride 2022</b>
         <dl>
           <dt>Kilométrage</dt><dd>38 400 km</dd>
@@ -293,7 +294,8 @@ tfoot td{color:var(--sable-t,var(--sable))}
         </section>
       </div>
     </div>
-    <p class="note">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus, navire, transitaire et prix fictifs.</p>
+    <p class="credit-photos">Photos de véhicules : Wikimedia Commons, licences libres, auteurs cités · <a href="../photos/CREDITS.md">crédits photos</a></p>
+    <p class="note mention-maquette">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus, navire, transitaire et prix fictifs.</p>
   </main>
 </div>
 

@@ -223,7 +223,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
               <div><span>Locations <b>21 %</b></span><span class="p"><i style="width:21%;background:var(--bleu)"></i></span></div>
               <div><span>Imports clients <b>6 %</b></span><span class="p"><i style="width:6%;background:var(--violet)"></i></span></div>
               <div><span>SAV et atelier <b>2 %</b></span><span class="p"><i style="width:2%;background:var(--vert)"></i></span></div>
-              <p class="legende" style="margin-top:.4rem"><span><i style="background:var(--sable)"></i>CA (M FCFA)</span><span><i style="background:var(--vert);height:3px"></i>Marge %</span></p>
+              <p class="legende" style="margin-top:.4rem"><span><i style="background:var(--sable)"></i>CA (M FCFA)</span><span><i style="background:var(--vert);height:3px"></i>Marge % (échelle de droite)</span></p>
             </div>
           </div>
           <dl class="stats-ventes">
@@ -291,7 +291,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
   };
   const entrees = [['Tableau de bord','accueil',0,true],['—','Exploitation'],['Parc','parc'],['Ventes','ventes',3],['Locations','loc',1],['Importations','imp'],['Clients','clients'],['Prospection','prosp'],['SAV','sav',2],['—','Gestion'],['Finances','fin',1],['Documents','docs'],['Personnel','pers'],['Rapports','rap']];
   $('menu').innerHTML = entrees.map(([n,k,nb,cur]) => n === '—' ? `<li class="titre-groupe" aria-hidden="true">${k}</li>` :
-    `<li><a href="#" ${cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${n}${nb?`<span class="nb" aria-label="${nb} en attente">${nb}</span>`:''}</a></li>`).join('');
+    `<li><a href="${({'Parc':'parc.html','Ventes':'ventes.html','Locations':'locations.html','Clients':'clients.html','Finances':'finances.html','Personnel':'personnel.html'})[n] || (cur ? 'tableau-de-bord.html' : '#')}" ${cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${n}${nb?`<span class="nb" aria-label="${nb} en attente">${nb}</span>`:''}</a></li>`).join('');
 
   // Indicateurs
   const spark = (pts, col) => { const max = Math.max(...pts), min = Math.min(...pts); const d = pts.map((v,i) => `${i?'L':'M'}${(i/(pts.length-1)*100).toFixed(1)},${(22-(v-min)/(max-min||1)*18).toFixed(1)}`).join(' '); return `<svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
@@ -310,11 +310,13 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
   const mois = ['déc.','janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.'];
   const ca = [118,92,101,97,124,109,95,88,113,121,131,146.8];
   const marge = [12.8,12.1,12.9,13.1,13.6,12.7,12.2,12.5,13.4,13.4,13.4,14.2];
-  const W=640,H=230,g=36,b=26,top=12, cw=(W-g-8)/12, max=160;
+  const W=640,H=230,g=36,d=40,b=26,top=12, cw=(W-g-d)/12, max=160;
   const y = v => top + (H-top-b) * (1 - v/max);
   const ym = v => top + (H-top-b) * (1 - (v-10)/6);
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chiffre d'affaires mensuel sur 12 mois, de 88 à 147 millions FCFA, marge de 12,1 à 14,2 %. Novembre est le meilleur mois.">`;
-  [0,40,80,120,160].forEach(v => svg += `<line x1="${g}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#262b38"/><text x="${g-6}" y="${y(v)+4}" fill="#a4abbb" font-size="11" text-anchor="end">${v}</text>`);
+  [0,40,80,120,160].forEach(v => svg += `<line x1="${g}" x2="${W-d+6}" y1="${y(v)}" y2="${y(v)}" stroke="#262b38"/><text x="${g-6}" y="${y(v)+4}" fill="#a4abbb" font-size="11" text-anchor="end">${v}</text>`);
+  // Échelle de marge, à droite
+  [10,12,14,16].forEach(v => svg += `<text x="${W-d+12}" y="${ym(v)+4}" fill="#3fbf8a" font-size="11">${v} %</text>`);
   ca.forEach((v,i) => {
     const x = g + i*cw + cw*.2, w = cw*.6, last = i === 11;
     svg += `<rect class="barre-ca" data-i="${i}" x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="4" fill="${last?'#e8b04b':'#8a6a33'}" style="transition-delay:${i*40}ms"/>`;
@@ -359,7 +361,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
     ['Mitsubishi L200','DK-3307 · pick-up',[[3,4,'mt','Pneus'],[4,12,'ac','Mission Tambacounda']]],
     ['Hyundai Santa Fe','DK-4418 · SUV 7 pl.',[[0,2,'ac','Délégation · Dakar'],[7,9,'op','Option · mariage']]],
     ['Peugeot 508','DK-6025 · berline',[[2,7,'sc','Diaspora · M. Kane'],[11,14,'ac','Séminaire Saly']]],
-    ['Toyota Hiace','DK-9001 · minibus 14 pl.',[[0,1,'mt','CT'],[3,6,'ac','Tabaski · transport famille'],[12,14,'ac','Excursion Lac Rose']]]
+    ['Toyota Hiace','DK-9001 · minibus 14 pl.',[[0,1,'mt','CT'],[3,6,'ac','Baptême · transport famille'],[12,14,'ac','Excursion Lac Rose']]]
   ];
   const G = $('gantt');
   let h = `<div class="jour" style="text-align:left;padding-left:0">Véhicule</div>` + jours.map((d,i) => `<div class="jour ${[0,6].includes(d.getDay())?'we':''} ${i===AUJ?'auj':''}">${fj.format(d).replace('.','')}<b>${d.getDate()}</b></div>`).join('');

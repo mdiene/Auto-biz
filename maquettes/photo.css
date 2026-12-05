@@ -1,0 +1,14 @@
+/* auto-biz · maquettes v0 · photos réelles de véhicules (BK-012).
+   Une seule classe commune : .photo-v (carte au fond neutre clair, ratio fixe, photo recadrée par object-fit).
+   Le détourage des miniatures viendra plus tard (BK-013) : il suffira de changer --fond-photo et object-fit.
+   Si un fichier manque, .photo-v.manquante affiche une silhouette neutre au lieu d'une image cassée. */
+.photo-v{--fond-photo:linear-gradient(180deg,#f7f6f3,#e8e5de);position:relative;display:block;overflow:hidden;border-radius:12px;
+  background:var(--fond-photo);aspect-ratio:var(--ratio,4/3);width:100%;flex:none}
+.photo-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--cadrage,50% 55%);display:block}
+.photo-v.manquante img{visibility:hidden}
+.photo-v.manquante{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 220'%3E%3Cpath d='M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z' fill='%23c9c3b6'/%3E%3Ccircle cx='150' cy='166' r='40' fill='%23a39c8e'/%3E%3Ccircle cx='468' cy='166' r='40' fill='%23a39c8e'/%3E%3C/svg%3E") center 45%/70% auto no-repeat,var(--fond-photo)}
+.photo-v.manquante::after{content:"Photo à venir";position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:.68rem;font-weight:700;color:#4f483d;letter-spacing:.02em}
+.credit-photos{display:none;font-size:.76rem;color:var(--doux);margin-top:.4rem}
+html.photos-presentes .credit-photos{display:block}
+.credit-photos a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.photo-v.mini.manquante::after{content:none}

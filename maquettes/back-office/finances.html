@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script src="../photo.js"></script>
+<title>Finances · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : encaissements par canal, paiement à valider, journal des opérations (annulation tracée, jamais de suppression), cautions séparées.">
+<link rel="stylesheet" href="bo.css">
+<style>
+.rangee-fin{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}
+@media (max-width:1100px){.rangee-fin{grid-template-columns:minmax(0,1fr)}}
+.canaux{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;margin:.4rem 0 .8rem}
+.canaux i{display:block;height:100%}
+.leg-canaux{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;font-size:.8rem}
+@media (max-width:800px){.leg-canaux{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.leg-canaux li{background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.5rem .6rem;display:grid;gap:.1rem}
+.leg-canaux li span{color:var(--doux);display:flex;align-items:center;gap:.35rem}
+.leg-canaux li span::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.leg-canaux b{white-space:nowrap}
+.a-valider{display:grid;gap:.7rem}
+.paiement{border:1px solid rgba(232,176,75,.5);background:rgba(232,176,75,.07);border-radius:12px;padding:.9rem 1rem;display:grid;gap:.4rem}
+.paiement .mt{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.paiement dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.82rem}
+.paiement dt{color:var(--doux)}.paiement dd{text-align:right}
+.paiement .btns{display:flex;gap:.5rem}.paiement .btns .btn{flex:1;min-height:40px}
+.wave{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#1d6fd6;color:#fff;font-weight:800;font-size:.8rem}
+tr.annule td{color:var(--doux)}
+tr.annule .mt-ann{text-decoration:line-through}
+.droit{font-size:.76rem;color:var(--doux);line-height:1.5}
+.solde{font-size:.78rem;color:var(--doux)}
+table.liste td{white-space:nowrap}
+.sept svg{width:100%;height:auto;margin-top:.4rem}
+</style>
+<link rel="stylesheet" href="../photo.css">
+<link rel="stylesheet" href="../theme-jour.css">
+</head>
+<body data-module="finances.html">
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, finances (module M9)</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="tableau-de-bord.html" aria-label="auto-biz back-office, tableau de bord">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules"><ul id="menu"></ul></nav>
+  </aside>
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Finances</h1><span class="date">Samedi 5 décembre 2026 · encaissements de décembre</span></div>
+      <label class="recherche"><span class="sr">N° de reçu, client, montant</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="N° de reçu, client, montant…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+    <main class="contenu">
+      <div class="tete-page">
+        <div><h2>Finances</h2><p>Décembre 2026 · encaissements, validations et journal des opérations</p></div>
+        <div class="actions"><div class="segment" role="group" aria-label="Période"><button type="button" aria-pressed="false">Jour</button><button type="button" aria-pressed="true">Mois</button><button type="button" aria-pressed="false">Année</button></div><button class="btn btn-ghost" type="button">Exporter pour le comptable</button></div>
+      </div>
+      <section class="kpis-5" aria-label="Indicateurs financiers">
+        <div class="carte kpi revele"><span class="lib">Encaissé ce mois</span><span class="val">38,6 M <small>FCFA</small></span><span class="sous">47 reçus émis</span></div>
+        <div class="carte kpi revele d1"><span class="lib">Recettes (hors cautions)</span><span class="val">34,4 M <small>FCFA</small></span><span class="sous"><span class="tend up">▲ 9 %</span> sur novembre à date</span></div>
+        <div class="carte kpi revele d2"><span class="lib">Cautions détenues</span><span class="val">4,25 M <small>FCFA</small></span><span class="sous">Compte distinct · 6 locations</span></div>
+        <div class="carte kpi alerte revele d3"><span class="lib">Créances échues</span><span class="val">9,35 M <small>FCFA</small></span><span class="sous"><span class="tend down">7 clients</span> · 2 à plus de 60 j</span></div>
+        <div class="carte kpi revele d4"><span class="lib">Dettes à 7 jours</span><span class="val">18,6 M <small>FCFA</small></span><span class="sous"><span class="tend warn">4 échéances</span> fournisseurs</span></div>
+      </section>
+      <div class="rangee-fin">
+        <section class="carte panneau revele" aria-labelledby="t-canaux">
+          <header><div><h2 id="t-canaux">Encaissements par canal</h2><span class="sous">Décembre, à date · 38,6 M FCFA</span></div></header>
+          <div class="canaux" role="img" aria-label="Wave 41 %, Orange Money 22 %, virement 24 %, espèces 9 %, chèque 4 %"><i style="width:41%;background:#3a86e8"></i><i style="width:22%;background:var(--cuivre)"></i><i style="width:24%;background:var(--violet)"></i><i style="width:9%;background:var(--vert)"></i><i style="width:4%;background:#8d94a5"></i></div>
+          <ul class="leg-canaux">
+            <li style="--c:#3a86e8"><span>Wave</span><b>15,8 M · 41 %</b></li>
+            <li style="--c:var(--cuivre)"><span>Orange Money</span><b>8,5 M · 22 %</b></li>
+            <li style="--c:var(--violet)"><span>Virement</span><b>9,3 M · 24 %</b></li>
+            <li style="--c:var(--vert)"><span>Espèces</span><b>3,5 M · 9 %</b></li>
+            <li style="--c:#8d94a5"><span>Chèque</span><b>1,5 M · 4 %</b></li>
+          </ul>
+          <h3 style="font-size:.88rem;margin-top:1rem">Encaissé sur 7 jours <span class="solde">(M FCFA, hors cautions)</span></h3>
+          <div id="sept" class="sept"></div>
+          <p class="solde" style="margin-top:.6rem">Solde client = factures − avoirs − encaissements. Les cautions sont comptées à part et n'entrent pas dans ces montants de recettes.</p>
+        </section>
+        <section class="carte panneau a-valider revele d1" aria-labelledby="t-valider">
+          <header><div><h2 id="t-valider">Paiement à valider</h2><span class="sous">1 sur 3 en attente</span></div><span class="puce p-sable">En attente</span></header>
+          <div class="paiement">
+            <b>Wave · acompte Kia Sorento</b>
+            <span class="mt">2 500 000 FCFA</span>
+            <dl><dt>Client</dt><dd>Fatou Ndiaye</dd><dt>Référence</dt><dd>WV-90412 · 5 déc. 09:12</dd><dt>Saisi par</dt><dd>Khady N. (ventes)</dd><dt>Opération</dt><dd>VD-2026-0229 · devis DV-2026-0104</dd></dl>
+            <div class="btns"><button class="btn btn-or" type="button">Valider</button><button class="btn btn-ghost" type="button">Refuser avec motif</button></div>
+          </div>
+          <p class="droit"><span class="serveur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Droit vérifié côté serveur</span> · validation réservée à la direction et au comptable, journalisée.</p>
+        </section>
+      </div>
+      <section class="carte panneau revele" aria-labelledby="t-journal">
+        <header><div><h2 id="t-journal">Journal des opérations</h2><span class="sous">Une opération n'est jamais supprimée : elle est annulée avec motif, et reste visible</span></div><div class="outils"><label><span class="sr">Mode de paiement</span><select class="champ"><option>Tous les modes</option><option>Wave</option><option>Orange Money</option><option>Virement</option><option>Espèces</option><option>Chèque</option></select></label></div></header>
+        <div class="tableau-defile">
+          <table class="liste">
+            <thead><tr><th scope="col">Date</th><th scope="col">N° de reçu</th><th scope="col">Opération</th><th scope="col">Mode</th><th scope="col">Saisi par</th><th scope="col">Statut</th><th scope="col" class="num">Montant</th></tr></thead>
+            <tbody id="journal"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="bo.js"></script>
+<script>
+(() => {
+  const st = {ok:['p-vert','Validé'], att:['p-sable','À valider'], ann:['p-rouge','Annulé'], cau:['p-violet','Caution · compte distinct']};
+  const j = [
+    ['5 déc. 09:12','RC-2026-0412','Acompte Kia Sorento · Fatou Ndiaye','Wave','Khady N.','att',2500000],
+    ['4 déc. 17:40','RC-2026-0411','Location LOC-2026-0845 · Touriste Saly','Orange Money','Ousmane D.','ok',740000],
+    ['4 déc. 16:05','RC-2026-0410','Caution LOC-2026-0845','Orange Money','Ousmane D.','cau',300000],
+    ['4 déc. 11:20','RC-2026-0409','Solde Toyota Hilux · Amadou Cissé','Virement','Comptable','ok',11800000],
+    ['3 déc. 15:02','RC-2026-0408','Acompte import RAV4 · Cabinet Sall','Wave','Khady N.','ok',8000000],
+    ['3 déc. 14:51','RC-2026-0407','Acompte import RAV4 · Cabinet Sall','Wave','Khady N.','ann',8000000,'Motif : doublon de saisie · annulé par la direction le 3 déc.'],
+    ['3 déc. 10:30','RC-2026-0406','Location LOC-2026-0842 · Cabinet Sall','Wave','Ousmane D.','ok',1450000]
+  ];
+  document.getElementById('journal').innerHTML = j.map(([d,n,o,m,a,s,mt,motif]) => `<tr class="${s==='ann'?'annule':''}"><td>${d}</td><td style="font-variant-numeric:tabular-nums">${n}</td><td>${o}${motif?`<small>${motif}</small>`:''}</td><td>${m}</td><td>${a}</td><td><span class="puce ${st[s][0]}">${st[s][1]}</span></td><td class="num"><b class="${s==='ann'?'mt-ann':''}">${fcfa(mt)}</b></td></tr>`).join('');
+
+  const jours = [['dim. 29',1.2],['lun. 30',4.8],['mar. 1',6.1],['mer. 2',3.4],['jeu. 3',9.45],['ven. 4',12.54],['sam. 5',0]];
+  const W=600,H=120,mx=14; let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Encaissements des 7 derniers jours, de 0 à 12,5 millions FCFA ; pic vendredi 4 décembre">`;
+  jours.forEach(([l,v],i) => { const w=W/7, x=i*w+w*.22, bh=(H-34)*v/mx, y=H-20-bh;
+    s+=`<rect x="${x}" y="${y}" width="${w*.56}" height="${Math.max(bh,1)}" rx="4" fill="${i===5?'#e8b04b':'#8a6a33'}"/><text x="${x+w*.28}" y="${H-5}" fill="#a4abbb" font-size="12" text-anchor="middle">${l}</text>`;
+    if (v) s+=`<text x="${x+w*.28}" y="${y-5}" fill="#eef0f4" font-size="12" font-weight="700" text-anchor="middle">${new Intl.NumberFormat('fr-FR').format(v)}</text>`; });
+  document.getElementById('sept').innerHTML = s + '</svg>';
+  reveler();
+})();
+</script>
+</body>
+</html>

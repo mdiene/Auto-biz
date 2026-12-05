@@ -101,11 +101,34 @@ html[data-theme="jour"] .resume-jour{background:linear-gradient(135deg,rgba(232,
 html[data-theme="jour"] .angles button.ok{background:linear-gradient(160deg,#fffdf9,#eee5d3);border-color:#9fd3b8}
 html[data-theme="jour"] .horsligne svg{stroke:var(--sable-t)}
 html[data-theme="jour"] .horsligne .rond{border-color:#a8731a;border-top-color:transparent}
-html[data-theme="jour"] .carte-route{background:#e8eef3}
-html[data-theme="jour"] .carte-route rect[fill="#0e1119"]{fill:#e8eef3}
-html[data-theme="jour"] .carte-route path[stroke="#1a1e29"]{stroke:#fffdf9}
-html[data-theme="jour"] .carte-route path[stroke="#161a24"]{stroke:#f6f1e7}
-html[data-theme="jour"] .carte-route path[fill="#14243a"]{fill:#c9dcee}
+html[data-theme="jour"] .carte-route{background:#cfe0ef}
+html[data-theme="jour"] .carte-route .mer{fill:#cfe0ef}
+html[data-theme="jour"] .carte-route .terre{fill:#f6f1e7}
+html[data-theme="jour"] .carte-route .relief{fill:#efe6d5}
+html[data-theme="jour"] .carte-route .voie-fine{stroke:#e6dccb}
+html[data-theme="jour"] .carte-route .voie{stroke:#d8ccb6}
+html[data-theme="jour"] .carte-route .autoroute{stroke:#cbbb9e}
+html[data-theme="jour"] .carte-route .autoroute-c{stroke:#f6f1e7}
+html[data-theme="jour"] .carte-route .peage{fill:#fffdf9;stroke:#a99c84}
+html[data-theme="jour"] .carte-route .ville{fill:#5b5347}
+html[data-theme="jour"] .carte-route [stroke="#0b0d12"]{stroke:#fffdf9}
 html[data-theme="jour"] #trace{stroke:#b07a1c}
 html[data-theme="jour"] .mission{box-shadow:0 -10px 30px -14px rgba(70,50,20,.35)}
 html[data-theme="jour"] .statut::after{background:#1c1914}
+
+/* ---------- Mode présentation (?presentation=1) : planches et captures sans bandeau ni mentions techniques ---------- */
+html[data-presentation] .bandeau-maquette,html[data-presentation] .mention-maquette{display:none!important}
+html[data-presentation] .app{min-height:100vh}
+html[data-theme="jour"] .graph text[fill="#3fbf8a"]{fill:var(--vert-t)}
+
+/* ---------- Modules du back-office (parc, ventes, locations, clients, finances, personnel) ---------- */
+html[data-theme="jour"] .mini-photo{background:radial-gradient(70% 60% at 50% 85%,rgba(232,176,75,.25),transparent 70%),linear-gradient(180deg,#efe7d8,#ddd0b9);border-color:#b9ab92}
+html[data-theme="jour"] .mini-photo::after{border-color:#6a6257}
+html[data-theme="jour"] .mini-photo svg{filter:drop-shadow(0 3px 3px rgba(70,50,20,.25))}
+html[data-theme="jour"] table.liste tbody tr:hover{background:rgba(60,45,20,.035)}
+html[data-theme="jour"] .dossier:hover{border-color:#cdbd9f}
+html[data-theme="jour"] .apercu{border:1px solid #e0d5c1;box-shadow:0 10px 26px -18px rgba(70,50,20,.45)}
+html[data-theme="jour"] .sept rect[fill="#8a6a33"]{fill:#d9b56e}
+html[data-theme="jour"] .sept rect[fill="#e8b04b"]{fill:#b87d17}
+html[data-theme="jour"] .photo-slot{border-color:#8f8270}
+html[data-theme="jour"] .gantt-grille .cel{border-left-color:rgba(60,45,20,.08)}

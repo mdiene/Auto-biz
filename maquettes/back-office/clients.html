@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script src="../photo.js"></script>
+<title>Clients · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : fiche client (CRM) : liste, doublons, historique des achats et locations, chronologie, tâches et consentement.">
+<link rel="stylesheet" href="bo.css">
+<style>
+.crm{display:grid;grid-template-columns:330px minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:1100px){.crm{grid-template-columns:minmax(0,1fr)}}
+.doublon{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.doublon p{display:flex;gap:.5rem;align-items:center}
+.doublon svg{width:18px;height:18px;stroke:var(--sable-t,var(--sable));fill:none;stroke-width:2;flex:none}
+.liste-clients{padding:.8rem;display:grid;gap:.6rem}
+.liste-clients ul{list-style:none;display:grid;gap:.45rem}
+.cli{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .5rem;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--ligne);background:var(--nuit);font-size:.8rem}
+.cli:focus-visible{outline:3px solid var(--sable);outline-offset:2px}
+.cli[aria-pressed=true]{border-color:var(--sable);box-shadow:inset 3px 0 0 var(--sable)}
+.cli b{font-size:.88rem}.cli span{color:var(--doux)}
+.cli .mt{text-align:right;font-weight:700;color:var(--texte);white-space:nowrap}
+.fiche{display:grid;gap:1rem}
+.entete-cli{padding:1rem 1.1rem;display:grid;gap:.9rem}
+.id-cli{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
+.initiales{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--nuit-3);border:1px solid var(--ligne);font-size:1.05rem}
+.id-cli h2{font-size:1.2rem}
+.id-cli p{font-size:.82rem;color:var(--doux)}
+.id-cli .actions{margin-left:auto}
+.chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media (max-width:800px){.chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chiffres div{background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.55rem .7rem}
+.chiffres dt{font-size:.74rem;color:var(--doux)}.chiffres dd{font-weight:800;font-size:1rem;white-space:nowrap}
+.grille2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media (max-width:900px){.grille2{grid-template-columns:minmax(0,1fr)}}
+.vehs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+@media (max-width:800px){.vehs{grid-template-columns:minmax(0,1fr)}}
+.vehs div{background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.55rem .7rem;font-size:.8rem;display:grid;gap:.15rem}
+.vehs span{color:var(--doux)}
+.chrono{list-style:none;display:grid;gap:.1rem;position:relative}
+.chrono li{display:grid;grid-template-columns:70px 14px minmax(0,1fr);gap:.6rem;font-size:.8rem;padding:.35rem 0}
+.chrono time{color:var(--doux);font-size:.74rem;text-align:right}
+.chrono i{width:10px;height:10px;border-radius:50%;background:var(--sable);margin-top:.3rem;box-shadow:0 0 0 3px rgba(232,176,75,.15)}
+.chrono i.v{background:var(--vert)}.chrono i.b{background:var(--bleu)}
+.chrono span{color:var(--doux);display:block}
+.taches{list-style:none;display:grid;gap:.45rem;font-size:.82rem}
+.taches li{background:var(--nuit);border:1px solid var(--ligne);border-radius:10px;padding:.55rem .7rem;display:grid;gap:.15rem}
+.taches li.urgent{border-color:rgba(232,176,75,.5)}
+.taches small{color:var(--doux)}
+.consent{font-size:.8rem;display:grid;gap:.3rem;margin-top:.7rem}
+.consent span{color:var(--doux)}
+</style>
+<link rel="stylesheet" href="../photo.css">
+<link rel="stylesheet" href="../theme-jour.css">
+</head>
+<body data-module="clients.html">
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, clients (module M5)</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="tableau-de-bord.html" aria-label="auto-biz back-office, tableau de bord">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules"><ul id="menu"></ul></nav>
+  </aside>
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Clients</h1><span class="date">Samedi 5 décembre 2026 · 412 clients</span></div>
+      <label class="recherche"><span class="sr">Client, téléphone, plaque</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Client, téléphone, plaque…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+    <main class="contenu">
+      <div class="encart alerte doublon revele" role="status">
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span><b>Doublon possible</b> : le numéro +221 77 000 41 90 figure sur 2 fiches (Moustapha Sow et M. Sow).</span></p>
+        <span class="actions"><button class="btn btn-ghost" type="button">Comparer</button><button class="btn btn-ghost" type="button">Fusionner (direction)</button></span>
+      </div>
+      <div class="crm">
+        <section class="carte liste-clients revele" aria-labelledby="t-liste">
+          <h2 id="t-liste" class="sr">Liste des clients</h2>
+          <label><span class="sr">Rechercher un client</span><input class="champ" style="width:100%" type="search" placeholder="Nom, téléphone, plaque…"></label>
+          <div class="onglets" role="group" aria-label="Type de client"><button type="button" aria-pressed="true">Tous <b>412</b></button><button type="button" aria-pressed="false">Particuliers <b>284</b></button><button type="button" aria-pressed="false">Entreprises <b>96</b></button><button type="button" aria-pressed="false">Diaspora <b>32</b></button></div>
+          <ul id="clients"></ul>
+        </section>
+        <div class="fiche">
+          <section class="carte entete-cli revele" aria-labelledby="t-cli">
+            <div class="id-cli">
+              <span class="initiales" aria-hidden="true">CS</span>
+              <div><h2 id="t-cli">Cabinet Sall et Associés <span class="puce p-sable" style="vertical-align:middle">Entreprise · fidèle</span></h2><p>Dakar Plateau · +221 33 000 12 40 · contact@cabinet-sall.example · conseiller : Ibrahima K.</p></div>
+              <span class="actions"><button class="btn btn-ghost" type="button">Appeler</button><button class="btn btn-ghost" type="button">WhatsApp</button><button class="btn btn-or" type="button">+ Opération</button></span>
+            </div>
+            <dl class="chiffres">
+              <div><dt>Achats et locations (cumul)</dt><dd>74,2 M FCFA</dd></div>
+              <div><dt>Véhicules actifs</dt><dd>3 véhicules</dd></div>
+              <div><dt>Solde à régler</dt><dd class="warn">2 500 000 FCFA</dd></div>
+              <div><dt>Dernier contact</dt><dd>Aujourd'hui 11:30</dd></div>
+            </dl>
+            <div class="onglets" role="group" aria-label="Sections de la fiche"><button type="button" aria-pressed="true">Vue d'ensemble</button><button type="button" aria-pressed="false">Achats <b>2</b></button><button type="button" aria-pressed="false">Locations <b>6</b></button><button type="button" aria-pressed="false">SAV <b>2</b></button><button type="button" aria-pressed="false">Paiements</button><button type="button" aria-pressed="false">Documents</button></div>
+            <div class="vehs">
+              <div><b>Toyota Land Cruiser Prado</b><span>DK-0421-AX · en location jusqu'au 9 déc.</span></div>
+              <div><b>Toyota RAV4 Hybride</b><span>Import IMP-0187 · arrivée prévue 15 déc.</span></div>
+              <div><b>Hyundai Tucson</b><span>Acheté en 2024 · révision à 60 000 km</span></div>
+            </div>
+          </section>
+          <div class="grille2">
+            <section class="carte panneau revele" aria-labelledby="t-chrono">
+              <header><h2 id="t-chrono">Chronologie</h2><span class="sous">14 interactions</span></header>
+              <ol class="chrono">
+                <li><time datetime="2026-12-05T11:30">Auj. 11:30</time><i aria-hidden="true"></i><div><b>Appel sortant · Ibrahima K.</b><span>Point sur la livraison du RAV4</span></div></li>
+                <li><time datetime="2026-12-03">3 déc.</time><i class="v" aria-hidden="true"></i><div><b>Paiement reçu · 8 000 000 FCFA</b><span>Acompte import RAV4 · Wave · reçu RC-2026-0398</span></div></li>
+                <li><time datetime="2026-12-03">3 déc.</time><i class="b" aria-hidden="true"></i><div><b>Contrat de location signé</b><span>LOC-2026-0842 · Prado avec chauffeur, 7 jours</span></div></li>
+                <li><time datetime="2026-11-28">28 nov.</time><i aria-hidden="true"></i><div><b>SAV · révision Prado</b><span>Contrôle 120 points à l'atelier</span></div></li>
+              </ol>
+            </section>
+            <section class="carte panneau revele d1" aria-labelledby="t-taches">
+              <header><h2 id="t-taches">Tâches et notes</h2><button class="btn btn-ghost" type="button">+ Ajouter</button></header>
+              <ul class="taches">
+                <li class="urgent"><b>Relancer le transitaire (document douane RAV4)</b><small>Échéance lundi 7 déc. · Ibrahima K.</small></li>
+                <li><b>Proposer la prolongation de location en janvier</b><small>Note de Khady N. · 2 déc.</small></li>
+              </ul>
+              <div class="consent">
+                <b>Données personnelles</b>
+                <span>Consentement aux messages WhatsApp : oui, recueilli le 12 mars 2026 (formulaire signé)</span>
+                <span>Durée de conservation : <span class="a-confirmer">à confirmer</span></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="bo.js"></script>
+<script>
+(() => {
+  const cl = [
+    ['Cabinet Sall et Associés','Entreprise · 3 véhicules',74200000,'p-vert','Actif',1],
+    ['Awa Diallo','Particulier · Almadies',25800000,'p-violet','Import en cours'],
+    ['Moustapha Sow','Particulier · 2 véhicules',14500000,'p-sable','Doublon possible'],
+    ['Société Transit Ouest','Entreprise · 6 véhicules',112000000,'p-bleu','En location'],
+    ['Fatou Ndiaye','Particulier · Mermoz',9350000,'p-gris','Prospect converti'],
+    ['Ousmane Diop','Diaspora · Paris',18900000,'p-violet','Import en cours']
+  ];
+  document.getElementById('clients').innerHTML = cl.map(([n,s,m,p,e,sel]) => `<li><button type="button" class="cli" aria-pressed="${!!sel}"><b>${n}</b><span class="mt">${millions(m)} FCFA</span><span>${s}</span><span style="text-align:right"><span class="puce sans-point ${p}">${e}</span></span></button></li>`).join('');
+  document.getElementById('clients').addEventListener('click', e => { const b = e.target.closest('.cli'); if (!b) return; document.querySelectorAll('.cli').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  reveler();
+})();
+</script>
+</body>
+</html>
