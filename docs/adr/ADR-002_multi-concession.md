@@ -20,6 +20,9 @@ Option 1 :
 - Personnalisation (marque blanche) : table `concession_parametres` (logo, couleurs, domaine, modèles PDF).
 - Une concession qui exige l'isolement physique pourra passer en option 3 en rejouant les mêmes migrations.
 
+## Vérifié par l'essai de pile (2026-12-05)
+EP-03 vert après correction : RLS par claim `concession_id` contrôlé contre `membres` (un claim usurpé ne donne accès à rien), **plus** clés étrangères composées, indispensables car la RLS ne s'applique pas aux contrôles de clés étrangères. Détail : `docs/cadrage/ESSAI_DE_PILE.md`.
+
 ## Conséquences
 - Test d'étanchéité obligatoire pour chaque table (REVIEW R-01).
 - Le super-administrateur plateforme n'a pas d'accès implicite aux données métier.

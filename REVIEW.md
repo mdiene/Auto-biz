@@ -6,6 +6,7 @@ Appliquées par `controleur`, `securite`, `/code-review` et `seetkat`. Un écart
 - R-01 Toute table métier porte `concession_id NOT NULL` et une politique RLS ; un test prouve qu'une concession ne lit ni n'écrit les données d'une autre.
 - R-02 Aucune requête côté client avec une clé de service. La clé `service_role` ne quitte jamais le serveur.
 - R-03 Les documents sensibles (pièces d'identité, permis, contrats, justificatifs) sont dans un stockage privé, servis par URL signée à durée courte. Jamais d'URL publique.
+- R-05 Toute relation entre deux tables métier passe par une clé étrangère composée `(concession_id, x_id) → (concession_id, id)` : la RLS ne protège pas les clés étrangères (constat de l'essai de pile du 2026-12-05). Les déclencheurs de contrôle sont `security definer` avec `search_path = ''`. Les tests d'assertion utilisent un code d'erreur distinct de celui du contrôle testé.
 - R-04 Données personnelles minimales ; champ de consentement et durée de conservation pour prospects et clients.
 
 ## Règles métier (invariants testés)

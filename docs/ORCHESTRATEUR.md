@@ -15,12 +15,12 @@ Plusieurs lots en parallèle : une session autonome par worktree, supervisée pa
 | Porte | Contenu | Livrables | Statut |
 |---|---|---|---|
 | G0 | Recherche, analyse du CDC v1.0 | `docs/cadrage/00_ETAPE0_BRIEF.md` | livré 2026-12-05, attend feu vert |
-| G1 | Benchmark, essai de pile (protocole écrit avant) | `jaraaf/auto-biz/bekneeg/benchmarks/`, `docs/cadrage/ESSAI_DE_PILE.md` | en cours |
+| G1 | Benchmark, essai de pile (protocole écrit avant) | `jaraaf/auto-biz/bekneeg/benchmarks/`, `docs/cadrage/ESSAI_DE_PILE.md` | en cours : essai base OK (EP-01 à 04, EP-07 base), web et mobile après Q1 |
 | G2 | PRD | `docs/cadrage/CDC_v2_renforce.md` → `docs/PRD.md` | brouillon (CDC v2) |
 | G3 | Spécifications par module, maquettes | `docs/specs/Mxx_*.md`, `maquettes/` | maquettes v0 |
 | G4 | Architecture, contrats d'interface et de base, conformité | `docs/adr/`, `docs/ARCHITECTURE.md`, skill `aegis-conformite-app` | ADR proposés |
 | G5 | Registre des risques et décisions | `docs/cadrage/RISQUES.md`, `docs/cadrage/DECISIONS.md` | brouillon |
-| G6 | Plan de recette | `docs/RECETTE.md` (`EX-xx`) | à faire |
+| G6 | Plan de recette | `docs/RECETTE.md` (`EX-xx`) | brouillon (transversal, M0, M1, M2, M3, M4, M9, M13, M14) |
 | G7 | Découpage en lots | `docs/cadrage/ROADMAP.md` (`ROAD-xx`) | brouillon |
 
 Le code démarre sur « GO codage » de Moussa, après G7.
