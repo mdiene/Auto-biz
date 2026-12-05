@@ -59,6 +59,8 @@ db/tests/              tests SQL (étanchéité, invariants)
 
 ## 4. Modèle de données logique (V1)
 
+Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/SCHEMA_DONNEES.md` et `docs/schema/*.png`.
+
 ### Socle (M0, M11)
 | Table | Rôle | Clés et contraintes notables |
 |---|---|---|
