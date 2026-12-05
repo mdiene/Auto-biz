@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
 <title>auto-biz · Sommaire des maquettes v0</title>
 <meta name="description" content="Sommaire des maquettes v0 d'auto-biz : site public, espace client, back-office et application mobile.">
 <style>
@@ -18,19 +19,22 @@ body{background:radial-gradient(60% 40% at 80% 0%,rgba(232,176,75,.14),transpare
 .bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
 .wrap{width:min(1100px,92vw);margin-inline:auto;padding:3rem 0 4rem}
 .logo{font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
-.logo span{color:var(--sable)}
-.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable);margin-top:2.2rem}
+.logo span{color:var(--sable-t,var(--sable))}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable-t,var(--sable));margin-top:2.2rem}
 h1{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.08;margin:.4rem 0 .8rem}
 .lead{color:var(--doux);max-width:62ch}
 h2{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin:2.6rem 0 1rem;font-weight:700}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;list-style:none}
 .grille a{display:grid;gap:.5rem;height:100%;padding:1.2rem;border-radius:var(--rayon);background:var(--nuit-2);border:1px solid var(--ligne);text-decoration:none;color:inherit;transition:transform .4s var(--ease),border-color .3s,background .3s}
 .grille a:hover{transform:translateY(-4px);border-color:#3a4152;background:var(--nuit-3)}
-.grille .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(232,176,75,.12);color:var(--sable)}
+.grille .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(232,176,75,.12);color:var(--sable-t,var(--sable))}
 .grille .ic svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .grille b{font-size:1.05rem}
 .grille p{color:var(--doux);font-size:.9rem}
-.grille small{color:var(--sable-2);font-size:.78rem;margin-top:auto}
+.grille small{color:var(--sable-2-t,var(--sable-2));font-size:.78rem;margin-top:auto}
+.jour-liens{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.jour-liens a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--ligne);background:var(--nuit-2);color:var(--texte);text-decoration:none;font-weight:600;font-size:.9rem;transition:border-color .3s,background .3s}
+.jour-liens a:hover{border-color:var(--sable);background:var(--nuit-3)}
 .captures{margin-top:2.6rem;padding:1.2rem 1.4rem;border-radius:var(--rayon);border:1px dashed var(--ligne);color:var(--doux);font-size:.9rem}
 .captures code{color:var(--texte)}
 footer{color:var(--doux);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--ligne);padding-top:1.4rem}
@@ -38,6 +42,7 @@ footer{color:var(--doux);font-size:.85rem;margin-top:3rem;border-top:1px solid v
 @keyframes monte{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="theme-jour.css">
 </head>
 <body>
 <div class="bandeau-maquette" role="note">Maquette v0 · données fictives · sommaire</div>
@@ -65,7 +70,18 @@ footer{color:var(--doux);font-size:.85rem;margin-top:3rem;border-top:1px solid v
     <li class="revele" style="animation-delay:.3s"><a href="mobile/app-terrain.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Application terrain</b><p>Accueil patron, état des lieux photo hors ligne, mission chauffeur.</p><small>M3 · M14</small></a></li>
   </ul>
 
-  <p class="captures">Captures d'écran (bureau 1440 px et mobile 390 px) : dossier <code>maquettes/captures/</code>.</p>
+  <h2>Mode jour</h2>
+  <ul class="jour-liens">
+    <li><a href="site-public/index.html?theme=jour">Accueil</a></li>
+    <li><a href="site-public/fiche-vehicule.html?theme=jour">Fiche véhicule</a></li>
+    <li><a href="site-public/location.html?theme=jour">Réservation de location</a></li>
+    <li><a href="espace-client/suivi-import.html?theme=jour">Suivi d'importation</a></li>
+    <li><a href="back-office/tableau-de-bord.html?theme=jour">Tableau de bord</a></li>
+    <li><a href="mobile/app-terrain.html?theme=jour">Application terrain</a></li>
+    <li><a href="index.html?theme=jour">Ce sommaire</a></li>
+  </ul>
+
+  <p class="captures">Captures d'écran (bureau 1440 px et mobile 390 px) : dossier <code>maquettes/captures/</code> (mode nuit) et <code>maquettes/captures/jour/</code> (mode jour). Le bouton du bandeau bascule le thème et le mémorise.</p>
   <footer>auto·biz — maquettes v0 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs. Direction visuelle à valider.</footer>
 </main>
 </body>

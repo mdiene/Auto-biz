@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
 <title>Toyota Land Cruiser Prado 2021 · auto-biz · Maquette v0 fiche véhicule</title>
 <meta name="description" content="Maquette v0 : fiche véhicule du site public (galerie, vue 360°, défauts annotés, inspection, fiche technique, prix et réservation).">
 <style>
@@ -20,7 +21,7 @@ img,svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1200px,92vw);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable-t,var(--sable))}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
 h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.3rem 0 1rem}
 .lead{color:var(--doux);max-width:60ch}
@@ -36,7 +37,7 @@ h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.3rem 0 1rem}
 header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
 .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--sable)}
+.logo span{color:var(--sable-t,var(--sable))}
 .nav ul{display:flex;gap:1.6rem;list-style:none}
 .nav ul a{text-decoration:none;color:var(--doux);font-weight:500}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--texte)}
@@ -52,7 +53,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdr
 .titre .meta{color:var(--doux);margin:.3rem 0 1rem}
 .puces{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
 .puce{font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--ligne);color:var(--doux)}
-.puce.ok{background:rgba(63,191,138,.12);color:var(--vert);border-color:rgba(63,191,138,.35)}
+.puce.ok{background:rgba(63,191,138,.12);color:var(--vert-t,var(--vert));border-color:rgba(63,191,138,.35)}
 
 /* Galerie */
 .galerie .scene{position:relative;aspect-ratio:16/10;border-radius:var(--rayon);overflow:hidden;
@@ -78,7 +79,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdr
 
 /* Bloc prix */
 .achat{position:sticky;top:84px;padding:1.4rem;display:grid;gap:1rem}
-.achat .prix{font-size:2.1rem;font-weight:800;color:var(--sable);line-height:1}
+.achat .prix{font-size:2.1rem;font-weight:800;color:var(--sable-t,var(--sable));line-height:1}
 .achat .sous{font-size:.85rem;color:var(--doux)}
 .mensualite{padding:1rem;border-radius:14px;background:var(--nuit);border:1px solid var(--ligne);display:grid;gap:.6rem}
 .mensualite .lignes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
@@ -92,7 +93,7 @@ select,input[type=number]{font:inherit;color:var(--texte);background:var(--nuit-
 .paiements{display:flex;flex-wrap:wrap;gap:.3rem .4rem;justify-content:center;font-size:.75rem;color:var(--doux)}
 .paiements b{color:var(--texte)}
 .confiance{list-style:none;display:grid;gap:.4rem;font-size:.85rem;color:var(--doux)}
-.confiance li::before{content:"✓ ";color:var(--vert);font-weight:800}
+.confiance li::before{content:"✓ ";color:var(--vert-t,var(--vert));font-weight:800}
 
 section.bloc{padding:3.5rem 0 0}
 
@@ -110,8 +111,8 @@ section.bloc{padding:3.5rem 0 0}
 .liste-defauts b{font-size:.95rem}
 .liste-defauts small{color:var(--doux);font-size:.83rem}
 .gravite{font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
-.g-leger{background:rgba(63,191,138,.14);color:var(--vert)}
-.g-moyen{background:rgba(232,176,75,.16);color:var(--sable)}
+.g-leger{background:rgba(63,191,138,.14);color:var(--vert-t,var(--vert))}
+.g-moyen{background:rgba(232,176,75,.16);color:var(--sable-t,var(--sable))}
 
 /* Inspection */
 .score{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin-bottom:1rem;flex-wrap:wrap}
@@ -130,8 +131,8 @@ details.cat summary .compte{font-size:.85rem;color:var(--doux)}
 details.cat[open] summary{border-bottom:1px solid var(--ligne)}
 details.cat ul{list-style:none;padding:.7rem 1rem 1rem;display:grid;gap:.35rem;font-size:.87rem}
 details.cat li{display:flex;justify-content:space-between;gap:1rem}
-details.cat li span:last-child{color:var(--vert);font-weight:600;white-space:nowrap}
-details.cat li.obs span:last-child{color:var(--sable)}
+details.cat li span:last-child{color:var(--vert-t,var(--vert));font-weight:600;white-space:nowrap}
+details.cat li.obs span:last-child{color:var(--sable-t,var(--sable))}
 
 /* Fiche technique */
 .technique{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
@@ -157,7 +158,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
 .barre-mobile{display:none}
 @media (max-width:960px){
   .barre-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem 4vw;background:rgba(11,13,18,.92);backdrop-filter:blur(12px);border-top:1px solid var(--ligne)}
-  .barre-mobile b{color:var(--sable);font-size:1.05rem;display:block;line-height:1.1}
+  .barre-mobile b{color:var(--sable-t,var(--sable));font-size:1.05rem;display:block;line-height:1.1}
   .barre-mobile small{color:var(--doux);font-size:.72rem}
   .achat{position:static}
 }
@@ -173,6 +174,7 @@ footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;
   details.cat summary .barre i{width:var(--v)}
 }
 </style>
+<link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
 <header class="nav">

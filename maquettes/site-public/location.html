@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
 <title>Réserver une location · auto-biz · Maquette v0</title>
 <meta name="description" content="Maquette v0 : parcours de réservation de location en cinq étapes (dates, véhicules disponibles, chauffeur et options, pré-check-in, récapitulatif).">
 <style>
@@ -19,7 +20,7 @@ svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1200px,92vw);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable-t,var(--sable))}
 h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
 .lead{color:var(--doux);max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:44px;
@@ -33,7 +34,7 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
 header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
 .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--sable)}
+.logo span{color:var(--sable-t,var(--sable))}
 .nav ul{display:flex;gap:1.6rem;list-style:none}
 .nav ul a{text-decoration:none;color:var(--doux);font-weight:500}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--texte)}
@@ -85,9 +86,9 @@ select,input[type=date],input[type=time],input[type=text]{font:inherit;color:var
 .option-vehicule .tarif{text-align:right}
 .option-vehicule .tarif b{display:block;font-size:1.1rem}
 .option-vehicule .tarif small{color:var(--doux);font-size:.78rem}
-.option-vehicule .etiq{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:rgba(63,191,138,.14);color:var(--vert);margin-top:.3rem}
+.option-vehicule .etiq{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:rgba(63,191,138,.14);color:var(--vert-t,var(--vert));margin-top:.3rem}
 .option-vehicule.indispo{opacity:.55;cursor:not-allowed}
-.option-vehicule.indispo .etiq{background:rgba(239,107,91,.15);color:#ff9b8f}
+.option-vehicule.indispo .etiq{background:rgba(239,107,91,.15);color:var(--rouge-t,#ff9b8f)}
 @media (max-width:600px){.option-vehicule{grid-template-columns:96px minmax(0,1fr)}.option-vehicule .tarif{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:baseline}}
 
 .choix-chauffeur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1.2rem}
@@ -110,16 +111,16 @@ select,input[type=date],input[type=time],input[type=text]{font:inherit;color:var
 .depot.ok{border-style:solid;border-color:rgba(63,191,138,.6);background:rgba(63,191,138,.06)}
 .depot .carte-id{width:100%;aspect-ratio:1.6;border-radius:10px;background:linear-gradient(135deg,#1f2433,#151925);border:1px solid var(--ligne);position:relative;overflow:hidden}
 .depot .etat{font-size:.82rem;color:var(--doux)}
-.depot.ok .etat{color:var(--vert)}
+.depot.ok .etat{color:var(--vert-t,var(--vert))}
 .alerte{margin-top:1rem;padding:.8rem 1rem;border-left:3px solid var(--sable);background:var(--nuit);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--doux)}
 
 .recap{display:grid;gap:.4rem}
 .recap .l{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--ligne);font-size:.92rem}
 .recap .l span:first-child{color:var(--doux)}
 .recap .l.total{border:0;padding-top:.8rem;font-size:1.05rem}
-.recap .l.total b{font-size:1.6rem;color:var(--sable)}
+.recap .l.total b{font-size:1.6rem;color:var(--sable-t,var(--sable))}
 .caution{margin-top:1rem;padding:1rem;border-radius:14px;border:1px solid rgba(63,191,138,.4);background:rgba(63,191,138,.06);display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center}
-.caution .ic{width:40px;height:40px;border-radius:12px;background:rgba(63,191,138,.18);display:grid;place-items:center;color:var(--vert);font-weight:800}
+.caution .ic{width:40px;height:40px;border-radius:12px;background:rgba(63,191,138,.18);display:grid;place-items:center;color:var(--vert-t,var(--vert));font-weight:800}
 .caution b.m{font-size:1.15rem;white-space:nowrap}
 .caution small{color:var(--doux);display:block}
 @media (max-width:600px){.caution{grid-template-columns:auto 1fr}.caution b.m{grid-column:2}}
@@ -136,13 +137,14 @@ select,input[type=date],input[type=time],input[type=text]{font:inherit;color:var
 .resume dt{color:var(--doux)}
 .resume dd{text-align:right;font-weight:600}
 .resume .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ligne);padding-top:.8rem}
-.resume .tot output{font-size:1.5rem;font-weight:800;color:var(--sable)}
+.resume .tot output{font-size:1.5rem;font-weight:800;color:var(--sable-t,var(--sable))}
 .note{font-size:.76rem;color:var(--doux)}
 @media (max-width:960px){.resume{position:static}}
 
 footer{margin-top:4rem;padding:2.5rem 0 3rem;color:var(--doux);font-size:.88rem;border-top:1px solid var(--ligne)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
 <header class="nav">

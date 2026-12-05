@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
 <title>Suivi de mon import · Espace client auto-biz · Maquette v0</title>
 <meta name="description" content="Maquette v0 : espace client, suivi d'un dossier d'importation comme un colis (étapes, navire, documents, coût de revient, acomptes et solde).">
 <style>
@@ -18,7 +19,7 @@ a{color:inherit}
 svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sable)}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sable-t,var(--sable))}
 h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:44px;
   padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;transition:transform .3s var(--ease),background .3s}
@@ -30,7 +31,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
 .bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
 .logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none}
-.logo span{color:var(--sable)}
+.logo span{color:var(--sable-t,var(--sable))}
 
 .cadre{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .lateral{background:var(--nuit-2);border-right:1px solid var(--ligne);padding:1.4rem 1rem;display:flex;flex-direction:column;gap:1.4rem}
@@ -55,7 +56,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .entete{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:end}
 .entete h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800}
 .entete .meta{color:var(--doux);font-size:.92rem}
-.statut{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;background:rgba(111,168,255,.12);color:var(--bleu);border:1px solid rgba(111,168,255,.35)}
+.statut{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;background:rgba(111,168,255,.12);color:var(--bleu-t,var(--bleu));border:1px solid rgba(111,168,255,.35)}
 .statut i{width:8px;height:8px;border-radius:50%;background:var(--bleu);animation:clign 1.6s infinite}
 @keyframes clign{50%{opacity:.25}}
 
@@ -71,7 +72,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .trajet dt{font-size:.75rem;color:var(--doux)}
 .trajet dd{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
 .eta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.eta b{font-size:1.5rem;color:var(--sable)}
+.eta b{font-size:1.5rem;color:var(--sable-t,var(--sable))}
 #navire{transition:transform 1.8s var(--ease)}
 .route-faite{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2s var(--ease)}
 .vu .route-faite{stroke-dashoffset:var(--fait)}
@@ -95,9 +96,9 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
 .frise li{text-align:center;position:relative;padding:0 .3rem;font-size:.82rem;color:var(--doux)}
 .frise .pt{width:36px;height:36px;margin:0 auto .6rem;border-radius:50%;display:grid;place-items:center;background:var(--nuit-2);border:2px solid var(--ligne);position:relative;z-index:1;font-weight:800;font-size:.85rem;color:var(--texte)}
 .frise li.fait .pt{background:var(--vert);border-color:var(--vert);color:#06140d}
-.frise li.encours .pt{background:var(--nuit);border-color:var(--sable);color:var(--sable);box-shadow:0 0 0 6px rgba(232,176,75,.15)}
+.frise li.encours .pt{background:var(--nuit);border-color:var(--sable);color:var(--sable-t,var(--sable));box-shadow:0 0 0 6px rgba(232,176,75,.15)}
 .frise li b{display:block;color:var(--texte);font-size:.88rem}
-.frise li.encours b{color:var(--sable)}
+.frise li.encours b{color:var(--sable-t,var(--sable))}
 .frise time{display:block;font-size:.75rem}
 @media (max-width:800px){
   .frise{grid-template-columns:minmax(0,1fr);gap:.2rem}
@@ -121,9 +122,9 @@ th,td{padding:.55rem .5rem;border-bottom:1px solid var(--ligne);text-align:right
 th:first-child,td:first-child{text-align:left;white-space:normal}
 thead th{font-size:.75rem;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
 tbody th{font-weight:500}
-tr.groupe th{color:var(--sable);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;padding-top:1rem;border-bottom:0}
+tr.groupe th{color:var(--sable-t,var(--sable));font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;padding-top:1rem;border-bottom:0}
 tfoot th,tfoot td{font-weight:800;font-size:1rem;border-bottom:0;padding-top:.8rem}
-tfoot td{color:var(--sable)}
+tfoot td{color:var(--sable-t,var(--sable))}
 .table-defile{overflow-x:auto}
 .taux{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
 .taux span{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--nuit);border:1px solid var(--ligne);color:var(--doux)}
@@ -141,12 +142,12 @@ tfoot td{color:var(--sable)}
 .versement b{white-space:nowrap}
 @media (max-width:480px){.versement{grid-template-columns:auto minmax(0,1fr)}.versement>b{grid-column:2}}
 .solde{display:flex;justify-content:space-between;align-items:baseline;padding:1rem;border-radius:14px;border:1px solid rgba(232,176,75,.4);background:rgba(232,176,75,.06);gap:1rem;flex-wrap:wrap}
-.solde b{font-size:1.5rem;color:var(--sable)}
+.solde b{font-size:1.5rem;color:var(--sable-t,var(--sable))}
 .solde small{display:block;color:var(--doux);font-size:.78rem}
 
 .docs{list-style:none;display:grid;gap:.5rem}
 .docs li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.6rem .7rem;border-radius:12px;background:var(--nuit)}
-.docs .ic{width:34px;height:40px;border-radius:6px;background:var(--nuit-3);border:1px solid var(--ligne);display:grid;place-items:center;font-size:.6rem;font-weight:800;color:var(--sable)}
+.docs .ic{width:34px;height:40px;border-radius:6px;background:var(--nuit-3);border:1px solid var(--ligne);display:grid;place-items:center;font-size:.6rem;font-weight:800;color:var(--sable-t,var(--sable))}
 .docs small{display:block;color:var(--doux);font-size:.76rem}
 .docs button{font:inherit;font-size:.82rem;font-weight:600;color:var(--texte);background:none;border:1px solid var(--ligne);border-radius:999px;padding:.4rem .8rem;cursor:pointer;min-height:44px;min-width:44px}
 .docs button:disabled{color:var(--doux);cursor:not-allowed;border-style:dashed}
@@ -160,6 +161,7 @@ tfoot td{color:var(--sable)}
   .revele{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
 <div class="bandeau-maquette" role="note">Maquette v0 · données fictives · espace client, suivi d'importation</div>
@@ -230,7 +232,7 @@ tfoot td{color:var(--sable)}
         <dl>
           <dt>Kilométrage</dt><dd>38 400 km</dd>
           <dt>Âge à l'import</dt><dd>4 ans · contrôle réglementaire à confirmer</dd>
-          <dt>Inspection avant achat</dt><dd style="color:var(--vert)">Faite · 112/120</dd>
+          <dt>Inspection avant achat</dt><dd style="color:var(--vert-t,var(--vert))">Faite · 112/120</dd>
           <dt>VIN</dt><dd>JTM•••••••••4821</dd>
         </dl>
         <div class="conseiller"><div><b>Ibrahima, votre conseiller</b><small>Répond en général en moins de 2 h</small></div><a class="btn btn-wa" href="#">WhatsApp</a></div>

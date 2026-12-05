@@ -1,0 +1,111 @@
+/* auto-biz · maquettes v0 · bouton de thème (les deux modes) et mode jour.
+   Le mode nuit reste celui défini dans chaque page ; tout ce qui suit le bouton ne s'applique
+   que sous html[data-theme="jour"]. Contrastes vérifiés par calcul (texte ≥ 4,5:1). */
+
+/* ---------- Bouton de thème, dans le bandeau « Maquette v0 » ---------- */
+.bouton-theme{font:inherit;font-size:.72rem;font-weight:700;color:#1a1206;background:rgba(255,255,255,.28);border:1.5px solid #1a1206;
+  border-radius:999px;padding:.05rem .6rem;margin-left:.6rem;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;line-height:1.2}
+.bouton-theme:hover{background:rgba(255,255,255,.5)}
+.bouton-theme:focus-visible{outline:2px solid #1a1206;outline-offset:2px}
+.bouton-theme[aria-pressed="true"]{background:#1a1206;color:#f4cf86}
+.bouton-theme-ic{width:.8rem;height:.8rem;border-radius:50%;background:#1a1206;box-shadow:inset -.25rem -.1rem 0 0 #e8b04b;flex:none}
+.bouton-theme[aria-pressed="true"] .bouton-theme-ic{background:#f4cf86;box-shadow:0 0 0 2px rgba(244,207,134,.35)}
+
+/* ---------- Palette jour ---------- */
+html[data-theme="jour"]{
+  --nuit:#f6f1e7; --nuit-2:#fffdf9; --nuit-3:#efe6d5; --ligne:#e0d5c1;
+  --texte:#1c1914; --doux:#5b5347;
+  /* teintes « texte » des accents : ≥ 4,5:1 sur #f6f1e7, #fffdf9 et #efe6d5 */
+  --sable-t:#865509; --sable-2-t:#865509; --vert-t:#17693f; --rouge-t:#a8241c; --bleu-t:#1f4f9c; --violet-t:#64379f; --doux-chaud:#6a4a12;
+  color-scheme:light;
+}
+html[data-theme="jour"] :focus-visible{outline-color:#865509}
+html[data-theme="jour"] body{background-color:var(--nuit)}
+html[data-theme="jour"] input,html[data-theme="jour"] select{color-scheme:light}
+
+/* Boutons, cartes, survols */
+html[data-theme="jour"] .btn-ghost{background:rgba(28,25,20,.04);border-color:#d6c9b2}
+html[data-theme="jour"] .btn-ghost:hover{background:rgba(28,25,20,.08)}
+html[data-theme="jour"] .btn-or{box-shadow:0 8px 24px -12px rgba(160,100,20,.55)}
+html[data-theme="jour"] .carte{box-shadow:0 1px 2px rgba(60,45,20,.05),0 10px 30px -22px rgba(60,45,20,.35)}
+html[data-theme="jour"] .vehicule:hover,html[data-theme="jour"] .grille a:hover,html[data-theme="jour"] .prospect:hover{border-color:#cdbd9f}
+
+/* En-têtes translucides et pastilles posées sur des visuels */
+html[data-theme="jour"]:not([data-page="site-public-index"]) header.nav{background:rgba(246,241,231,.96)}
+html[data-theme="jour"][data-page="site-public-index"] header.nav.solide{background:rgba(246,241,231,.9)}
+html[data-theme="jour"] .badge-flottant{background:rgba(255,253,249,.92);box-shadow:0 10px 30px -18px rgba(60,45,20,.5)}
+html[data-theme="jour"] .legende-vue,html[data-theme="jour"] .compteur-photos,html[data-theme="jour"] .rotation,
+html[data-theme="jour"] .carte-route .chip{background:rgba(255,253,249,.9)}
+html[data-theme="jour"] .barre-mobile{background:rgba(246,241,231,.95)}
+html[data-theme="jour"] .barre{background:rgba(246,241,231,.9)}
+
+/* Titre héros : dégradé foncé lisible (5,3:1 et 5,7:1 sur le fond) */
+html[data-theme="jour"] .hero h1 em{background:linear-gradient(90deg,#8a5a0b,#9c4416);-webkit-background-clip:text;background-clip:text}
+
+/* Studios photo : fond clair légèrement plus sombre pour détacher les carrosseries claires */
+html[data-theme="jour"] .vehicule .visuel,
+html[data-theme="jour"] .resume .visuel,
+html[data-theme="jour"][data-page="espace-client-suivi-import"] .vehicule .visuel{background:radial-gradient(70% 60% at 50% 78%,rgba(232,176,75,.28),transparent 70%),linear-gradient(180deg,#efe7d8,#ddd0b9)!important}
+html[data-theme="jour"] .galerie .scene{background:radial-gradient(70% 60% at 50% 78%,rgba(232,176,75,.3),transparent 70%),linear-gradient(180deg,#f1ebdf,#d9ccb4)}
+html[data-theme="jour"] .vehicule .visuel svg,html[data-theme="jour"] .resume .visuel svg,html[data-theme="jour"] .galerie .vue svg,
+html[data-theme="jour"] .voiture,html[data-theme="jour"] .option-vehicule svg,html[data-theme="jour"] .vignettes svg{filter:drop-shadow(0 6px 8px rgba(70,50,20,.22))}
+html[data-theme="jour"] .vignettes button{background:#efe7d8}
+
+/* Textes SVG codés en dur */
+html[data-theme="jour"] svg text[fill="#eef0f4"]{fill:var(--texte)}
+html[data-theme="jour"] svg text[fill="#a4abbb"],html[data-theme="jour"] svg text[fill="#525a6b"],html[data-theme="jour"] svg text[fill="#7d8597"]{fill:var(--doux)}
+html[data-theme="jour"] svg text[fill="#f4cf86"]{fill:var(--sable-t)}
+html[data-theme="jour"] .statut svg [stroke="#eef0f4"]{stroke:var(--texte)}
+
+/* ---------- Fiche véhicule ---------- */
+html[data-theme="jour"] .anneau circle[stroke="#1a1e29"]{stroke:#ebe2d0}
+html[data-theme="jour"] .anneau circle[stroke="#3fbf8a"]{stroke:#1d8a57}
+
+/* ---------- Location ---------- */
+html[data-theme="jour"] .option-vehicule.indispo{opacity:.78}
+html[data-theme="jour"] .depot .carte-id{background:linear-gradient(135deg,#f1ebdf,#e2d7c2)}
+html[data-theme="jour"] .depot.ok{background:rgba(63,191,138,.08)}
+
+/* ---------- Suivi d'import : carte maritime ---------- */
+html[data-theme="jour"] .trajet .carte-mer{background:radial-gradient(80% 100% at 30% 0%,rgba(111,168,255,.14),transparent),#e8eef3}
+html[data-theme="jour"] .carte-mer path[fill="#1a1e29"]{fill:#e6dbc6}
+html[data-theme="jour"] .carte-mer path[stroke="#2f3647"]{stroke:#a99c84}
+html[data-theme="jour"] .carte-mer [fill="#3fbf8a"]{fill:#1d8a57}
+html[data-theme="jour"] .versement:nth-child(1) .ic{color:var(--bleu-t)!important}
+html[data-theme="jour"] .versement:nth-child(2) .ic{color:var(--sable-t)!important}
+
+/* ---------- Tableau de bord ---------- */
+html[data-theme="jour"] .menu .titre-groupe{color:var(--doux)}
+html[data-theme="jour"] .graph line[stroke="#262b38"]{stroke:#e6dcc9}
+html[data-theme="jour"] .graph rect[fill="#8a6a33"]{fill:#d9b56e}
+html[data-theme="jour"] .graph rect[fill="#e8b04b"]{fill:#b87d17}
+html[data-theme="jour"] .graph [stroke="#3fbf8a"]{stroke:#1d8a57}
+html[data-theme="jour"] .graph circle[fill="#3fbf8a"]{fill:#1d8a57}
+html[data-theme="jour"] .spark path[stroke="#e8b04b"]{stroke:#a8731a}
+html[data-theme="jour"] .spark path[stroke="#ef6b5b"]{stroke:#c0392b}
+html[data-theme="jour"] .gantt-grille .jour.we,html[data-theme="jour"] .gantt-grille .cel.we{background:rgba(60,45,20,.035)}
+html[data-theme="jour"] .resa.sc{background:#dbe6f7;color:#1f3f75;box-shadow:inset 0 0 0 1px #b7cbea}
+html[data-theme="jour"] .resa.rt{background:#f9dcd8;color:#8a1f17;box-shadow:inset 0 0 0 2px #c53a2f}
+html[data-theme="jour"] .resa.op{background:#d6efe2;color:#145a38;box-shadow:inset 0 0 0 1px #a9d8bf}
+html[data-theme="jour"] .resa.mt{background:repeating-linear-gradient(135deg,#ece4d4 0 6px,#e1d7c4 6px 12px);color:var(--doux)}
+html[data-theme="jour"] .legende i[style*="#2d4f86"]{background:#dbe6f7!important;box-shadow:inset 0 0 0 1px #8fa9d6}
+html[data-theme="jour"] .legende i[style*="#1f5c45"]{background:#d6efe2!important;box-shadow:inset 0 0 0 1px #7fc2a0}
+html[data-theme="jour"] .legende i[style*="#8a2f27"]{background:#f9dcd8!important;box-shadow:inset 0 0 0 2px #c53a2f!important}
+html[data-theme="jour"] .legende i[style*="#2b3142"]{background:repeating-linear-gradient(135deg,#ece4d4 0 3px,#cfc3ad 3px 6px)!important}
+
+/* ---------- Application terrain ---------- */
+html[data-theme="jour"][data-page="mobile-app-terrain"] body{background:radial-gradient(60% 50% at 50% 0%,rgba(232,176,75,.18),transparent 70%),#ece5d8}
+html[data-theme="jour"] .cadre{border-color:#bfb39d;box-shadow:0 0 0 10px #ddd3c1,0 0 0 11px #bdb09a,0 40px 70px -34px rgba(70,50,20,.45),0 0 120px -40px rgba(232,176,75,.35)}
+html[data-theme="jour"] .onglets{background:rgba(255,253,249,.96)}
+html[data-theme="jour"] .resume-jour{background:linear-gradient(135deg,rgba(232,176,75,.22),rgba(201,115,59,.08)),var(--nuit-2)}
+html[data-theme="jour"] .angles button.ok{background:linear-gradient(160deg,#fffdf9,#eee5d3);border-color:#9fd3b8}
+html[data-theme="jour"] .horsligne svg{stroke:var(--sable-t)}
+html[data-theme="jour"] .horsligne .rond{border-color:#a8731a;border-top-color:transparent}
+html[data-theme="jour"] .carte-route{background:#e8eef3}
+html[data-theme="jour"] .carte-route rect[fill="#0e1119"]{fill:#e8eef3}
+html[data-theme="jour"] .carte-route path[stroke="#1a1e29"]{stroke:#fffdf9}
+html[data-theme="jour"] .carte-route path[stroke="#161a24"]{stroke:#f6f1e7}
+html[data-theme="jour"] .carte-route path[fill="#14243a"]{fill:#c9dcee}
+html[data-theme="jour"] #trace{stroke:#b07a1c}
+html[data-theme="jour"] .mission{box-shadow:0 -10px 30px -14px rgba(70,50,20,.35)}
+html[data-theme="jour"] .statut::after{background:#1c1914}

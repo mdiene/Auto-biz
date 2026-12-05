@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
 <title>Tableau de bord · Back-office auto-biz · Maquette v0</title>
 <meta name="description" content="Maquette v0 : tableau de bord du patron (indicateurs, graphiques, alertes, pipeline de prospection, planning des locations).">
 <style>
@@ -26,10 +27,10 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .btn-ghost{background:rgba(255,255,255,.05);color:var(--texte);border:1px solid var(--ligne)}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 
-.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 22px)}
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 22px);background:linear-gradient(90deg,var(--nuit-2) 228px,var(--ligne) 228px,var(--ligne) 229px,transparent 229px)}
 .menu{background:var(--nuit-2);border-right:1px solid var(--ligne);padding:1rem .8rem;display:flex;flex-direction:column;gap:1rem;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none;padding:.2rem .5rem}
-.logo span{color:var(--sable)}
+.logo span{color:var(--sable-t,var(--sable))}
 .logo small{display:block;font-size:.7rem;font-weight:600;color:var(--doux);letter-spacing:.08em;text-transform:uppercase}
 .concession{font-size:.8rem;padding:.5rem .6rem;border-radius:10px;background:var(--nuit);border:1px solid var(--ligne);color:var(--doux)}
 .concession b{color:var(--texte);display:block;font-size:.85rem}
@@ -38,7 +39,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .menu nav a:hover{background:var(--nuit-3);color:var(--texte)}
 .menu nav a[aria-current]{background:var(--nuit-3);color:var(--texte);box-shadow:inset 3px 0 0 var(--sable)}
 .menu nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.menu nav a .nb{margin-left:auto;font-size:.7rem;font-weight:700;background:rgba(239,107,91,.18);color:#ff9b8f;border-radius:999px;padding:.05rem .45rem}
+.menu nav a .nb{margin-left:auto;font-size:.7rem;font-weight:700;background:rgba(239,107,91,.18);color:var(--rouge-t,#ff9b8f);border-radius:999px;padding:.05rem .45rem}
 .menu .titre-groupe{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:#7d8597;padding:.6rem .6rem .2rem}
 .menu .titre-groupe{color:#8d94a5}
 
@@ -66,7 +67,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .kpi .val small{font-size:.75rem;font-weight:600;color:var(--doux);margin-left:.15rem}
 .kpi .sous{font-size:.74rem;color:var(--doux)}
 .kpi .tend{font-weight:700}
-.up{color:var(--vert)} .down{color:#ff9b8f} .warn{color:var(--sable)}
+.up{color:var(--vert-t,var(--vert))} .down{color:var(--rouge-t,#ff9b8f)} .warn{color:var(--sable-t,var(--sable))}
 .kpi svg.spark{height:24px;width:100%;margin-top:.2rem}
 .kpi.alerte{border-color:rgba(239,107,91,.45)}
 .kpi.alerte::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--rouge)}
@@ -89,7 +90,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .vu .graph .barre-ca{transform:scaleY(1)}
 .graph .ligne-marge{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s .4s var(--ease)}
 .vu .graph .ligne-marge{stroke-dashoffset:0}
-.graph .barre-ca:hover{fill:var(--sable-2)}
+.graph .barre-ca:hover{fill:var(--sable-2-t,var(--sable-2))}
 .infobulle{position:absolute;pointer-events:none;background:var(--nuit-3);border:1px solid var(--ligne);border-radius:8px;padding:.35rem .6rem;font-size:.78rem;opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-110%)}
 .infobulle.on{opacity:1}
 .cote{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:1rem;align-items:center}
@@ -112,10 +113,10 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .alertes .ic svg{width:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .alertes b{font-size:.86rem;display:block}
 .alertes small{font-size:.76rem;color:var(--doux);display:block}
-.ic.r{background:rgba(239,107,91,.15);color:#ff9b8f}
-.ic.s{background:rgba(232,176,75,.15);color:var(--sable)}
-.ic.b{background:rgba(111,168,255,.15);color:var(--bleu)}
-.ic.v{background:rgba(63,191,138,.15);color:var(--vert)}
+.ic.r{background:rgba(239,107,91,.15);color:var(--rouge-t,#ff9b8f)}
+.ic.s{background:rgba(232,176,75,.15);color:var(--sable-t,var(--sable))}
+.ic.b{background:rgba(111,168,255,.15);color:var(--bleu-t,var(--bleu))}
+.ic.v{background:rgba(63,191,138,.15);color:var(--vert-t,var(--vert))}
 
 /* Gantt */
 .gantt{overflow-x:auto}
@@ -123,8 +124,8 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .gantt-grille .jour{padding:.35rem 0;text-align:center;color:var(--doux);border-bottom:1px solid var(--ligne);line-height:1.2}
 .gantt-grille .jour b{display:block;color:var(--texte);font-size:.85rem}
 .gantt-grille .jour.we{background:rgba(255,255,255,.02)}
-.gantt-grille .jour.auj{color:var(--sable)}
-.gantt-grille .jour.auj b{color:var(--sable)}
+.gantt-grille .jour.auj{color:var(--sable-t,var(--sable))}
+.gantt-grille .jour.auj b{color:var(--sable-t,var(--sable))}
 .gantt-grille .veh{padding:.45rem .5rem .45rem 0;border-bottom:1px solid var(--ligne);display:flex;flex-direction:column;justify-content:center;min-height:42px}
 .gantt-grille .veh b{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gantt-grille .veh small{color:var(--doux);font-size:.72rem}
@@ -138,7 +139,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .resa.rt{background:#8a2f27;color:#ffe3df;box-shadow:inset 0 0 0 2px #ef6b5b}
 .resa.op{background:#1f5c45;color:#dcfff0}
 .trait-auj{position:absolute;top:0;bottom:0;width:2px;background:var(--sable);opacity:.8;pointer-events:none;z-index:2}
-.trait-auj::before{content:none;position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sable);font-weight:700;white-space:nowrap}
+.trait-auj::before{content:none;position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sable-t,var(--sable));font-weight:700;white-space:nowrap}
 
 /* Pipeline */
 .pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
@@ -152,9 +153,9 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .prospect b{font-size:.82rem}
 .prospect span{color:var(--doux)}
 .prospect .tag{justify-self:start;font-size:.66rem;font-weight:700;padding:.05rem .4rem;border-radius:999px}
-.t-vente{background:rgba(232,176,75,.15);color:var(--sable)}
-.t-loc{background:rgba(111,168,255,.15);color:var(--bleu)}
-.t-imp{background:rgba(178,140,255,.15);color:var(--violet)}
+.t-vente{background:rgba(232,176,75,.15);color:var(--sable-t,var(--sable))}
+.t-loc{background:rgba(111,168,255,.15);color:var(--bleu-t,var(--bleu))}
+.t-imp{background:rgba(178,140,255,.15);color:var(--violet-t,var(--violet))}
 .entonnoir{height:6px;border-radius:6px;background:var(--nuit-3);overflow:hidden}
 .entonnoir i{display:block;height:100%;background:var(--sable);border-radius:6px}
 
@@ -171,7 +172,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
 .revele{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .revele.vu{opacity:1;transform:none}
 .d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}.d4{transition-delay:.24s}.d5{transition-delay:.3s}.d6{transition-delay:.36s}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.menu{position:static;height:auto;flex-direction:row;flex-wrap:wrap;overflow:visible}.menu nav{width:100%}.menu ul{display:flex;overflow-x:auto}.menu nav a{white-space:nowrap}.menu .titre-groupe,.concession{display:none}.recherche{display:none}.cote{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}.menu{position:static;height:auto;flex-direction:row;flex-wrap:wrap;overflow:visible}.menu nav{width:100%}.menu ul{display:flex;overflow-x:auto}.menu nav a{white-space:nowrap}.menu .titre-groupe,.concession{display:none}.recherche{display:none}.cote{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .revele{opacity:1;transform:none}
@@ -179,6 +180,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
   .graph .ligne-marge{stroke-dashoffset:0}
 }
 </style>
+<link rel="stylesheet" href="../theme-jour.css">
 </head>
 <body>
 <div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, vue du patron</div>
