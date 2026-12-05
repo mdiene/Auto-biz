@@ -1,4 +1,4 @@
-#Requires -Version 7
+﻿#Requires -Version 7
 <#
 .SYNOPSIS
   Installe auto-biz dans l'environnement Mozaïc du poste de Moussa (à lancer par Moussa, depuis le dépôt cloné).
@@ -7,7 +7,8 @@
     2. copie jaraaf\auto-biz\ (Bëkk-néeg : idées, prompts, benchmarks) vers C:\IT-Mozaic\jaraaf\auto-biz\ ;
     3. affiche l'extrait de configuration à fusionner dans jaraaf.config.json (aucune écriture automatique) ;
     4. installe les agents (.claude\agents) ;
-    5. propose scratch.ps1 init sur le dépôt.
+    5. propose scratch.ps1 init sur le dépôt ;
+    6. vérifie la chaîne Jaraaf (jaraaf.ps1, Xamxam) et propose d'envoyer les fiches Bëkk-néeg BK-001 à BK-011 à Jaraaf.
   Aucun push, aucune action en ligne.
 #>
 param(
@@ -54,4 +55,20 @@ if (Confirmer "Installer les agents dans .claude\agents ?") {
 if (Confirmer "Lancer scratch.ps1 init sur $Depot ?") {
     pwsh -File (Join-Path $Racine 'scratch-kit\scratch.ps1') init -HostRepo $Depot
 }
+# 6. Chaîne Jaraaf : jaraaf.ps1 et Xamxam doivent être présents
+$jaraafPs1 = Join-Path $Racine 'scratch-kit\jaraaf\jaraaf.ps1'
+if (-not (Test-Path $jaraafPs1)) { throw "jaraaf.ps1 absent : $jaraafPs1" }
+$xamxam = Get-ChildItem -Path (Join-Path $Racine 'scratch-kit'), (Join-Path $Racine 'jaraaf') -Recurse -Depth 3 -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -match 'xamxam' } | Select-Object -First 1
+if ($xamxam) { Write-Host "Xamxam trouvé : $($xamxam.FullName)" }
+else { Write-Warning "Xamxam introuvable sous $Racine\scratch-kit ni $Racine\jaraaf : la chaîne Jaraaf est incomplète, à installer avant /jaraaf start." }
+
+# Fiches Bëkk-néeg déjà rédigées : à proposer à Jaraaf (ticket par fiche)
+$fiches = Get-ChildItem (Join-Path $dstJaraaf 'bekneeg\idees') -Filter 'BK-*.md' -ErrorAction SilentlyContinue | Sort-Object Name
+if ($fiches -and (Confirmer "Proposer à Jaraaf les $($fiches.Count) fiches Bëkk-néeg (jaraaf.ps1 proposer) ?")) {
+    foreach ($f in $fiches) {
+        pwsh -File $jaraafPs1 proposer -Projet auto-biz -Ticket $f.BaseName
+    }
+}
 Write-Host "Terminé. Ouvrir /jaraaf start auto-biz et /bekneeg start auto-biz."
+

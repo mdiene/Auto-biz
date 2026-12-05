@@ -17,6 +17,7 @@ Langue de travail : français. Monnaie : FCFA (XOF, sans décimales).
 
 - Cadrage : skill `mozaic-dev-method` (portes G0 à G7, feu vert de Moussa à chacune).
 - Session qui code : skill `scratch-methode` (Tabax). Supervision : `jaraaf`. Idées et benchmarks : `bekneeg`.
+- Chaîne obligatoire : idée ou remarque de Moussa (ou d'une autre session, par ex. Salya-RH) → `bekneeg` (fiche `BK-`, analyse, découpage) → `jaraaf.ps1 proposer` → Jaraaf tranche (J) ou Moussa (C), avec Xamxam, maillon interne de la chaîne Jaraaf → file À faire → session Tabax qui code. Aucun raccourci : une idée ne va pas directement à un agent sans fiche.
 - Pilotage : `claude --agent orchestrateur` (voir `docs/ORCHESTRATEUR.md`). L'orchestrateur ne code pas.
 - Agents : définitions dans `docs/agents/definitions/`, installées dans `.claude/agents/` par `outils/installer-agents.ps1` (lancé par Moussa).
 - Chaque agent rend un résumé de 15 lignes au plus et écrit `docs/agents/relais/AAAA-MM-JJ_<lot>_relais.md`.

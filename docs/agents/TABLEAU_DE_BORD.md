@@ -29,6 +29,7 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 3. Lancer les prompts de `jaraaf/auto-biz/bekneeg/prompts/` dans NotebookLM, Gemini, recherche approfondie Claude ; rapporter les résultats.
 4. Sur le poste Windows : `pwsh -File outils\installer-auto-biz.ps1` (déclare le projet dans Jaraaf, copie Bëkk-néeg, installe les agents, init Tabax).
 5. Valider la direction visuelle de la maquette v0 avec les porteurs.
+6. Chaîne de travail : vérifier que Xamxam est installé avec Jaraaf (l'installateur le cherche et avertit sinon), puis faire passer les fiches BK-001 à BK-011 par `jaraaf.ps1 proposer`. Si `proposer` exige une fiche créée par `jaraaf.ps1 idee`, recréer chaque fiche par `idee` en recopiant son texte. BK-011 (suggestions design de la session Salya-RH) est déjà en cours chez le designer : à régulariser par Jaraaf.
 
 ## Prochaines étapes (orchestrateur)
 - Après retour des benchmarks : `benchmarks/BK-00x.md` notés, recommandation, ADR-001 accepté ou modifié.

@@ -6,7 +6,7 @@ Charger chaque skill juste avant son étape. Un skill absent se note dans le HAN
 |---|---|
 | Cadrage, portes G0-G7 | `mozaic-dev-method`, `analyse-decision-critique`, `aegis-conformite-app` (G4), `ecc:architecture-decision-records`, `ecc:plan-prd` |
 | Idées, benchmarks | `bekneeg`, `anthropic-skills:deep-research`, `ecc:market-research`, `ecc:competitive-platform-analysis`, `notebooklm-access` |
-| Supervision | `jaraaf`, `mozaic-session-bridge` |
+| Supervision | `jaraaf` (avec Xamxam, maillon interne de la chaîne Jaraaf, installé sur le poste de Moussa), `mozaic-session-bridge` |
 | Lot (toute session qui code) | `scratch-methode` |
 | Base de données | `ecc:postgres-patterns`, `ecc:database-migrations`, Supabase agent skills (`npx skills add supabase/agent-skills`, à valider en J) |
 | Web (Next.js, si ADR-001 A) | `vercel:react-best-practices`, `ecc:frontend-patterns`, `ecc:nextjs-turbopack`, `modern-web-guidance:modern-web-guidance` |
