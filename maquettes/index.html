@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auto-biz · Sommaire des maquettes v0</title>
+<meta name="description" content="Sommaire des maquettes v0 d'auto-biz : site public, espace client, back-office et application mobile.">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --bleu:#6fa8ff;
+  --rayon:18px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(60% 40% at 80% 0%,rgba(232,176,75,.14),transparent 70%),var(--nuit);color:var(--texte);line-height:1.55;overflow-x:hidden;min-height:100vh}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:8px}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+.wrap{width:min(1100px,92vw);margin-inline:auto;padding:3rem 0 4rem}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
+.logo span{color:var(--sable)}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable);margin-top:2.2rem}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.02em;line-height:1.08;margin:.4rem 0 .8rem}
+.lead{color:var(--doux);max-width:62ch}
+h2{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin:2.6rem 0 1rem;font-weight:700}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;list-style:none}
+.grille a{display:grid;gap:.5rem;height:100%;padding:1.2rem;border-radius:var(--rayon);background:var(--nuit-2);border:1px solid var(--ligne);text-decoration:none;color:inherit;transition:transform .4s var(--ease),border-color .3s,background .3s}
+.grille a:hover{transform:translateY(-4px);border-color:#3a4152;background:var(--nuit-3)}
+.grille .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(232,176,75,.12);color:var(--sable)}
+.grille .ic svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grille b{font-size:1.05rem}
+.grille p{color:var(--doux);font-size:.9rem}
+.grille small{color:var(--sable-2);font-size:.78rem;margin-top:auto}
+.captures{margin-top:2.6rem;padding:1.2rem 1.4rem;border-radius:var(--rayon);border:1px dashed var(--ligne);color:var(--doux);font-size:.9rem}
+.captures code{color:var(--texte)}
+footer{color:var(--doux);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--ligne);padding-top:1.4rem}
+.revele{opacity:0;transform:translateY(16px);animation:monte .7s var(--ease) forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · sommaire</div>
+<main class="wrap">
+  <p class="logo">auto<span>·</span>biz</p>
+  <p class="eyebrow">Maquettes v0 · 5 décembre 2026</p>
+  <h1>Ce que l'on prévoit de construire</h1>
+  <p class="lead">Maquettes statiques pour valider la direction « showroom de nuit » et les parcours clés avant le codage. Toutes les données, marques, noms et prix sont fictifs. Chaque page s'ouvre directement dans un navigateur, sans connexion.</p>
+
+  <h2>Site public</h2>
+  <ul class="grille">
+    <li class="revele"><a href="site-public/index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><b>Accueil</b><p>Héros animé, recherche rapide, catalogue filtrable, location, import, inspection.</p><small>CDC §5 · M13</small></a></li>
+    <li class="revele" style="animation-delay:.06s"><a href="site-public/fiche-vehicule.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></span><b>Fiche véhicule</b><p>Galerie, vue 360°, défauts annotés, inspection, mensualité, acompte Wave / Orange Money.</p><small>M1 · M2</small></a></li>
+    <li class="revele" style="animation-delay:.12s"><a href="site-public/location.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Réservation de location</b><p>Cinq étapes : dates, véhicules libres, chauffeur et options, pré-check-in, récapitulatif avec caution séparée.</p><small>M3</small></a></li>
+  </ul>
+
+  <h2>Espace client</h2>
+  <ul class="grille">
+    <li class="revele" style="animation-delay:.18s"><a href="espace-client/suivi-import.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l2 3h14l2-3"/><path d="M5 17V9h14v8"/><path d="M12 9V3"/></svg></span><b>Suivi d'importation</b><p>Dossier suivi comme un colis : étapes, navire, conteneur, documents, coût de revient, acomptes et solde.</p><small>M4 · M9</small></a></li>
+  </ul>
+
+  <h2>Back-office et application</h2>
+  <ul class="grille">
+    <li class="revele" style="animation-delay:.24s"><a href="back-office/tableau-de-bord.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Tableau de bord du patron</b><p>Indicateurs, CA et marge, alertes, planning des locations sur 14 jours, pipeline, créances et dettes.</p><small>M9 · M12</small></a></li>
+    <li class="revele" style="animation-delay:.3s"><a href="mobile/app-terrain.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>Application terrain</b><p>Accueil patron, état des lieux photo hors ligne, mission chauffeur.</p><small>M3 · M14</small></a></li>
+  </ul>
+
+  <p class="captures">Captures d'écran (bureau 1440 px et mobile 390 px) : dossier <code>maquettes/captures/</code>.</p>
+  <footer>auto·biz — maquettes v0 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs. Direction visuelle à valider.</footer>
+</main>
+</body>
+</html>

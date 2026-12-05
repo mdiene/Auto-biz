@@ -103,10 +103,10 @@ section.bloc{padding:clamp(4rem,9vw,7.5rem) 0}
 
 /* Location */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-@media (max-width:860px){.duo{grid-template-columns:1fr}}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
 .estimateur{padding:1.6rem;display:grid;gap:1rem}
 .estimateur label{display:grid;gap:.25rem;font-size:.85rem;color:var(--doux)}
-.estimateur .ligne2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.estimateur .ligne2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem}
 .interrupteur{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border:1px solid var(--ligne);border-radius:12px}
 .interrupteur input{width:auto;accent-color:var(--sable);transform:scale(1.4)}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:1rem;border-top:1px dashed var(--ligne)}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver une location · auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : parcours de réservation de location en cinq étapes (dates, véhicules disponibles, chauffeur et options, pré-check-in, récapitulatif).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b;
+  --rayon:18px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nuit);color:var(--texte);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+.lead{color:var(--doux);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:44px;
+  padding:.8rem 1.3rem;border-radius:999px;text-decoration:none;transition:transform .3s var(--ease),background .3s,box-shadow .3s}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;box-shadow:0 8px 30px -10px rgba(232,176,75,.6)}
+.btn-or:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--texte);border:1px solid var(--ligne)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--sable)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;color:var(--doux);font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--texte)}
+@media (max-width:860px){.nav ul{display:none}}
+
+.entete{padding:2.2rem 0 1.4rem;position:relative}
+.entete::before{content:"";position:absolute;inset:-40px 0 0;background:radial-gradient(50% 80% at 80% 20%,rgba(232,176,75,.15),transparent 70%);pointer-events:none;z-index:-1}
+.entete h1{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:800;margin:.3rem 0 .5rem}
+
+/* Étapes */
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1.2rem 0 1.6rem;counter-reset:e}
+.etapes button{width:100%;font:inherit;color:var(--doux);background:none;border:0;cursor:pointer;text-align:left;display:grid;gap:.45rem;padding:.2rem 0;min-height:44px}
+.etapes button:disabled{cursor:default}
+.etapes .trait{height:4px;border-radius:4px;background:var(--ligne);overflow:hidden}
+.etapes .trait i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sable),var(--cuivre));transition:width .6s var(--ease)}
+.etapes li.fait .trait i,.etapes li.actif .trait i{width:100%}
+.etapes .lib{font-size:.85rem;font-weight:600;display:flex;gap:.45rem;align-items:center}
+.etapes .num{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;border:1px solid var(--ligne)}
+.etapes li.fait .num{background:var(--vert);border-color:var(--vert);color:#06140d}
+.etapes li.actif .num{background:var(--sable);border-color:var(--sable);color:#1a1206}
+.etapes li.actif .lib{color:var(--texte)}
+@media (max-width:760px){.etapes .lib .txt{display:none}.etapes li.actif .lib .txt{display:inline}.etapes{grid-template-columns:repeat(5,auto);justify-content:space-between}.etapes li.actif{flex:1}}
+
+.zone{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1.5rem;align-items:start}
+@media (max-width:960px){.zone{grid-template-columns:minmax(0,1fr)}}
+.panneau{padding:1.6rem;min-height:420px}
+.panneau h2{font-size:1.45rem;margin-bottom:.3rem}
+.panneau .lead{margin-bottom:1.2rem;font-size:.95rem}
+.pas{display:none}
+.pas.actif{display:block;animation:entre .5s var(--ease)}
+@keyframes entre{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.pas.actif.retour{animation-name:entreG}
+@keyframes entreG{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.grille-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+@media (max-width:600px){.grille-champs{grid-template-columns:minmax(0,1fr)}}
+label.champ{display:grid;gap:.3rem;font-size:.85rem;color:var(--doux)}
+select,input[type=date],input[type=time],input[type=text]{font:inherit;color:var(--texte);background:var(--nuit);border:1px solid var(--ligne);border-radius:12px;padding:.65rem .8rem;width:100%;min-height:44px;color-scheme:dark}
+.raccourcis{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.raccourcis button{font:inherit;font-size:.85rem;font-weight:600;color:var(--doux);background:var(--nuit);border:1px solid var(--ligne);border-radius:999px;padding:.5rem .9rem;cursor:pointer;min-height:40px}
+.raccourcis button[aria-pressed=true]{background:var(--texte);color:var(--nuit)}
+
+.dispo{display:grid;gap:.8rem}
+.option-vehicule{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.9rem 1rem;border-radius:14px;border:2px solid var(--ligne);background:var(--nuit);cursor:pointer;transition:border-color .25s,transform .3s var(--ease)}
+.option-vehicule:hover{transform:translateY(-2px)}
+.option-vehicule:has(input:checked){border-color:var(--sable);background:var(--nuit-3)}
+.option-vehicule:has(input:focus-visible){outline:3px solid var(--sable);outline-offset:3px}
+.option-vehicule input{position:absolute;opacity:0;pointer-events:none}
+.option-vehicule .meta{font-size:.82rem;color:var(--doux)}
+.option-vehicule .tarif{text-align:right}
+.option-vehicule .tarif b{display:block;font-size:1.1rem}
+.option-vehicule .tarif small{color:var(--doux);font-size:.78rem}
+.option-vehicule .etiq{display:inline-block;font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:rgba(63,191,138,.14);color:var(--vert);margin-top:.3rem}
+.option-vehicule.indispo{opacity:.55;cursor:not-allowed}
+.option-vehicule.indispo .etiq{background:rgba(239,107,91,.15);color:#ff9b8f}
+@media (max-width:600px){.option-vehicule{grid-template-columns:96px minmax(0,1fr)}.option-vehicule .tarif{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:baseline}}
+
+.choix-chauffeur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1.2rem}
+@media (max-width:600px){.choix-chauffeur{grid-template-columns:minmax(0,1fr)}}
+.tuile{position:relative;display:grid;gap:.3rem;padding:1rem;border-radius:14px;border:2px solid var(--ligne);background:var(--nuit);cursor:pointer;transition:border-color .25s}
+.tuile:has(input:checked){border-color:var(--sable);background:var(--nuit-3)}
+.tuile:has(input:focus-visible){outline:3px solid var(--sable);outline-offset:3px}
+.tuile input{position:absolute;opacity:0}
+.tuile b{font-size:1rem}
+.tuile small{color:var(--doux)}
+.options{list-style:none;display:grid;gap:.5rem}
+.options label{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;border:1px solid var(--ligne);border-radius:12px;cursor:pointer;min-height:48px}
+.options input{width:22px;height:22px;accent-color:var(--sable);flex:none}
+.options .g{display:flex;gap:.8rem;align-items:center}
+.options small{color:var(--doux);white-space:nowrap}
+
+.depots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+@media (max-width:600px){.depots{grid-template-columns:minmax(0,1fr)}}
+.depot{border:2px dashed var(--ligne);border-radius:14px;padding:1rem;display:grid;gap:.6rem;justify-items:start;transition:border-color .3s,background .3s}
+.depot.ok{border-style:solid;border-color:rgba(63,191,138,.6);background:rgba(63,191,138,.06)}
+.depot .carte-id{width:100%;aspect-ratio:1.6;border-radius:10px;background:linear-gradient(135deg,#1f2433,#151925);border:1px solid var(--ligne);position:relative;overflow:hidden}
+.depot .etat{font-size:.82rem;color:var(--doux)}
+.depot.ok .etat{color:var(--vert)}
+.alerte{margin-top:1rem;padding:.8rem 1rem;border-left:3px solid var(--sable);background:var(--nuit);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--doux)}
+
+.recap{display:grid;gap:.4rem}
+.recap .l{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--ligne);font-size:.92rem}
+.recap .l span:first-child{color:var(--doux)}
+.recap .l.total{border:0;padding-top:.8rem;font-size:1.05rem}
+.recap .l.total b{font-size:1.6rem;color:var(--sable)}
+.caution{margin-top:1rem;padding:1rem;border-radius:14px;border:1px solid rgba(63,191,138,.4);background:rgba(63,191,138,.06);display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center}
+.caution .ic{width:40px;height:40px;border-radius:12px;background:rgba(63,191,138,.18);display:grid;place-items:center;color:var(--vert);font-weight:800}
+.caution b.m{font-size:1.15rem;white-space:nowrap}
+.caution small{color:var(--doux);display:block}
+@media (max-width:600px){.caution{grid-template-columns:auto 1fr}.caution b.m{grid-column:2}}
+.paiement{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+
+.navigation{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--ligne)}
+
+/* Résumé latéral */
+.resume{position:sticky;top:84px;padding:1.3rem;display:grid;gap:.9rem}
+.resume h2{font-size:1.05rem}
+.resume .visuel{aspect-ratio:16/9;border-radius:12px;background:radial-gradient(70% 60% at 50% 75%,rgba(232,176,75,.2),transparent),var(--nuit);display:grid;place-items:center;padding:.8rem}
+.resume .visuel svg{width:88%;transition:opacity .4s}
+.resume dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;font-size:.88rem}
+.resume dt{color:var(--doux)}
+.resume dd{text-align:right;font-weight:600}
+.resume .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ligne);padding-top:.8rem}
+.resume .tot output{font-size:1.5rem;font-weight:800;color:var(--sable)}
+.note{font-size:.76rem;color:var(--doux)}
+@media (max-width:960px){.resume{position:static}}
+
+footer{margin-top:4rem;padding:2.5rem 0 3rem;color:var(--doux);font-size:.88rem;border-top:1px solid var(--ligne)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="bandeau-maquette" role="note">Maquette v0 · données fictives · réservation de location</div>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="auto-biz, accueil">auto<span>·</span>biz</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html#catalogue">Acheter</a></li>
+        <li><a href="location.html" aria-current="page">Louer</a></li>
+        <li><a href="index.html#import">Importer</a></li>
+        <li><a href="index.html#inspection">Reprise &amp; inspection</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ghost" href="../espace-client/suivi-import.html">Espace client</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="entete">
+    <p class="eyebrow">Location avec ou sans chauffeur</p>
+    <h1>Réservez en cinq étapes</h1>
+    <p class="lead">Les dates d'abord : nous ne vous montrons que les véhicules réellement libres sur la période.</p>
+  </div>
+
+  <nav aria-label="Étapes de la réservation">
+    <ol class="etapes" id="etapes"></ol>
+  </nav>
+
+  <div class="zone">
+    <form class="carte panneau" id="parcours" aria-live="polite" onsubmit="event.preventDefault()">
+      <!-- 1 -->
+      <section class="pas" data-pas="1" aria-labelledby="t1">
+        <h2 id="t1" tabindex="-1">Dates et lieu de prise en charge</h2>
+        <p class="lead">Heures d'agence : 8 h – 20 h. Livraison possible à domicile, à l'hôtel ou à l'aéroport AIBD.</p>
+        <div class="grille-champs">
+          <label class="champ">Départ<input type="date" id="d-depart"></label>
+          <label class="champ">Heure de départ<input type="time" id="h-depart" value="09:00"></label>
+          <label class="champ">Retour<input type="date" id="d-retour"></label>
+          <label class="champ">Heure de retour<input type="time" id="h-retour" value="18:00"></label>
+          <label class="champ">Lieu de prise en charge
+            <select id="lieu"><option>Agence Dakar Plateau</option><option selected>Aéroport AIBD (+ 15 000 FCFA)</option><option>Livraison à domicile, Dakar</option></select>
+          </label>
+          <label class="champ">Destination prévue
+            <select id="zone"><option>Dakar et environs</option><option selected>Intérieur du pays (Thiès, Saly, Mbour)</option><option>Tout le Sénégal</option></select>
+          </label>
+        </div>
+        <div class="raccourcis" role="group" aria-label="Forfaits rapides">
+          <button type="button" aria-pressed="false" data-jours="2">Week-end</button>
+          <button type="button" aria-pressed="true" data-jours="4">4 jours</button>
+          <button type="button" aria-pressed="false" data-jours="7">Semaine</button>
+          <button type="button" aria-pressed="false" data-jours="1">Forfait mariage</button>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="pas" data-pas="2" aria-labelledby="t2">
+        <h2 id="t2" tabindex="-1">Véhicules disponibles</h2>
+        <p class="lead" id="resume-dispo"></p>
+        <div class="dispo" id="dispo" role="radiogroup" aria-labelledby="t2"></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="pas" data-pas="3" aria-labelledby="t3">
+        <h2 id="t3" tabindex="-1">Chauffeur et options</h2>
+        <p class="lead">Avec chauffeur : carburant à votre charge, repas et hébergement du chauffeur inclus hors de Dakar.</p>
+        <fieldset class="choix-chauffeur" style="border:0">
+          <legend class="sr">Mode de location</legend>
+          <label class="tuile"><input type="radio" name="chauffeur" value="0"><b>Sans chauffeur</b><small>Permis de plus de 3 ans, 23 ans minimum</small></label>
+          <label class="tuile"><input type="radio" name="chauffeur" value="20000" checked><b>Avec chauffeur</b><small>+ 20 000 FCFA / jour · chauffeur expérimenté affecté</small></label>
+        </fieldset>
+        <ul class="options" id="options"></ul>
+      </section>
+
+      <!-- 4 -->
+      <section class="pas" data-pas="4" aria-labelledby="t4">
+        <h2 id="t4" tabindex="-1">Pré-check-in : permis et pièce d'identité</h2>
+        <p class="lead">Photographiez vos documents maintenant : le jour J, vous signez le contrat sur téléphone et partez en dix minutes.</p>
+        <div class="depots">
+          <div class="depot ok" id="depot-id">
+            <div class="carte-id" aria-hidden="true">
+              <svg viewBox="0 0 160 100"><rect x="12" y="18" width="40" height="50" rx="6" fill="#3b465f"/><circle cx="32" cy="36" r="9" fill="#6b7488"/><path d="M18,64 C20,50 44,50 46,64 Z" fill="#6b7488"/><g fill="#3b465f"><rect x="62" y="22" width="80" height="7" rx="3"/><rect x="62" y="36" width="60" height="7" rx="3"/><rect x="62" y="50" width="70" height="7" rx="3"/></g><rect x="12" y="78" width="136" height="8" rx="3" fill="#262b38"/></svg>
+            </div>
+            <b>Carte nationale d'identité</b>
+            <span class="etat">✓ Reçue · lisible · expire en 2031</span>
+            <button type="button" class="btn btn-ghost">Remplacer la photo</button>
+          </div>
+          <div class="depot" id="depot-permis">
+            <div class="carte-id" aria-hidden="true" style="display:grid;place-items:center">
+              <svg viewBox="0 0 160 100" style="width:60%"><rect x="50" y="26" width="60" height="44" rx="8" fill="none" stroke="#a4abbb" stroke-width="4"/><circle cx="80" cy="48" r="12" fill="none" stroke="#a4abbb" stroke-width="4"/><rect x="64" y="18" width="18" height="10" rx="3" fill="#a4abbb"/></svg>
+            </div>
+            <b>Permis de conduire</b>
+            <span class="etat" id="etat-permis">Recto et verso · catégorie B</span>
+            <button type="button" class="btn btn-or" id="btn-permis">Photographier le permis</button>
+          </div>
+        </div>
+        <p class="alerte">Vos documents sont stockés de façon privée et servent uniquement au contrat. Avec chauffeur, seul l'identité du locataire est demandée.</p>
+      </section>
+
+      <!-- 5 -->
+      <section class="pas" data-pas="5" aria-labelledby="t5">
+        <h2 id="t5" tabindex="-1">Récapitulatif</h2>
+        <p class="lead" id="recap-intro"></p>
+        <div class="recap" id="recap"></div>
+        <div class="caution" role="note">
+          <span class="ic" aria-hidden="true">₣</span>
+          <div><b>Caution, séparée du prix</b><small>Bloquée au départ, restituée sous 48 h après l'état des lieux de retour, sur Wave ou Orange Money. Retenue seulement sur dommage constaté et justifié.</small></div>
+          <b class="m" id="caution"></b>
+        </div>
+        <div class="paiement">
+          <button type="button" class="btn btn-or" id="payer">Payer l'avance de 30 % par Wave</button>
+          <button type="button" class="btn btn-ghost">Payer par Orange Money</button>
+        </div>
+        <p class="note" style="margin-top:.8rem">Tarifs fictifs. Solde réglé au départ. Annulation gratuite jusqu'à 48 h avant.</p>
+      </section>
+
+      <div class="navigation">
+        <button type="button" class="btn btn-ghost" id="prec">← Précédent</button>
+        <button type="button" class="btn btn-or" id="suiv">Voir les véhicules disponibles →</button>
+      </div>
+    </form>
+
+    <aside class="carte resume" aria-labelledby="t-resume">
+      <h2 id="t-resume">Votre location</h2>
+      <div class="visuel" id="resume-visuel" aria-hidden="true"></div>
+      <dl id="resume-dl"></dl>
+      <div class="tot"><span>Total location</span><output id="resume-total" aria-live="polite"></output></div>
+      <p class="note">+ caution séparée : <span id="resume-caution"></span>, restituée au retour.</p>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div></footer>
+
+<script>
+(() => {
+  const nombre = n => new Intl.NumberFormat('fr-FR').format(Math.round(n));
+  const fcfa = n => nombre(n) + ' FCFA';
+  const $ = id => document.getElementById(id);
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NOMS = ['Dates et lieu','Véhicules disponibles','Chauffeur et options','Pré-check-in','Récapitulatif'];
+  const SUIVANT = ['Voir les véhicules disponibles →','Continuer : chauffeur et options →','Continuer : pré-check-in →','Voir le récapitulatif →','Confirmer la demande'];
+
+  const CORPS = 'M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z';
+  const sil = col => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="${CORPS}" fill="${col}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>`;
+
+  const vehicules = [
+    {id:'v1', m:'Toyota Corolla', cat:'Berline', meta:'Auto · 5 places · climatisée', j:45000, caution:300000, col:'#c9ccd3', ok:true},
+    {id:'v2', m:'Hyundai Tucson', cat:'SUV', meta:'Auto · 5 places · GPS', j:70000, caution:500000, col:'#9fb4d8', ok:true},
+    {id:'v3', m:'Toyota Land Cruiser Prado', cat:'SUV 7 places', meta:'Auto · 7 places · 4×4', j:85000, caution:750000, col:'#e8e2d4', ok:true},
+    {id:'v4', m:'Kia K5', cat:'Berline', meta:'Auto · 5 places', j:55000, caution:400000, col:'#c84b4b', ok:false}
+  ];
+  const optionsDef = [
+    {id:'o1', t:'Siège enfant', p:5000, par:'jour'},
+    {id:'o2', t:'Conducteur additionnel', p:10000, par:'location'},
+    {id:'o3', t:'Plein fait au départ (plein/plein)', p:0, par:'inclus'},
+    {id:'o4', t:'Réduction de franchise', p:8000, par:'jour', coche:true}
+  ];
+
+  const etat = {pas:1, vehicule:'v3', jours:4};
+  const jour = n => { const d = new Date(2026,11,18); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+  $('d-depart').value = jour(0); $('d-retour').value = jour(4);
+  const fmtDate = s => new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'numeric',month:'short'}).format(new Date(s+'T12:00'));
+
+  // Étapes
+  $('etapes').innerHTML = NOMS.map((n,i) => `<li data-e="${i+1}"><button type="button"><span class="trait"><i></i></span><span class="lib"><span class="num">${i+1}</span><span class="txt">${n}</span></span></button></li>`).join('');
+
+  // Véhicules
+  $('dispo').innerHTML = vehicules.map(v => `
+    <label class="option-vehicule ${v.ok?'':'indispo'}">
+      <input type="radio" name="vehicule" value="${v.id}" ${v.ok?'':'disabled'} ${v.id===etat.vehicule?'checked':''}>
+      ${sil(v.col)}
+      <span><b>${v.m}</b><br><span class="meta">${v.cat} · ${v.meta}</span><br><span class="etiq">${v.ok?'Libre sur vos dates':'Réservé du 19 au 21 déc.'}</span></span>
+      <span class="tarif"><b>${fcfa(v.j)}</b><small>par jour</small></span>
+    </label>`).join('');
+
+  // Options
+  $('options').innerHTML = optionsDef.map(o => `<li><label><span class="g"><input type="checkbox" id="${o.id}" ${o.coche?'checked':''}><span>${o.t}</span></span><small>${o.p? '+ ' + fcfa(o.p) + (o.par==='jour'?' / jour':' / location') : 'Inclus'}</small></label></li>`).join('');
+
+  const calcul = () => {
+    const v = vehicules.find(x => x.id === etat.vehicule);
+    const j = Math.max(1, Math.round((new Date($('d-retour').value) - new Date($('d-depart').value))/864e5) || 1);
+    etat.jours = j;
+    const chauffeur = +document.querySelector('input[name=chauffeur]:checked').value;
+    const lignes = [[`${v.m} · ${j} jour(s) × ${fcfa(v.j)}`, v.j*j]];
+    if (chauffeur) lignes.push([`Chauffeur · ${j} jour(s)`, chauffeur*j]);
+    optionsDef.forEach(o => { if ($(o.id).checked && o.p) lignes.push([o.t, o.par==='jour'? o.p*j : o.p]); });
+    if ($('lieu').selectedIndex === 1) lignes.push(['Prise en charge aéroport AIBD', 15000]);
+    const total = lignes.reduce((s,l) => s+l[1], 0);
+    return {v, j, chauffeur, lignes, total};
+  };
+
+  const majResume = () => {
+    const c = calcul();
+    $('resume-visuel').innerHTML = sil(c.v.col);
+    $('resume-dl').innerHTML = `<dt>Véhicule</dt><dd>${c.v.m}</dd><dt>Du</dt><dd>${fmtDate($('d-depart').value)} · ${$('h-depart').value}</dd><dt>Au</dt><dd>${fmtDate($('d-retour').value)} · ${$('h-retour').value}</dd><dt>Prise en charge</dt><dd>${$('lieu').value.replace(/ \(.*\)/,'')}</dd><dt>Mode</dt><dd>${c.chauffeur?'Avec chauffeur':'Sans chauffeur'}</dd>`;
+    $('resume-total').textContent = fcfa(c.total);
+    $('resume-caution').textContent = fcfa(c.v.caution);
+    $('resume-dispo').textContent = `Du ${fmtDate($('d-depart').value)} au ${fmtDate($('d-retour').value)} · ${c.j} jours · 3 véhicules libres sur 4 dans la catégorie demandée.`;
+    $('recap-intro').textContent = `${c.v.m}, du ${fmtDate($('d-depart').value)} ${$('h-depart').value} au ${fmtDate($('d-retour').value)} ${$('h-retour').value}, ${c.chauffeur?'avec chauffeur':'sans chauffeur'}.`;
+    $('recap').innerHTML = c.lignes.map(([t,p]) => `<div class="l"><span>${t}</span><span>${fcfa(p)}</span></div>`).join('') + `<div class="l total"><span>Total de la location</span><b>${fcfa(c.total)}</b></div>`;
+    $('caution').textContent = fcfa(c.v.caution);
+    $('payer').textContent = `Payer l'avance de ${fcfa(Math.round(c.total*.3/1000)*1000)} par Wave`;
+  };
+
+  const aller = (n, focus=true) => {
+    const retour = n < etat.pas;
+    etat.pas = n;
+    document.querySelectorAll('.pas').forEach(p => { const on = +p.dataset.pas === n; p.classList.toggle('actif', on); p.classList.toggle('retour', on && retour); p.hidden = !on; });
+    document.querySelectorAll('#etapes li').forEach(li => {
+      const e = +li.dataset.e, b = li.querySelector('button');
+      li.className = e < n ? 'fait' : e === n ? 'actif' : '';
+      b.disabled = e > n;
+      if (e === n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-label', `Étape ${e} : ${NOMS[e-1]}${e<n?' (terminée)':e===n?' (en cours)':''}`);
+    });
+    $('prec').style.visibility = n === 1 ? 'hidden' : 'visible';
+    $('suiv').textContent = SUIVANT[n-1];
+    majResume();
+    if (focus) { const h = document.querySelector(`.pas[data-pas="${n}"] h2`); h && h.focus({preventScroll:true}); }
+  };
+  document.querySelectorAll('#etapes button').forEach(b => b.addEventListener('click', () => aller(+b.closest('li').dataset.e)));
+  $('prec').addEventListener('click', () => aller(Math.max(1, etat.pas-1)));
+  $('suiv').addEventListener('click', () => {
+    if (etat.pas < 5) aller(etat.pas+1);
+    else { $('suiv').textContent = '✓ Demande envoyée'; $('suiv').disabled = true; }
+  });
+  $('parcours').addEventListener('change', e => {
+    if (e.target.name === 'vehicule') etat.vehicule = e.target.value;
+    majResume();
+  });
+  document.querySelectorAll('.raccourcis button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.raccourcis button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('d-retour').value = jour(+b.dataset.jours); majResume();
+  }));
+  $('btn-permis').addEventListener('click', () => {
+    $('depot-permis').classList.add('ok'); $('etat-permis').textContent = '✓ Reçu · catégorie B · valide jusqu\'en 2029';
+    $('btn-permis').textContent = 'Remplacer la photo'; $('btn-permis').className = 'btn btn-ghost';
+  });
+
+  const p = +new URLSearchParams(location.search).get('etape');
+  aller(p >= 1 && p <= 5 ? p : 1, false);
+})();
+</script>
+</body>
+</html>

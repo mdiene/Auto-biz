@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi de mon import · Espace client auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : espace client, suivi d'un dossier d'importation comme un colis (étapes, navire, documents, coût de revient, acomptes et solde).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b; --bleu:#6fa8ff;
+  --rayon:18px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nuit);color:var(--texte);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sable)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:44px;
+  padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;transition:transform .3s var(--ease),background .3s}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206}
+.btn-or:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--texte);border:1px solid var(--ligne)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-wa{background:#167d3f;color:#fff}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--sable)}
+
+.cadre{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.lateral{background:var(--nuit-2);border-right:1px solid var(--ligne);padding:1.4rem 1rem;display:flex;flex-direction:column;gap:1.4rem}
+.client{display:flex;gap:.7rem;align-items:center;padding:.6rem;border-radius:12px;background:var(--nuit)}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;font-weight:800;display:grid;place-items:center;flex:none}
+.client small{display:block;color:var(--doux);font-size:.75rem}
+.lateral ul{list-style:none;display:grid;gap:.2rem}
+.lateral nav a{display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;border-radius:10px;text-decoration:none;color:var(--doux);font-weight:500;min-height:44px}
+.lateral nav a:hover{background:var(--nuit-3);color:var(--texte)}
+.lateral nav a[aria-current]{background:var(--nuit-3);color:var(--texte);box-shadow:inset 3px 0 0 var(--sable)}
+.lateral .nb{font-size:.72rem;background:var(--sable);color:#1a1206;border-radius:999px;padding:.05rem .45rem;font-weight:700}
+.lateral .bas{margin-top:auto;font-size:.8rem;color:var(--doux)}
+.contenu{padding:1.6rem clamp(1rem,3vw,2.4rem) 3rem;display:grid;gap:1.3rem;align-content:start;min-width:0}
+@media (max-width:900px){
+  .cadre{grid-template-columns:minmax(0,1fr)}
+  .lateral{border-right:0;border-bottom:1px solid var(--ligne);padding:1rem 4vw}
+  .lateral nav ul{display:flex;overflow-x:auto;gap:.3rem}
+  .lateral nav a{white-space:nowrap}
+  .lateral .bas{display:none}
+}
+
+.entete{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:end}
+.entete h1{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800}
+.entete .meta{color:var(--doux);font-size:.92rem}
+.statut{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;background:rgba(111,168,255,.12);color:var(--bleu);border:1px solid rgba(111,168,255,.35)}
+.statut i{width:8px;height:8px;border-radius:50%;background:var(--bleu);animation:clign 1.6s infinite}
+@keyframes clign{50%{opacity:.25}}
+
+/* Héros du dossier */
+.dossier{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.3rem}
+@media (max-width:1100px){.dossier{grid-template-columns:minmax(0,1fr)}}
+.trajet{padding:1.3rem;display:grid;gap:1rem;overflow:hidden;position:relative}
+.trajet .carte-mer{border-radius:14px;background:radial-gradient(80% 100% at 30% 0%,rgba(111,168,255,.10),transparent),#0e1119;border:1px solid var(--ligne)}
+.trajet .carte-mer svg{width:100%;height:auto}
+.trajet .chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+@media (max-width:700px){.trajet .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trajet .chiffres div{padding:.7rem .8rem;border-radius:12px;background:var(--nuit)}
+.trajet dt{font-size:.75rem;color:var(--doux)}
+.trajet dd{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.eta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.eta b{font-size:1.5rem;color:var(--sable)}
+#navire{transition:transform 1.8s var(--ease)}
+.route-faite{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2s var(--ease)}
+.vu .route-faite{stroke-dashoffset:var(--fait)}
+
+.vehicule{padding:1.3rem;display:grid;gap:.8rem;align-content:start}
+.vehicule .visuel{aspect-ratio:16/8;border-radius:14px;background:radial-gradient(70% 60% at 50% 75%,rgba(232,176,75,.2),transparent),var(--nuit);display:grid;place-items:center;padding:.8rem}
+.vehicule .visuel svg{width:80%}
+.vehicule dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.88rem}
+.vehicule dt{color:var(--doux)}
+.vehicule dd{text-align:right;font-weight:600}
+.conseiller{display:flex;gap:.7rem;align-items:center;justify-content:space-between;padding-top:.8rem;border-top:1px solid var(--ligne);flex-wrap:wrap}
+.conseiller small{display:block;color:var(--doux);font-size:.78rem}
+
+/* Frise */
+.suivi{padding:1.4rem}
+.suivi h2,.bloc h2{font-size:1.15rem;margin-bottom:1rem}
+.frise{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.frise::before{content:"";position:absolute;top:17px;left:7%;right:7%;height:3px;background:var(--ligne);border-radius:3px}
+.frise::after{content:"";position:absolute;top:17px;left:7%;height:3px;width:0;background:linear-gradient(90deg,var(--vert),var(--sable));border-radius:3px;transition:width 2s var(--ease)}
+.vu .frise::after{width:calc(86% * 3.5 / 6)}
+.frise li{text-align:center;position:relative;padding:0 .3rem;font-size:.82rem;color:var(--doux)}
+.frise .pt{width:36px;height:36px;margin:0 auto .6rem;border-radius:50%;display:grid;place-items:center;background:var(--nuit-2);border:2px solid var(--ligne);position:relative;z-index:1;font-weight:800;font-size:.85rem;color:var(--texte)}
+.frise li.fait .pt{background:var(--vert);border-color:var(--vert);color:#06140d}
+.frise li.encours .pt{background:var(--nuit);border-color:var(--sable);color:var(--sable);box-shadow:0 0 0 6px rgba(232,176,75,.15)}
+.frise li b{display:block;color:var(--texte);font-size:.88rem}
+.frise li.encours b{color:var(--sable)}
+.frise time{display:block;font-size:.75rem}
+@media (max-width:800px){
+  .frise{grid-template-columns:minmax(0,1fr);gap:.2rem}
+  .frise::before{top:6px;bottom:6px;left:17px;right:auto;width:3px;height:auto}
+  .frise::after{display:none}
+  .frise li{display:grid;grid-template-columns:36px 1fr;gap:.8rem;text-align:left;align-items:center;padding:.3rem 0}
+  .frise .pt{margin:0}
+}
+.journal{list-style:none;margin-top:1.3rem;display:grid;gap:.5rem;border-top:1px solid var(--ligne);padding-top:1rem}
+.journal li{display:grid;grid-template-columns:130px 1fr;gap:1rem;font-size:.88rem}
+.journal time{color:var(--doux)}
+@media (max-width:600px){.journal li{grid-template-columns:1fr;gap:0}}
+
+.deux{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.3rem;align-items:start}
+@media (max-width:1100px){.deux{grid-template-columns:minmax(0,1fr)}}
+.bloc{padding:1.4rem}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+caption{text-align:left;color:var(--doux);font-size:.8rem;margin-bottom:.6rem}
+th,td{padding:.55rem .5rem;border-bottom:1px solid var(--ligne);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:.75rem;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+tbody th{font-weight:500}
+tr.groupe th{color:var(--sable);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;padding-top:1rem;border-bottom:0}
+tfoot th,tfoot td{font-weight:800;font-size:1rem;border-bottom:0;padding-top:.8rem}
+tfoot td{color:var(--sable)}
+.table-defile{overflow-x:auto}
+.taux{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.taux span{font-size:.78rem;padding:.25rem .6rem;border-radius:999px;background:var(--nuit);border:1px solid var(--ligne);color:var(--doux)}
+.taux b{color:var(--texte)}
+
+.paiements{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+.versement>span{min-width:0}
+.jauge{height:12px;border-radius:12px;background:var(--nuit-3);overflow:hidden;display:flex}
+.jauge i{display:block;height:100%;width:0;transition:width 1.6s var(--ease)}
+.vu .jauge i{width:var(--w)}
+.legende{display:flex;justify-content:space-between;font-size:.8rem;color:var(--doux);flex-wrap:wrap;gap:.4rem}
+.versement{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.7rem .8rem;border-radius:12px;background:var(--nuit)}
+.versement .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.versement small{display:block;color:var(--doux);font-size:.76rem}
+.versement b{white-space:nowrap}
+@media (max-width:480px){.versement{grid-template-columns:auto minmax(0,1fr)}.versement>b{grid-column:2}}
+.solde{display:flex;justify-content:space-between;align-items:baseline;padding:1rem;border-radius:14px;border:1px solid rgba(232,176,75,.4);background:rgba(232,176,75,.06);gap:1rem;flex-wrap:wrap}
+.solde b{font-size:1.5rem;color:var(--sable)}
+.solde small{display:block;color:var(--doux);font-size:.78rem}
+
+.docs{list-style:none;display:grid;gap:.5rem}
+.docs li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.6rem .7rem;border-radius:12px;background:var(--nuit)}
+.docs .ic{width:34px;height:40px;border-radius:6px;background:var(--nuit-3);border:1px solid var(--ligne);display:grid;place-items:center;font-size:.6rem;font-weight:800;color:var(--sable)}
+.docs small{display:block;color:var(--doux);font-size:.76rem}
+.docs button{font:inherit;font-size:.82rem;font-weight:600;color:var(--texte);background:none;border:1px solid var(--ligne);border-radius:999px;padding:.4rem .8rem;cursor:pointer;min-height:44px;min-width:44px}
+.docs button:disabled{color:var(--doux);cursor:not-allowed;border-style:dashed}
+.note{font-size:.76rem;color:var(--doux)}
+
+.revele{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.revele.vu{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · espace client, suivi d'importation</div>
+<div class="cadre">
+  <aside class="lateral" aria-label="Espace client">
+    <a href="../site-public/index.html" class="logo" aria-label="auto-biz, retour au site">auto<span>·</span>biz</a>
+    <div class="client"><span class="avatar" aria-hidden="true">AD</span><div><b>Awa Diallo</b><small>Cliente depuis 2025</small></div></div>
+    <nav aria-label="Rubriques de l'espace client">
+      <ul>
+        <li><a href="#">Tableau de bord</a></li>
+        <li><a href="#" aria-current="page">Suivi d'import <span class="nb">1</span></a></li>
+        <li><a href="#">Réservations</a></li>
+        <li><a href="#">Contrats et factures</a></li>
+        <li><a href="#">Documents</a></li>
+        <li><a href="#">Service après-vente</a></li>
+      </ul>
+    </nav>
+    <p class="bas">Besoin d'aide ? Votre conseiller répond sur WhatsApp du lundi au samedi.</p>
+  </aside>
+
+  <main class="contenu">
+    <div class="entete">
+      <div>
+        <p class="eyebrow">Dossier IMP-2026-0187</p>
+        <h1>Votre Toyota RAV4 Hybride arrive</h1>
+        <p class="meta">Commandé le 2 octobre 2026 · Anvers (Belgique) → Port de Dakar</p>
+      </div>
+      <span class="statut" role="status"><i aria-hidden="true"></i>En mer · étape 4 sur 7</span>
+    </div>
+
+    <div class="dossier">
+      <section class="carte trajet revele" aria-labelledby="t-trajet">
+        <div class="eta"><div><h2 id="t-trajet" class="eyebrow" style="letter-spacing:.15em">Arrivée estimée au port de Dakar</h2><b>Mardi 15 décembre 2026</b></div><a class="btn btn-ghost" href="#">Suivi du transporteur ↗</a></div>
+        <div class="carte-mer" role="img" aria-label="Carte du trajet : le navire a parcouru environ 62 % de la route entre Anvers et Dakar, il longe les côtes marocaines.">
+          <svg viewBox="0 0 700 260">
+            <!-- côtes stylisées -->
+            <path d="M380,0 L420,20 L440,40 L470,30 L520,0 Z" fill="#1a1e29"/>
+            <path d="M330,90 C360,80 400,86 430,96 L520,100 L640,110 L700,120 L700,260 L380,260 C360,230 330,215 320,190 C310,160 300,130 330,90 Z" fill="#1a1e29"/>
+            <path d="M300,40 C320,30 350,36 360,50 C350,62 320,66 300,58 Z" fill="#1a1e29"/>
+            <text x="540" y="180" fill="#7d8597" font-size="13">Afrique de l'Ouest</text>
+            <text x="540" y="20" fill="#7d8597" font-size="12">Europe</text>
+            <!-- route -->
+            <path id="route" d="M455,22 C420,40 360,60 330,82 C300,104 292,130 300,160 C306,186 318,206 330,222" fill="none" stroke="#2f3647" stroke-width="3" stroke-dasharray="6 8"/>
+            <path class="route-faite" style="--fait:690" d="M455,22 C420,40 360,60 330,82 C300,104 292,130 300,160 C306,186 318,206 330,222" fill="none" stroke="url(#gr)" stroke-width="3.5" pathLength="1000"/>
+            <defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3fbf8a"/><stop offset="1" stop-color="#e8b04b"/></linearGradient></defs>
+            <circle cx="455" cy="22" r="7" fill="#3fbf8a"/><text x="468" y="44" fill="#eef0f4" font-size="13" font-weight="700">Anvers</text>
+            <circle cx="330" cy="222" r="8" fill="none" stroke="#e8b04b" stroke-width="3"/><text x="345" y="234" fill="#eef0f4" font-size="13" font-weight="700">Dakar</text>
+            <g id="navire"><circle r="16" fill="rgba(232,176,75,.2)"/><path d="M-11,-2 L11,-2 L7,7 L-7,7 Z" fill="#e8b04b"/><rect x="-5" y="-9" width="9" height="7" fill="#f4cf86"/></g>
+            <text x="120" y="120" fill="#a4abbb" font-size="12">Position au 5 déc. 2026</text>
+            <text x="120" y="138" fill="#eef0f4" font-size="13" font-weight="700">Au large d'Agadir · 14 nœuds</text>
+            <line x1="252" y1="130" x2="282" y2="130" stroke="#525a6b"/>
+          </svg>
+        </div>
+        <dl class="chiffres">
+          <div><dt>Navire</dt><dd>MV Atlantic Teranga</dd></div>
+          <div><dt>Conteneur</dt><dd>TGHU 482 913 7</dd></div>
+          <div><dt>Connaissement</dt><dd>ANR-DKR-55120</dd></div>
+          <div><dt>Transitaire</dt><dd>Transit Cap-Vert (fictif)</dd></div>
+        </dl>
+      </section>
+
+      <section class="carte vehicule revele d1" aria-labelledby="t-veh">
+        <h2 id="t-veh" class="sr">Véhicule commandé</h2>
+        <div class="visuel" aria-hidden="true">
+          <svg viewBox="0 0 600 220"><path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="#6b8fb8"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>
+        </div>
+        <b style="font-size:1.1rem">Toyota RAV4 Hybride 2022</b>
+        <dl>
+          <dt>Kilométrage</dt><dd>38 400 km</dd>
+          <dt>Âge à l'import</dt><dd>4 ans · contrôle réglementaire à confirmer</dd>
+          <dt>Inspection avant achat</dt><dd style="color:var(--vert)">Faite · 112/120</dd>
+          <dt>VIN</dt><dd>JTM•••••••••4821</dd>
+        </dl>
+        <div class="conseiller"><div><b>Ibrahima, votre conseiller</b><small>Répond en général en moins de 2 h</small></div><a class="btn btn-wa" href="#">WhatsApp</a></div>
+      </section>
+    </div>
+
+    <section class="carte suivi revele" aria-labelledby="t-suivi">
+      <h2 id="t-suivi">Étapes du dossier</h2>
+      <ol class="frise">
+                <li class="fait"><span class="pt" aria-hidden="true">✓</span><span><b>Commande</b><time datetime="2026-10-02">2 oct.</time></span></li>
+        <li class="fait"><span class="pt" aria-hidden="true">✓</span><span><b>Achat et inspection</b><time datetime="2026-10-16">16 oct.</time></span></li>
+        <li class="fait"><span class="pt" aria-hidden="true">✓</span><span><b>Expédié</b><time datetime="2026-11-20">20 nov.</time></span></li>
+        <li class="encours" aria-current="step"><span class="pt" aria-hidden="true">4</span><span><b>En transit</b><time>en cours</time></span></li>
+        <li><span class="pt" aria-hidden="true">5</span><span><b>Arrivé au port</b><time datetime="2026-12-15">prévu 15 déc.</time></span></li>
+        <li><span class="pt" aria-hidden="true">6</span><span><b>Dédouanement</b><time>prévu 18 déc.</time></span></li>
+        <li><span class="pt" aria-hidden="true">7</span><span><b>Remis au client</b><time>prévu 22 déc.</time></span></li>
+      </ol>
+      <ul class="journal" aria-label="Dernières nouvelles du dossier">
+        <li><time datetime="2026-12-05">5 déc. · 08 h 12</time><span>Le navire a quitté l'escale de Tanger, aucun retard signalé.</span></li>
+        <li><time datetime="2026-11-20">20 nov. · 16 h 40</time><span>Conteneur chargé à Anvers, connaissement reçu et ajouté à vos documents.</span></li>
+        <li><time datetime="2026-10-16">16 oct. · 11 h 05</time><span>Véhicule inspecté sur place (112 points conformes), photos disponibles.</span></li>
+      </ul>
+    </section>
+
+    <div class="deux">
+      <section class="carte bloc revele" aria-labelledby="t-cout">
+        <h2 id="t-cout">Coût de revient détaillé</h2>
+        <div class="taux"><span>Devise d'origine <b>EUR</b></span><span>Taux appliqué <b id="taux"></b></span><span>Date du taux <b>16 oct. 2026</b></span></div>
+        <div class="table-defile">
+        <table>
+          <caption>Montants fictifs. Droits et taxes selon la liquidation douanière réelle, montant indicatif.</caption>
+          <thead><tr><th scope="col">Poste</th><th scope="col">Devise</th><th scope="col">FCFA</th></tr></thead>
+          <tbody id="cout"></tbody>
+          <tfoot><tr><th scope="row">Prix de revient rendu Dakar</th><td></td><td id="total-cout"></td></tr></tfoot>
+        </table>
+        </div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.3rem;min-width:0">
+        <section class="carte bloc paiements revele d1" aria-labelledby="t-pay">
+          <h2 id="t-pay" style="margin-bottom:0">Acomptes et solde</h2>
+          <div class="jauge" role="img" id="jauge"></div>
+          <div class="legende"><span id="leg-paye"></span><span id="leg-reste"></span></div>
+          <div id="versements" style="display:grid;gap:.5rem"></div>
+          <div class="solde"><div><span>Solde à régler</span><small>À la remise du véhicule, avant le 22 déc.</small></div><b id="solde"></b></div>
+          <button class="btn btn-or" type="button">Payer une partie du solde</button>
+        </section>
+
+        <section class="carte bloc revele d2" aria-labelledby="t-docs">
+          <h2 id="t-docs">Documents</h2>
+          <ul class="docs">
+            <li><span class="ic" aria-hidden="true">PDF</span><span><b>Bon de commande signé</b><small>2 oct. 2026</small></span><button type="button" aria-label="Télécharger le bon de commande">Ouvrir</button></li>
+            <li><span class="ic" aria-hidden="true">PDF</span><span><b>Facture du vendeur</b><small>Anvers · 16 oct. 2026</small></span><button type="button" aria-label="Télécharger la facture du vendeur">Ouvrir</button></li>
+            <li><span class="ic" aria-hidden="true">PDF</span><span><b>Rapport d'inspection</b><small>112/120 · 24 photos</small></span><button type="button" aria-label="Télécharger le rapport d'inspection">Ouvrir</button></li>
+            <li><span class="ic" aria-hidden="true">PDF</span><span><b>Connaissement</b><small>ANR-DKR-55120</small></span><button type="button" aria-label="Télécharger le connaissement">Ouvrir</button></li>
+            <li><span class="ic" aria-hidden="true">···</span><span><b>Déclaration en douane</b><small>Disponible après l'arrivée</small></span><button type="button" disabled aria-label="Déclaration en douane, pas encore disponible">Bientôt</button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <p class="note">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus, navire, transitaire et prix fictifs.</p>
+  </main>
+</div>
+
+<script>
+(() => {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nf = new Intl.NumberFormat('fr-FR');
+  const fcfa = n => nf.format(Math.round(n)) + ' FCFA';
+  const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+  const $ = id => document.getElementById(id);
+  const TAUX = 655.957;
+  $('taux').textContent = '1 € = ' + new Intl.NumberFormat('fr-FR',{maximumFractionDigits:3}).format(TAUX) + ' FCFA';
+
+  const postes = [
+    ['À l\'étranger (EUR)'],
+    ['Prix d\'achat du véhicule', 21500],
+    ['Inspection avant achat', 250],
+    ['Transport routier jusqu\'au port', 320],
+    ['Fret maritime et conteneur', 1450],
+    ['Assurance transport', 180],
+    ['Au Sénégal (FCFA)'],
+    ['Transit et manutention portuaire', null, 465000],
+    ['Droits et taxes (liquidation fictive)', null, 4250000],
+    ['Immatriculation et carte grise', null, 95000],
+    ['Préparation et livraison', null, 120000],
+    ['Service import auto-biz', null, 1100000]
+  ];
+  let total = 0;
+  $('cout').innerHTML = postes.map(([t,e,f]) => {
+    if (e === undefined) return `<tr class="groupe"><th colspan="3" scope="colgroup">${t}</th></tr>`;
+    const x = e != null ? e*TAUX : f; total += x;
+    return `<tr><th scope="row">${t}</th><td>${e != null ? eur(e) : '—'}</td><td>${fcfa(x)}</td></tr>`;
+  }).join('');
+  total = Math.round(total/1000)*1000;
+  $('total-cout').textContent = fcfa(total);
+
+  const versements = [
+    ['WV','Acompte à la commande','Wave · 2 oct. 2026 · réf. WV-88124', 6000000,'rgba(111,168,255,.18)','#6fa8ff'],
+    ['OM','Deuxième acompte à l\'expédition','Orange Money · 21 nov. 2026 · réf. OM-55901', 8000000,'rgba(232,176,75,.18)','#e8b04b']
+  ];
+  const paye = versements.reduce((s,v) => s+v[3], 0), reste = total - paye;
+  $('versements').innerHTML = versements.map(([ic,t,s,m,bg,c]) => `<div class="versement"><span class="ic" style="background:${bg};color:${c}" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span><b>${fcfa(m)}</b></div>`).join('');
+  $('solde').textContent = fcfa(reste);
+  const pct = Math.round(paye/total*100);
+  $('jauge').innerHTML = `<i style="--w:${pct}%;background:linear-gradient(90deg,var(--vert),#7fe0b4)"></i>`;
+  $('jauge').setAttribute('aria-label', `${pct} % du prix déjà versé`);
+  $('leg-paye').textContent = `Versé : ${fcfa(paye)} (${pct} %)`;
+  $('leg-reste').textContent = `Reste : ${fcfa(reste)}`;
+
+  // Navire sur la route (≈ 62 %)
+  const route = $('route'), L = route.getTotalLength();
+  const placer = k => { const p = route.getPointAtLength(L*k); $('navire').setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); };
+  placer(reduit ? .62 : 0);
+
+  const montrer = el => { el.classList.add('vu'); if (el.classList.contains('trajet') && !reduit) {
+    const t0 = performance.now(); const pas = t => { const k = Math.min(1,(t-t0)/1800); placer(.62*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
+  } };
+  if ('IntersectionObserver' in window && !reduit) {
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { montrer(e.target); obs.unobserve(e.target); } }), {threshold:.1});
+    document.querySelectorAll('.revele').forEach(el => obs.observe(el));
+  } else document.querySelectorAll('.revele').forEach(el => { el.classList.add('vu'); });
+})();
+</script>
+</body>
+</html>

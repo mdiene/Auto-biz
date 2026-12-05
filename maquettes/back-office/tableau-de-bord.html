@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord · Back-office auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : tableau de bord du patron (indicateurs, graphiques, alertes, pipeline de prospection, planning des locations).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b; --bleu:#6fa8ff; --violet:#b28cff;
+  --rayon:14px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nuit);color:var(--texte);line-height:1.45;overflow-x:hidden;font-size:15px}
+a{color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.75rem;font-weight:700;padding:.2rem 1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:36px;padding:.45rem .9rem;border-radius:10px;text-decoration:none;font-size:.85rem;transition:background .2s,transform .2s var(--ease)}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--texte);border:1px solid var(--ligne)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 22px)}
+.menu{background:var(--nuit-2);border-right:1px solid var(--ligne);padding:1rem .8rem;display:flex;flex-direction:column;gap:1rem;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none;padding:.2rem .5rem}
+.logo span{color:var(--sable)}
+.logo small{display:block;font-size:.7rem;font-weight:600;color:var(--doux);letter-spacing:.08em;text-transform:uppercase}
+.concession{font-size:.8rem;padding:.5rem .6rem;border-radius:10px;background:var(--nuit);border:1px solid var(--ligne);color:var(--doux)}
+.concession b{color:var(--texte);display:block;font-size:.85rem}
+.menu ul{list-style:none;display:grid;gap:2px}
+.menu nav a{display:flex;align-items:center;gap:.65rem;padding:.48rem .6rem;border-radius:9px;text-decoration:none;color:var(--doux);font-weight:500;font-size:.9rem;min-height:36px}
+.menu nav a:hover{background:var(--nuit-3);color:var(--texte)}
+.menu nav a[aria-current]{background:var(--nuit-3);color:var(--texte);box-shadow:inset 3px 0 0 var(--sable)}
+.menu nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu nav a .nb{margin-left:auto;font-size:.7rem;font-weight:700;background:rgba(239,107,91,.18);color:#ff9b8f;border-radius:999px;padding:.05rem .45rem}
+.menu .titre-groupe{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:#7d8597;padding:.6rem .6rem .2rem}
+.menu .titre-groupe{color:#8d94a5}
+
+.principal{min-width:0;display:flex;flex-direction:column}
+.barre{display:flex;align-items:center;gap:1rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--ligne);background:rgba(11,13,18,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.barre h1{font-size:1.2rem}
+.barre .date{color:var(--doux);font-size:.85rem}
+.recherche{margin-left:auto;position:relative;width:min(340px,30vw)}
+.recherche input{width:100%;font:inherit;font-size:.88rem;color:var(--texte);background:var(--nuit-2);border:1px solid var(--ligne);border-radius:10px;padding:.5rem .8rem .5rem 2.1rem;min-height:38px}
+.recherche svg{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);width:16px;stroke:var(--doux);fill:none;stroke-width:2}
+.recherche kbd{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--doux);border:1px solid var(--ligne);border-radius:5px;padding:0 .35rem}
+.utilisateur{display:flex;align-items:center;gap:.6rem;font-size:.85rem}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;font-weight:800;display:grid;place-items:center;font-size:.8rem}
+.cloche{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid var(--ligne);background:var(--nuit-2);display:grid;place-items:center;cursor:pointer;color:var(--texte)}
+.cloche svg{width:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cloche b{position:absolute;top:-5px;right:-5px;background:var(--rouge);color:#fff;font-size:.65rem;border-radius:999px;padding:0 .35rem;line-height:1.5}
+
+.contenu{padding:1.1rem 1.4rem 2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.7rem}
+@media (max-width:1300px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:.8rem .9rem;display:grid;gap:.2rem;position:relative;overflow:hidden}
+.kpi .lib{font-size:.75rem;color:var(--doux);font-weight:600}
+.kpi .val{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.kpi .val small{font-size:.75rem;font-weight:600;color:var(--doux);margin-left:.15rem}
+.kpi .sous{font-size:.74rem;color:var(--doux)}
+.kpi .tend{font-weight:700}
+.up{color:var(--vert)} .down{color:#ff9b8f} .warn{color:var(--sable)}
+.kpi svg.spark{height:24px;width:100%;margin-top:.2rem}
+.kpi.alerte{border-color:rgba(239,107,91,.45)}
+.kpi.alerte::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--rouge)}
+
+.rangee{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1rem}
+.rangee-large{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+@media (max-width:1100px){.rangee,.rangee-large{grid-template-columns:minmax(0,1fr)}}
+.panneau{padding:1rem 1.1rem}
+.panneau header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem;flex-wrap:wrap}
+.panneau h2{font-size:1rem}
+.panneau header .sous{font-size:.8rem;color:var(--doux)}
+.segment{display:flex;background:var(--nuit);border:1px solid var(--ligne);border-radius:9px;padding:2px}
+.segment button{font:inherit;font-size:.78rem;font-weight:600;color:var(--doux);background:none;border:0;border-radius:7px;padding:.3rem .65rem;cursor:pointer;min-height:30px}
+.segment button[aria-pressed=true]{background:var(--nuit-3);color:var(--texte)}
+.legende{display:flex;gap:1rem;font-size:.78rem;color:var(--doux);flex-wrap:wrap}
+.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.graph{position:relative}
+.graph svg{width:100%;height:auto;overflow:visible}
+.graph .barre-ca{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);transition:transform .9s var(--ease)}
+.vu .graph .barre-ca{transform:scaleY(1)}
+.graph .ligne-marge{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s .4s var(--ease)}
+.vu .graph .ligne-marge{stroke-dashoffset:0}
+.graph .barre-ca:hover{fill:var(--sable-2)}
+.infobulle{position:absolute;pointer-events:none;background:var(--nuit-3);border:1px solid var(--ligne);border-radius:8px;padding:.35rem .6rem;font-size:.78rem;opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-110%)}
+.infobulle.on{opacity:1}
+.cote{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:1rem;align-items:center}
+.repartition{display:grid;gap:.5rem;font-size:.8rem}
+.repartition div{display:grid;gap:.2rem}
+.repartition span{display:flex;justify-content:space-between;color:var(--doux)}
+.repartition span b{color:var(--texte)}
+.repartition .p{height:6px;border-radius:6px;background:var(--nuit-3);overflow:hidden}
+.repartition .p i{display:block;height:100%;border-radius:6px}
+
+.stats-ventes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--ligne)}
+.stats-ventes div{padding:.55rem .7rem;border-radius:10px;background:var(--nuit)}
+.stats-ventes dt{font-size:.74rem;color:var(--doux)}
+.stats-ventes dd{font-weight:800;font-size:1.05rem}
+@media (max-width:700px){.stats-ventes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alertes{list-style:none;display:grid;gap:.5rem}
+.alertes li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.6rem .7rem;border-radius:11px;background:var(--nuit);border:1px solid var(--ligne);transition:opacity .4s,transform .4s var(--ease)}
+.alertes li.traitee{opacity:.45}
+.alertes .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+.alertes .ic svg{width:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.alertes b{font-size:.86rem;display:block}
+.alertes small{font-size:.76rem;color:var(--doux);display:block}
+.ic.r{background:rgba(239,107,91,.15);color:#ff9b8f}
+.ic.s{background:rgba(232,176,75,.15);color:var(--sable)}
+.ic.b{background:rgba(111,168,255,.15);color:var(--bleu)}
+.ic.v{background:rgba(63,191,138,.15);color:var(--vert)}
+
+/* Gantt */
+.gantt{overflow-x:auto}
+.gantt-grille{display:grid;grid-template-columns:190px repeat(14,minmax(46px,1fr));min-width:860px;position:relative;font-size:.78rem}
+.gantt-grille .jour{padding:.35rem 0;text-align:center;color:var(--doux);border-bottom:1px solid var(--ligne);line-height:1.2}
+.gantt-grille .jour b{display:block;color:var(--texte);font-size:.85rem}
+.gantt-grille .jour.we{background:rgba(255,255,255,.02)}
+.gantt-grille .jour.auj{color:var(--sable)}
+.gantt-grille .jour.auj b{color:var(--sable)}
+.gantt-grille .veh{padding:.45rem .5rem .45rem 0;border-bottom:1px solid var(--ligne);display:flex;flex-direction:column;justify-content:center;min-height:42px}
+.gantt-grille .veh b{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt-grille .veh small{color:var(--doux);font-size:.72rem}
+.gantt-grille .cel{border-bottom:1px solid var(--ligne);border-left:1px solid rgba(38,43,56,.5)}
+.gantt-grille .cel.we{background:rgba(255,255,255,.02)}
+.resa{margin:7px 2px;border-radius:7px;font-size:.72rem;font-weight:700;padding:0 .5rem;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;transform-origin:left;transform:scaleX(0);transition:transform .7s var(--ease);border:0;font-family:inherit;cursor:pointer;min-height:28px;text-align:left}
+.vu .resa{transform:scaleX(1)}
+.resa.ac{background:linear-gradient(90deg,var(--sable),#d89a3a);color:#1a1206}
+.resa.sc{background:#2d4f86;color:#e6efff}
+.resa.mt{background:repeating-linear-gradient(135deg,#2b3142 0 6px,#232838 6px 12px);color:var(--doux)}
+.resa.rt{background:#8a2f27;color:#ffe3df;box-shadow:inset 0 0 0 2px #ef6b5b}
+.resa.op{background:#1f5c45;color:#dcfff0}
+.trait-auj{position:absolute;top:0;bottom:0;width:2px;background:var(--sable);opacity:.8;pointer-events:none;z-index:2}
+.trait-auj::before{content:none;position:absolute;top:-1.35rem;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sable);font-weight:700;white-space:nowrap}
+
+/* Pipeline */
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+@media (max-width:1000px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.colonne{background:var(--nuit);border:1px solid var(--ligne);border-radius:11px;padding:.6rem;display:grid;gap:.45rem;align-content:start}
+.colonne h3{font-size:.8rem;display:flex;justify-content:space-between;color:var(--doux);font-weight:600}
+.colonne h3 b{color:var(--texte)}
+.colonne .somme{font-size:.74rem;color:var(--doux)}
+.prospect{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:9px;padding:.5rem .55rem;font-size:.78rem;display:grid;gap:.15rem;transition:transform .25s var(--ease),border-color .25s}
+.prospect:hover{transform:translateY(-2px);border-color:#3a4152}
+.prospect b{font-size:.82rem}
+.prospect span{color:var(--doux)}
+.prospect .tag{justify-self:start;font-size:.66rem;font-weight:700;padding:.05rem .4rem;border-radius:999px}
+.t-vente{background:rgba(232,176,75,.15);color:var(--sable)}
+.t-loc{background:rgba(111,168,255,.15);color:var(--bleu)}
+.t-imp{background:rgba(178,140,255,.15);color:var(--violet)}
+.entonnoir{height:6px;border-radius:6px;background:var(--nuit-3);overflow:hidden}
+.entonnoir i{display:block;height:100%;background:var(--sable);border-radius:6px}
+
+.finances{display:grid;gap:.6rem}
+.balance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.balance div{padding:.5rem;border-radius:9px;background:var(--nuit);text-align:center}
+.balance small{display:block;color:var(--doux);font-size:.7rem}
+.balance b{font-size:.85rem;white-space:nowrap}
+.echeances{list-style:none;display:grid;gap:.35rem;font-size:.82rem}
+.echeances li{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem .6rem;border-radius:9px;background:var(--nuit)}
+.echeances li span:first-child{color:var(--doux)}
+.echeances b{white-space:nowrap}
+
+.revele{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.revele.vu{opacity:1;transform:none}
+.d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}.d4{transition-delay:.24s}.d5{transition-delay:.3s}.d6{transition-delay:.36s}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.menu{position:static;height:auto;flex-direction:row;flex-wrap:wrap;overflow:visible}.menu nav{width:100%}.menu ul{display:flex;overflow-x:auto}.menu nav a{white-space:nowrap}.menu .titre-groupe,.concession{display:none}.recherche{display:none}.cote{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revele{opacity:1;transform:none}
+  .resa,.graph .barre-ca{transform:none}
+  .graph .ligne-marge{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · back-office, vue du patron</div>
+<div class="app">
+  <aside class="menu" aria-label="Menu du back-office">
+    <a class="logo" href="#" aria-label="auto-biz back-office">auto<span>·</span>biz<small>Back-office</small></a>
+    <div class="concession"><b>Concession Dakar Plateau</b>Rôle : direction</div>
+    <nav aria-label="Modules">
+      <ul id="menu"></ul>
+    </nav>
+  </aside>
+
+  <div class="principal">
+    <header class="barre">
+      <div><h1>Bonjour Moustapha</h1><span class="date" id="date-jour">Samedi 5 décembre 2026 · résumé du jour</span></div>
+      <label class="recherche"><span class="sr">Rechercher un véhicule, un client, un dossier</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="VIN, plaque, client, dossier…"><kbd aria-hidden="true">Ctrl K</kbd>
+      </label>
+      <button class="cloche" type="button" aria-label="Notifications, 5 non lues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b aria-hidden="true">5</b></button>
+      <div class="utilisateur"><span class="avatar" aria-hidden="true">MN</span></div>
+    </header>
+
+    <main class="contenu">
+      <h2 class="sr">Indicateurs clés</h2>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="rangee">
+        <section class="carte panneau revele" aria-labelledby="t-ca">
+          <header>
+            <div><h2 id="t-ca">Chiffre d'affaires et marge</h2><span class="sous">12 derniers mois · ventes, locations et imports</span></div>
+            <div class="segment" role="group" aria-label="Période">
+              <button type="button" aria-pressed="false">3 mois</button><button type="button" aria-pressed="true">12 mois</button><button type="button" aria-pressed="false">Année</button>
+            </div>
+          </header>
+          <div class="cote">
+            <div class="graph" id="graph"><div class="infobulle" id="infobulle" aria-hidden="true"></div></div>
+            <div class="repartition" aria-label="Répartition du CA de novembre">
+              <div><span>Ventes <b>71 %</b></span><span class="p"><i style="width:71%;background:var(--sable)"></i></span></div>
+              <div><span>Locations <b>21 %</b></span><span class="p"><i style="width:21%;background:var(--bleu)"></i></span></div>
+              <div><span>Imports clients <b>6 %</b></span><span class="p"><i style="width:6%;background:var(--violet)"></i></span></div>
+              <div><span>SAV et atelier <b>2 %</b></span><span class="p"><i style="width:2%;background:var(--vert)"></i></span></div>
+              <p class="legende" style="margin-top:.4rem"><span><i style="background:var(--sable)"></i>CA (M FCFA)</span><span><i style="background:var(--vert);height:3px"></i>Marge %</span></p>
+            </div>
+          </div>
+          <dl class="stats-ventes">
+            <div><dt>Véhicules vendus (nov.)</dt><dd>9</dd></div>
+            <div><dt>Panier moyen</dt><dd>15,9 M FCFA</dd></div>
+            <div><dt>Délai moyen de vente</dt><dd>38 jours</dd></div>
+            <div><dt>Stock de plus de 90 jours</dt><dd class="warn">6 véhicules</dd></div>
+          </dl>
+        </section>
+
+        <section class="carte panneau revele d1" aria-labelledby="t-alertes">
+          <header><div><h2 id="t-alertes">À traiter aujourd'hui</h2><span class="sous" id="nb-alertes">5 alertes</span></div><a class="btn btn-ghost" href="#">Tout voir</a></header>
+          <ul class="alertes" id="alertes"></ul>
+        </section>
+      </div>
+
+      <section class="carte panneau revele" aria-labelledby="t-planning" id="planning">
+        <header>
+          <div><h2 id="t-planning">Planning des locations · 14 jours</h2><span class="sous">Flotte location : 9 véhicules · taux d'occupation sur la période 74 %</span></div>
+          <p class="legende"><span><i style="background:var(--sable)"></i>Avec chauffeur</span><span><i style="background:#2d4f86"></i>Sans chauffeur</span><span><i style="background:#1f5c45"></i>Option non confirmée</span><span><i style="background:#8a2f27;box-shadow:inset 0 0 0 2px #ef6b5b"></i>Retour en retard</span><span><i style="background:repeating-linear-gradient(135deg,#2b3142 0 3px,#3a4152 3px 6px)"></i>Maintenance</span></p>
+        </header>
+        <div class="gantt" tabindex="0" aria-label="Planning des locations, défilable horizontalement"><div class="gantt-grille" id="gantt"></div></div>
+      </section>
+
+      <div class="rangee rangee-large">
+        <section class="carte panneau revele" aria-labelledby="t-pipe">
+          <header><div><h2 id="t-pipe">Pipeline de prospection</h2><span class="sous">32 prospects actifs · conversion prospect → vente sur 90 jours : 18 %</span></div><a class="btn btn-or" href="#">+ Prospect</a></header>
+          <div class="pipeline" id="pipeline"></div>
+        </section>
+        <section class="carte panneau revele d1" aria-labelledby="t-fin">
+          <header><div><h2 id="t-fin">Créances et dettes</h2><span class="sous">Balance âgée des créances clients</span></div></header>
+          <div class="finances">
+            <div class="balance" id="balance"></div>
+            <h3 style="font-size:.85rem;margin-top:.3rem">Dettes à payer sous 7 jours</h3>
+            <ul class="echeances" id="echeances"></ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nf = new Intl.NumberFormat('fr-FR');
+  const fcfa = n => nf.format(Math.round(n)) + ' FCFA';
+  const millions = n => new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(n/1e6) + ' M';
+  const $ = id => document.getElementById(id);
+
+  // Menu
+  const ic = {
+    accueil:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    parc:'<path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/>',
+    ventes:'<path d="M4 7h16l-2 11H6z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+    loc:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    imp:'<path d="M3 17l2 3h14l2-3"/><path d="M5 17V9h14v8"/><path d="M12 9V3"/>',
+    clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.5-6 6.5-6s5.7 2 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.2 2.8 3.5 6"/>',
+    prosp:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    sav:'<path d="M14.5 5.5a4 4 0 0 0 5 5L12 18l-3 3-3-3 3-3 7.5-7.5"/>',
+    fin:'<path d="M3 7h18v12H3z"/><path d="M3 11h18"/><circle cx="16" cy="15" r="1.2"/>',
+    docs:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+    pers:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4.5-7 8-7s7 2 8 7"/>',
+    rap:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+  };
+  const entrees = [['Tableau de bord','accueil',0,true],['—','Exploitation'],['Parc','parc'],['Ventes','ventes',3],['Locations','loc',1],['Importations','imp'],['Clients','clients'],['Prospection','prosp'],['SAV','sav',2],['—','Gestion'],['Finances','fin',1],['Documents','docs'],['Personnel','pers'],['Rapports','rap']];
+  $('menu').innerHTML = entrees.map(([n,k,nb,cur]) => n === '—' ? `<li class="titre-groupe" aria-hidden="true">${k}</li>` :
+    `<li><a href="#" ${cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${n}${nb?`<span class="nb" aria-label="${nb} en attente">${nb}</span>`:''}</a></li>`).join('');
+
+  // Indicateurs
+  const spark = (pts, col) => { const max = Math.max(...pts), min = Math.min(...pts); const d = pts.map((v,i) => `${i?'L':'M'}${(i/(pts.length-1)*100).toFixed(1)},${(22-(v-min)/(max-min||1)*18).toFixed(1)}`).join(' '); return `<svg class="spark" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
+  const kpis = [
+    {l:'Stock', v:'48 <small>véh.</small>', s:`Valeur ${millions(812400000)} FCFA`, sp:[52,50,47,49,51,48]},
+    {l:'CA du mois', v:millions(146800000)+'<small>FCFA</small>', s:'<span class="tend up">▲ 12 %</span> sur un an', sp:[98,110,104,121,131,147]},
+    {l:'Marge brute', v:'14,2 <small>%</small>', s:`${millions(20800000)} · <span class="tend up">▲ 0,8 pt</span>`, sp:[12.1,13,12.6,13.4,13.4,14.2]},
+    {l:'Occupation location', v:'74 <small>%</small>', s:'<span class="tend up">▲ 6 pts</span> · 9 véhicules', sp:[58,61,66,64,68,74]},
+    {l:'Créances échues', v:millions(9350000)+'<small>FCFA</small>', s:'<span class="tend down">7 clients</span> · 2 à + 60 j', sp:[6,7.2,8,7.4,8.8,9.35], a:true},
+    {l:'Dettes à 7 jours', v:millions(18600000)+'<small>FCFA</small>', s:'<span class="tend warn">4 échéances</span> fournisseurs', sp:[12,15,11,14,20,18.6]},
+    {l:'Cautions détenues', v:millions(4250000)+'<small>FCFA</small>', s:'6 locations, hors CA', sp:[3,3.5,4.1,3.8,4.6,4.25]}
+  ];
+  $('kpis').innerHTML = kpis.map((k,i) => `<div class="carte kpi revele d${i} ${k.a?'alerte':''}"><span class="lib">${k.l}</span><span class="val">${k.v}</span><span class="sous">${k.s}</span>${spark(k.sp, k.a?'#ef6b5b':'#e8b04b')}</div>`).join('');
+
+  // Graphique CA + marge
+  const mois = ['déc.','janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.'];
+  const ca = [118,92,101,97,124,109,95,88,113,121,131,146.8];
+  const marge = [12.8,12.1,12.9,13.1,13.6,12.7,12.2,12.5,13.4,13.4,13.4,14.2];
+  const W=640,H=230,g=36,b=26,top=12, cw=(W-g-8)/12, max=160;
+  const y = v => top + (H-top-b) * (1 - v/max);
+  const ym = v => top + (H-top-b) * (1 - (v-10)/6);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chiffre d'affaires mensuel sur 12 mois, de 88 à 147 millions FCFA, marge de 12,1 à 14,2 %. Novembre est le meilleur mois.">`;
+  [0,40,80,120,160].forEach(v => svg += `<line x1="${g}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#262b38"/><text x="${g-6}" y="${y(v)+4}" fill="#a4abbb" font-size="11" text-anchor="end">${v}</text>`);
+  ca.forEach((v,i) => {
+    const x = g + i*cw + cw*.2, w = cw*.6, last = i === 11;
+    svg += `<rect class="barre-ca" data-i="${i}" x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="4" fill="${last?'#e8b04b':'#8a6a33'}" style="transition-delay:${i*40}ms"/>`;
+    svg += `<text x="${x+w/2}" y="${H-8}" fill="#a4abbb" font-size="11" text-anchor="middle">${mois[i]}</text>`;
+  });
+  svg += `<text x="${g + 11*cw + cw/2}" y="${y(ca[11])-6}" fill="#f4cf86" font-size="11" font-weight="700" text-anchor="middle">146,8</text>`;
+  svg += `<path class="ligne-marge" d="${marge.map((v,i) => `${i?'L':'M'}${g+i*cw+cw/2},${ym(v)}`).join(' ')}" fill="none" stroke="#3fbf8a" stroke-width="2.5"/>`;
+  marge.forEach((v,i) => svg += `<circle cx="${g+i*cw+cw/2}" cy="${ym(v)}" r="${i===11?4:2.5}" fill="#3fbf8a"/>`);
+  svg += `</svg>`;
+  $('graph').insertAdjacentHTML('beforeend', svg);
+  const bulle = $('infobulle');
+  $('graph').querySelectorAll('.barre-ca').forEach(r => {
+    r.addEventListener('mouseenter', () => { const i = +r.dataset.i; const bb = r.getBBox(), s = r.ownerSVGElement.getBoundingClientRect().width / W;
+      bulle.innerHTML = `<b>${mois[i]}</b> · ${nf.format(ca[i])} M FCFA · marge ${nf.format(marge[i])} %`; bulle.style.left = (bb.x+bb.width/2)*s+'px'; bulle.style.top = bb.y*s+'px'; bulle.classList.add('on'); });
+    r.addEventListener('mouseleave', () => bulle.classList.remove('on'));
+  });
+  document.querySelectorAll('.segment button').forEach(b => b.addEventListener('click', () => b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b))));
+
+  // Alertes
+  const svgI = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const alertes = [
+    ['r', svgI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), 'Retour en retard · Tucson DK-2231', 'Prévu hier 18 h · M. Sow injoignable', 'Appeler'],
+    ['s', svgI('<path d="M5 12h14M12 5v14"/>'), 'Paiement à valider · 2,5 M FCFA', 'Wave WV-90412 · acompte Kia Sorento', 'Valider'],
+    ['s', svgI('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>'), 'Assurance expire dans 6 jours', 'Toyota Hilux DK-7710 · le 11 déc.', 'Renouveler'],
+    ['b', svgI('<path d="M3 17l2 3h14l2-3"/><path d="M5 17V9h14v8"/>'), 'Import IMP-0187 au port le 15 déc.', 'Prévenir le transitaire', 'Ouvrir'],
+    ['v', svgI('<path d="M4 12l5 5L20 6"/>'), 'Remise de 3 % · Peugeot 508', 'Khady, au-delà de son plafond de 2 %', 'Décider']
+  ];
+  $('alertes').innerHTML = alertes.map(([c,i,t,s,a]) => `<li><span class="ic ${c}">${i}</span><span><b>${t}</b><small>${s}</small></span><button type="button" class="btn btn-ghost" aria-label="${a} : ${t}">${a}</button></li>`).join('');
+  $('alertes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'); li.classList.add('traitee'); b.textContent = '✓'; b.disabled = true;
+    $('nb-alertes').textContent = document.querySelectorAll('#alertes li:not(.traitee)').length + ' alertes'; });
+
+  // Gantt 14 jours
+  const d0 = new Date(2026,11,3), AUJ = 2;
+  const jours = Array.from({length:14}, (_,i) => { const d = new Date(d0); d.setDate(d.getDate()+i); return d; });
+  const fj = new Intl.DateTimeFormat('fr-FR',{weekday:'short'});
+  const flotte = [
+    ['Toyota Land Cruiser Prado','DK-0421 · SUV 7 pl.',[[0,4,'ac','Mariage Ndiaye · Thiès'],[6,11,'ac','Mission ONG · Saint-Louis']]],
+    ['Hyundai Tucson','DK-2231 · SUV',[[0,3,'rt','M. Sow · retard'],[5,8,'sc','Touriste · Saly'],[10,14,'op','Option · K. Ba']]],
+    ['Toyota Corolla','DK-1180 · berline',[[1,6,'sc','A. Diop · sans chauffeur'],[8,10,'ac','Navette AIBD']]],
+    ['Kia K5','DK-5502 · berline',[[2,5,'sc','Entreprise Sahel Log.'],[5,7,'mt','Vidange'],[9,13,'sc','O. Faye']]],
+    ['Toyota Hilux','DK-7710 · pick-up',[[0,9,'sc','Chantier Diamniadio · mensuel']]],
+    ['Mitsubishi L200','DK-3307 · pick-up',[[3,4,'mt','Pneus'],[4,12,'ac','Mission Tambacounda']]],
+    ['Hyundai Santa Fe','DK-4418 · SUV 7 pl.',[[0,2,'ac','Délégation · Dakar'],[7,9,'op','Option · mariage']]],
+    ['Peugeot 508','DK-6025 · berline',[[2,7,'sc','Diaspora · M. Kane'],[11,14,'ac','Séminaire Saly']]],
+    ['Toyota Hiace','DK-9001 · minibus 14 pl.',[[0,1,'mt','CT'],[3,6,'ac','Tabaski · transport famille'],[12,14,'ac','Excursion Lac Rose']]]
+  ];
+  const G = $('gantt');
+  let h = `<div class="jour" style="text-align:left;padding-left:0">Véhicule</div>` + jours.map((d,i) => `<div class="jour ${[0,6].includes(d.getDay())?'we':''} ${i===AUJ?'auj':''}">${fj.format(d).replace('.','')}<b>${d.getDate()}</b></div>`).join('');
+  flotte.forEach(([m,s,resas],r) => {
+    const row = r + 2;
+    h += `<div class="veh" style="grid-row:${row};grid-column:1"><b>${m}</b><small>${s}</small></div>`;
+    jours.forEach((d,i) => h += `<div class="cel ${[0,6].includes(d.getDay())?'we':''}" style="grid-row:${row};grid-column:${i+2}"></div>`);
+    resas.forEach(([a,b,t,lib],k) => h += `<button type="button" class="resa ${t}" style="grid-row:${row};grid-column:${a+2}/${b+2};transition-delay:${(r*60+k*80)}ms" title="${lib}" aria-label="${m} : ${lib}, du ${jours[a].getDate()} au ${jours[Math.min(b,14)-1].getDate()} décembre">${lib}</button>`);
+  });
+  G.innerHTML = h + `<span class="trait-auj" id="trait-auj" aria-hidden="true"></span>`;
+  const placerTrait = () => { const c = G.children[AUJ+1]; const t = $('trait-auj'); t.style.left = (c.offsetLeft + c.offsetWidth*0.55) + 'px'; t.style.top = c.offsetHeight + 'px'; };
+  placerTrait(); addEventListener('resize', placerTrait);
+
+  // Pipeline
+  const colonnes = [
+    ['Nouveaux', 12, 0, [['Cheikh F.','SUV 7 places · Facebook','vente'],['Mariama S.','Location mariage · site','loc']]],
+    ['Contactés', 8, 0, [['Ousmane D.','Import Dubaï · WhatsApp','imp'],['Société Teranga BTP','2 pick-up · appel','vente']]],
+    ['Essai / RDV', 5, 0, [['Aminata K.','Kia Sorento · samedi 10 h','vente']]],
+    ['Devis envoyé', 4, 68400000, [['Pape M.','Hyundai Tucson · 18,9 M','vente'],['ONG Sahel Vert','Location 3 mois · 7,6 M','loc']]],
+    ['Gagnés (30 j)', 3, 52100000, [['Fatou N.','Kia Sorento · acompte reçu','vente']]]
+  ];
+  const tag = {vente:['t-vente','Vente'], loc:['t-loc','Location'], imp:['t-imp','Import']};
+  $('pipeline').innerHTML = colonnes.map(([n,c,v,ps]) => `<div class="colonne"><h3>${n} <b>${c}</b></h3><span class="entonnoir" aria-hidden="true"><i style="width:${c/12*100}%"></i></span>${v?`<span class="somme">${millions(v)} FCFA</span>`:''}${ps.map(([a,b,t]) => `<div class="prospect"><b>${a}</b><span>${b}</span><span class="tag ${tag[t][0]}">${tag[t][1]}</span></div>`).join('')}</div>`).join('');
+
+  // Finances
+  $('balance').innerHTML = [['0–30 j',5200000],['31–60 j',2050000],['61–90 j',1300000],['+ 90 j',800000]].map(([l,v],i) => `<div><small>${l}</small><b class="${i>1?'down':''}">${millions(v)}</b></div>`).join('');
+  $('echeances').innerHTML = [['Transit Cap-Vert · IMP-0184 · 7 déc.',6400000],['Garage Diallo & Fils · 8 déc.',1150000],['Fournisseur pneus · 9 déc.',2050000],['Fournisseur Anvers · IMP-0187 · 11 déc.',9000000]].map(([l,v]) => `<li><span>${l}</span><b>${fcfa(v)}</b></li>`).join('');
+
+  // Révélations
+  if ('IntersectionObserver' in window && !reduit) {
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } }), {threshold:.1});
+    document.querySelectorAll('.revele').forEach(el => obs.observe(el));
+  } else document.querySelectorAll('.revele').forEach(el => el.classList.add('vu'));
+})();
+</script>
+</body>
+</html>

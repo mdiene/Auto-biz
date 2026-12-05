@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application terrain · auto-biz · Maquette v0</title>
+<meta name="description" content="Maquette v0 : application mobile terrain (accueil patron, état des lieux photo hors ligne, mission chauffeur).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b; --bleu:#6fa8ff;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(60% 50% at 50% 0%,rgba(232,176,75,.12),transparent 70%),#07080c;color:var(--texte);line-height:1.4;overflow-x:hidden}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+.intro{text-align:center;padding:2rem 1rem 1.2rem}
+.intro p.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+.intro h1{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em;margin:.3rem 0}
+.intro p{color:var(--doux)}
+.scene{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;padding:1.5rem 1rem 3rem}
+figure.tel{display:grid;gap:.9rem;justify-items:center;width:min(390px,100%)}
+figcaption{font-size:.9rem;color:var(--doux);text-align:center}
+figcaption b{color:var(--texte);display:block}
+
+.cadre{width:100%;max-width:390px;height:844px;border-radius:48px;background:var(--nuit);border:1px solid #2f3546;box-shadow:0 0 0 10px #151821,0 0 0 11px #2a2f3d,0 40px 80px -30px rgba(0,0,0,.8),0 0 120px -40px rgba(232,176,75,.25);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (max-width:430px){.cadre{box-shadow:0 0 0 1px #2a2f3d;border-radius:28px}}
+.statut{height:48px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:.85rem;font-weight:700;position:relative}
+.statut::after{content:"";position:absolute;left:50%;top:10px;width:110px;height:30px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.statut .icones{display:flex;gap:6px;align-items:center}
+.statut svg{height:12px;fill:var(--texte)}
+.ecran{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:0 18px}
+.ecran h2{font-size:1.35rem;letter-spacing:-.02em}
+.sous{font-size:.8rem;color:var(--doux)}
+.onglets{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ligne);padding:8px 8px 26px;background:rgba(18,21,29,.95)}
+.onglets button{font:inherit;font-size:.68rem;color:var(--doux);background:none;border:0;display:grid;justify-items:center;gap:3px;min-height:48px;cursor:pointer;position:relative}
+.onglets button[aria-current]{color:var(--sable)}
+.onglets svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.onglets .pastille{position:absolute;top:2px;left:55%;background:var(--rouge);color:#fff;font-size:.6rem;font-weight:700;border-radius:999px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:0;cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:.6rem 1rem;border-radius:14px;transition:transform .2s var(--ease),background .2s,opacity .3s}
+.btn:active{transform:scale(.97)}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--texte);border:1px solid var(--ligne)}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:16px}
+
+/* (a) Patron */
+.salut{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;font-weight:800;display:grid;place-items:center}
+.resume-jour{padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(232,176,75,.18),rgba(201,115,59,.08));border:1px solid rgba(232,176,75,.35);margin-bottom:12px}
+.resume-jour .sous{color:#d9c9a8}
+.resume-jour b{font-size:1.75rem;letter-spacing:-.02em;display:block;margin:2px 0}
+.resume-jour .ligne{display:flex;justify-content:space-between;font-size:.78rem;color:#d9c9a8}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mini .carte{padding:9px 12px}
+.mini b{font-size:1.15rem;margin-right:6px}
+.mini .carte>span:first-child{display:block}
+.mini .up{color:var(--vert);font-size:.72rem;font-weight:700}
+.mini .warn{color:#ff9b8f;font-size:.72rem;font-weight:700}
+.titre-liste{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.titre-liste h3{font-size:1rem}
+.validations{list-style:none;display:grid;gap:9px}
+.validations li{padding:11px 12px;display:grid;gap:8px;transition:opacity .35s,transform .35s var(--ease),max-height .35s}
+.validations li.fait{opacity:.5}
+.validations .haut{display:flex;justify-content:space-between;gap:8px}
+.validations .haut b{font-size:.9rem}
+.validations .montant{font-weight:800;white-space:nowrap;font-size:.9rem}
+.validations .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.validations .actions .btn{min-height:40px;font-size:.85rem;border-radius:11px}
+.type{font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:999px;align-self:start}
+.t-pay{background:rgba(63,191,138,.15);color:var(--vert)}
+.t-rem{background:rgba(232,176,75,.15);color:var(--sable)}
+.t-cau{background:rgba(111,168,255,.15);color:var(--bleu)}
+
+/* (b) État des lieux */
+.entete-edl{display:flex;align-items:center;gap:10px;padding:4px 0 10px}
+.retour{width:40px;height:40px;border-radius:12px;border:1px solid var(--ligne);background:var(--nuit-2);display:grid;place-items:center;color:var(--texte);cursor:pointer;flex:none}
+.retour svg{width:18px;stroke:currentColor;fill:none;stroke-width:2}
+.entete-edl h2{font-size:1.1rem}
+.horsligne{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:12px;background:rgba(232,176,75,.1);border:1px solid rgba(232,176,75,.4);font-size:.78rem;margin-bottom:10px;color:var(--sable-2)}
+.horsligne svg{width:18px;flex:none;stroke:var(--sable);fill:none;stroke-width:2}
+.horsligne b{color:var(--sable)}
+.horsligne .rond{margin-left:auto;width:18px;height:18px;border:2px solid var(--sable);border-top-color:transparent;border-radius:50%;animation:tourne 1.2s linear infinite;flex:none}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.progression{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px}
+.progression b{color:var(--sable)}
+.barre-p{height:6px;border-radius:6px;background:var(--nuit-3);overflow:hidden;margin-bottom:10px}
+.barre-p i{display:block;height:100%;width:62.5%;background:linear-gradient(90deg,var(--vert),var(--sable));border-radius:6px;transition:width .5s var(--ease)}
+.angles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.angles button{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--ligne);background:var(--nuit-2);color:var(--doux);font:inherit;font-size:.62rem;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;cursor:pointer;position:relative;padding:4px;transition:border-color .25s,background .25s}
+.angles button svg{width:30px;height:20px}
+.angles button.ok{background:linear-gradient(160deg,#20283a,#151925);border-color:#2f4d43;color:var(--texte)}
+.angles button.ok::after{content:"✓";position:absolute;top:3px;right:5px;color:var(--vert);font-size:.7rem;font-weight:800}
+.angles button.ok.attente::after{content:"↻";color:var(--sable)}
+.angles button.courant{border-color:var(--sable);border-width:2px;color:var(--texte);box-shadow:0 0 0 4px rgba(232,176,75,.15)}
+.schema{padding:8px 10px;display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin-bottom:10px}
+.schema svg{width:118px}
+.schema ul{list-style:none;display:grid;gap:5px;font-size:.74rem}
+.schema li{display:flex;gap:6px;align-items:start}
+.schema li i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--rouge);color:#fff;font-style:normal;font-weight:800;font-size:.64rem;display:grid;place-items:center}
+.schema li.leger i{background:var(--sable);color:#1a1206}
+.schema li span{color:var(--doux)}
+.schema li b{color:var(--texte);font-weight:600}
+.mesures{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mesures .carte{padding:10px 11px;display:grid;gap:6px}
+.mesures label{font-size:.72rem;color:var(--doux)}
+.jauge-c{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.jauge-c button{height:22px;border-radius:4px;border:0;background:var(--nuit-3);cursor:pointer;padding:0;min-width:0}
+.jauge-c button.plein{background:linear-gradient(180deg,var(--sable-2),var(--sable))}
+.mesures .val{font-weight:800;font-size:1rem}
+.mesures input{font:inherit;font-weight:800;font-size:1rem;color:var(--texte);background:var(--nuit);border:1px solid var(--ligne);border-radius:9px;padding:5px 8px;width:100%;min-height:36px}
+
+/* (c) Chauffeur */
+.carte-route{height:300px;margin:0 -18px;position:relative;flex:none;background:#0e1119;overflow:hidden}
+.carte-route svg{width:100%;height:100%}
+.carte-route .chip{position:absolute;left:18px;top:8px;background:rgba(11,13,18,.85);border:1px solid var(--ligne);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:700}
+.carte-route .chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vert);margin-right:6px}
+#trace{stroke-dasharray:6 7;animation:flux 1.4s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-26}}
+.mission{margin-top:-28px;position:relative;padding:14px;border-radius:20px;background:var(--nuit-2);border:1px solid var(--ligne);display:grid;gap:12px;box-shadow:0 -10px 30px -10px rgba(0,0,0,.6)}
+.mission .tete{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.mission .tete b{font-size:1.05rem}
+.etiquette{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(232,176,75,.15);color:var(--sable);white-space:nowrap}
+.client-m{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--nuit)}
+.client-m .avatar{width:38px;height:38px;font-size:.8rem;background:linear-gradient(135deg,#6fa8ff,#3a5fa8);color:#fff}
+.client-m small{display:block;color:var(--doux);font-size:.74rem}
+.client-m .rond-btn{margin-left:auto;display:flex;gap:6px}
+.rond-btn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:var(--nuit-2);color:var(--texte);display:grid;place-items:center;cursor:pointer}
+.rond-btn svg{width:18px;stroke:currentColor;fill:none;stroke-width:2}
+.trajet{list-style:none;display:grid;gap:0;position:relative;padding-left:22px}
+.trajet::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--vert),var(--sable))}
+.trajet li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.trajet li::before{content:"";position:absolute;left:-21px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--nuit-2);border:3px solid var(--vert)}
+.trajet li:last-child::before{border-color:var(--sable)}
+.trajet b{font-size:.88rem;display:block}
+.trajet small{color:var(--doux);font-size:.74rem}
+.trajet time{font-weight:800;font-size:.9rem;white-space:nowrap}
+.infos-m{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.infos-m div{padding:8px;border-radius:11px;background:var(--nuit);text-align:center}
+.infos-m small{display:block;color:var(--doux);font-size:.66rem}
+.infos-m b{font-size:.85rem}
+.demarrer{min-height:56px;font-size:1.02rem;border-radius:16px;width:100%}
+.demarrer.encours{background:var(--vert);color:#06140d}
+
+.pied{text-align:center;color:var(--doux);font-size:.82rem;padding:0 1rem 2.5rem}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bandeau-maquette" role="note">Maquette v0 · données fictives · application terrain (phase B)</div>
+<header class="intro">
+  <p class="eyebrow">Application mobile terrain</p>
+  <h1>Le patron, l'agent de parc et le chauffeur</h1>
+  <p>Trois écrans clés, pensés pour le soleil, une main et un réseau capricieux.</p>
+</header>
+
+<main class="scene">
+  <!-- (a) Patron -->
+  <figure class="tel">
+    <div class="cadre" role="region" aria-label="Écran 1 : accueil du patron">
+      <div class="statut" aria-hidden="true"><span>09:41</span><span class="icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#eef0f4"/><rect x="2" y="2" width="16" height="8" rx="2"/></svg></span></div>
+      <div class="ecran">
+        <div class="salut"><div><p class="sous">Samedi 5 décembre</p><h2>Bonjour Moustapha</h2></div><span class="avatar" aria-hidden="true">MN</span></div>
+        <div class="resume-jour">
+          <span class="sous">Encaissé aujourd'hui</span>
+          <b id="encaisse"></b>
+          <div class="ligne"><span>Wave 58 % · OM 27 % · espèces 15 %</span><span>11 opérations</span></div>
+        </div>
+        <div class="mini">
+          <div class="carte"><span class="sous">CA du mois</span><b>146,8 M</b><span class="up">▲ 12 %</span></div>
+          <div class="carte"><span class="sous">Occupation location</span><b>74 %</b><span class="up">▲ 6 pts</span></div>
+          <div class="carte"><span class="sous">Créances échues</span><b>9,35 M</b><span class="warn">7 clients</span></div>
+          <div class="carte"><span class="sous">Cautions détenues</span><b>4,25 M</b><span class="sous" style="font-size:.72rem">6 locations</span></div>
+        </div>
+        <div class="titre-liste"><h3>Validations en attente</h3><span class="sous" id="nb-val" aria-live="polite">3 à traiter</span></div>
+        <ul class="validations" id="validations"></ul>
+        <a href="#" class="sous" style="display:block;text-align:center;padding:12px 0;color:var(--sable-2)">Voir la 3<sup>e</sup> validation (caution Corolla)</a>
+      </div>
+      <nav class="onglets" aria-label="Navigation de l'application">
+        <button type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></svg>Parc</button>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alertes<span class="pastille" aria-label="5 alertes">5</span></button>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rapports</button>
+      </nav>
+    </div>
+    <figcaption><b>Accueil du patron</b>Chiffres du jour et validations en un geste</figcaption>
+  </figure>
+
+  <!-- (b) État des lieux -->
+  <figure class="tel">
+    <div class="cadre" role="region" aria-label="Écran 2 : état des lieux photo guidé">
+      <div class="statut" aria-hidden="true"><span>09:41</span><span class="icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" opacity=".35"/><rect x="5" y="5" width="3" height="7" rx="1" opacity=".35"/><rect x="10" y="2" width="3" height="10" rx="1" opacity=".35"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#eef0f4"/><rect x="2" y="2" width="11" height="8" rx="2"/></svg></span></div>
+      <div class="ecran">
+        <div class="entete-edl">
+          <button class="retour" type="button" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div><h2>État des lieux · départ</h2><p class="sous">Hyundai Tucson · DK-2231 · contrat LOC-0912</p></div>
+        </div>
+        <div class="horsligne" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg><span><b>Hors ligne</b> · <span id="attente">3 éléments</span> en attente de synchronisation</span><span class="rond" aria-hidden="true"></span></div>
+        <div class="progression"><span>Photos guidées</span><span><b id="nb-photos">5</b> / 8 angles</span></div>
+        <div class="barre-p" aria-hidden="true"><i id="barre-photos"></i></div>
+        <div class="angles" id="angles" role="group" aria-label="Angles de prise de vue"></div>
+        <div class="carte schema">
+          <svg viewBox="0 0 120 210" role="img" aria-label="Schéma du véhicule vu de dessus avec 3 dommages marqués">
+            <rect x="14" y="30" width="10" height="34" rx="4" fill="#0b0d12"/><rect x="96" y="30" width="10" height="34" rx="4" fill="#0b0d12"/><rect x="14" y="146" width="10" height="34" rx="4" fill="#0b0d12"/><rect x="96" y="146" width="10" height="34" rx="4" fill="#0b0d12"/>
+            <rect x="20" y="8" width="80" height="194" rx="30" fill="#4a5265"/>
+            <path d="M30,62 Q60,48 90,62 L86,88 Q60,80 34,88 Z" fill="#1b2130"/>
+            <rect x="34" y="92" width="52" height="56" rx="8" fill="#3d4456"/>
+            <path d="M34,152 Q60,158 86,152 L90,172 Q60,182 30,172 Z" fill="#1b2130"/>
+            <rect x="26" y="12" width="16" height="6" rx="3" fill="#e8b04b"/><rect x="78" y="12" width="16" height="6" rx="3" fill="#e8b04b"/>
+            <rect x="26" y="194" width="16" height="5" rx="2.5" fill="#ef6b5b"/><rect x="78" y="194" width="16" height="5" rx="2.5" fill="#ef6b5b"/>
+            <g font-size="9" font-weight="800" text-anchor="middle">
+              <circle cx="30" cy="22" r="8" fill="#e8b04b"/><text x="30" y="25" fill="#1a1206">1</text>
+              <circle cx="100" cy="118" r="8" fill="#ef6b5b"/><text x="100" y="121" fill="#fff">2</text>
+              <circle cx="60" cy="196" r="8" fill="#e8b04b"/><text x="60" y="199" fill="#1a1206">3</text>
+            </g>
+          </svg>
+          <div>
+            <p class="sous" style="margin-bottom:6px">Touchez le schéma pour ajouter un dommage</p>
+            <ul>
+              <li class="leger"><i>1</i><span><b>Pare-chocs AV</b> · rayure 4 cm</span></li>
+              <li><i>2</i><span><b>Portière AR droite</b> · bosse, photo jointe</span></li>
+              <li class="leger"><i>3</i><span><b>Hayon</b> · éclat de peinture</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mesures">
+          <div class="carte">
+            <label id="lib-carbu">Carburant · <span class="val" id="carbu">6/8</span></label>
+            <div class="jauge-c" id="jauge" role="group" aria-labelledby="lib-carbu"></div>
+          </div>
+          <div class="carte">
+            <label for="km">Kilométrage compteur</label>
+            <input id="km" inputmode="numeric" value="31 482">
+          </div>
+        </div>
+        <button class="btn btn-or" type="button" style="width:100%;min-height:52px" id="photo-suivante">Photographier : arrière gauche</button>
+      </div>
+      <div style="height:26px;flex:none" aria-hidden="true"></div>
+    </div>
+    <figcaption><b>État des lieux photo guidé</b>8 angles, dommages sur schéma, fonctionne hors ligne</figcaption>
+  </figure>
+
+  <!-- (c) Chauffeur -->
+  <figure class="tel">
+    <div class="cadre" role="region" aria-label="Écran 3 : mission du chauffeur">
+      <div class="statut" aria-hidden="true"><span>06:12</span><span class="icones"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#eef0f4"/><rect x="2" y="2" width="18" height="8" rx="2"/></svg></span></div>
+      <div class="ecran">
+        <div class="carte-route" role="img" aria-label="Carte stylisée : trajet de Dakar Plateau à l'aéroport AIBD, environ 52 km">
+          <svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice">
+            <rect width="390" height="300" fill="#0e1119"/>
+            <path d="M0,40 C80,60 120,20 200,50 C280,80 330,40 390,60" stroke="#1a1e29" stroke-width="14" fill="none"/>
+            <path d="M0,200 C90,180 160,230 240,200 C300,178 340,210 390,190" stroke="#1a1e29" stroke-width="10" fill="none"/>
+            <path d="M120,0 L140,300 M280,0 L250,300 M0,120 L390,140" stroke="#161a24" stroke-width="8"/>
+            <path d="M0,260 C40,250 60,280 0,300 Z" fill="#14243a"/>
+            <path d="M0,0 L60,0 C50,40 20,60 0,70 Z" fill="#14243a"/>
+            <path id="trace" d="M58,236 C100,214 120,170 170,160 C220,150 230,110 270,96 C300,86 320,70 338,52" stroke="#e8b04b" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="58" cy="236" r="9" fill="#3fbf8a" stroke="#0b0d12" stroke-width="3"/>
+            <g transform="translate(338 52)"><circle r="16" fill="rgba(232,176,75,.2)"/><circle r="8" fill="#e8b04b" stroke="#0b0d12" stroke-width="3"/></g>
+            <text x="72" y="262" fill="#eef0f4" font-size="12" font-weight="700">Plateau</text>
+            <text x="300" y="84" fill="#eef0f4" font-size="12" font-weight="700">AIBD</text>
+          </svg>
+          <span class="chip"><i aria-hidden="true"></i>52 km · environ 55 min</span>
+        </div>
+        <section class="mission" aria-labelledby="t-mission">
+          <div class="tete"><div><p class="sous">Prochaine mission · aujourd'hui</p><b id="t-mission">Transfert aéroport</b></div><span class="etiquette">MIS-0448</span></div>
+          <div class="client-m">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div><b>Aïssatou Kane</b><small>2 passagers · 3 valises</small></div>
+            <div class="rond-btn"><button type="button" aria-label="Appeler la cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button><button type="button" aria-label="Écrire à la cliente sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></svg></button></div>
+          </div>
+          <ol class="trajet">
+            <li><span><b>Hôtel Teranga Plateau</b><small>Prise en charge · hall d'entrée</small></span><time datetime="07:00">07 h 00</time></li>
+            <li><span><b>Aéroport AIBD · Départs</b><small>Vol fictif DK 214 · 10 h 05</small></span><time datetime="07:55">07 h 55</time></li>
+          </ol>
+          <div class="infos-m">
+            <div><small>Véhicule</small><b>Prado</b></div>
+            <div><small>Carburant</small><b>7/8</b></div>
+            <div><small>Péage</small><b>Prévu</b></div>
+          </div>
+          <button class="btn btn-or demarrer" type="button" id="demarrer">Démarrer la mission</button>
+        </section>
+      </div>
+      <div style="height:26px;flex:none" aria-hidden="true"></div>
+    </div>
+    <figcaption><b>Mission du chauffeur</b>Client, trajet, horaires, et un seul gros bouton</figcaption>
+  </figure>
+</main>
+<p class="pied">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; noms, lieux et montants fictifs.</p>
+
+<script>
+(() => {
+  const nf = new Intl.NumberFormat('fr-FR');
+  const fcfa = n => nf.format(Math.round(n)) + ' FCFA';
+  const $ = id => document.getElementById(id);
+  $('encaisse').textContent = fcfa(7840000);
+
+  // Validations
+  const vals = [
+    ['t-pay','Paiement','Acompte Kia Sorento','Wave · Fatou N. · réf. WV-90412', 2500000],
+    ['t-rem','Remise','3 % sur Peugeot 508','Demandée par Khady · plafond 2 %', 336000]
+  ];
+  $('validations').innerHTML = vals.map(([c,t,a,s,m],i) => `<li class="carte" data-i="${i}"><div class="haut"><div><span class="type ${c}">${t}</span><b style="display:block;margin-top:3px">${a}</b><span class="sous">${s}</span></div><span class="montant">${fcfa(m)}</span></div><div class="actions"><button type="button" class="btn btn-ghost" aria-label="Refuser : ${a}">Refuser</button><button type="button" class="btn btn-or" aria-label="Valider : ${a}">Valider</button></div></li>`).join('');
+  $('validations').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const li = b.closest('li'); li.classList.add('fait');
+    li.querySelector('.actions').innerHTML = `<span class="sous" style="grid-column:1/-1">${b.textContent === 'Valider' ? '✓ Validé' : '✕ Refusé'} · synchronisé</span>`;
+    $('nb-val').textContent = (document.querySelectorAll('#validations li:not(.fait)').length + 1) + ' à traiter';
+  });
+
+  // Angles
+  const angles = ['Avant','AV droit','Droite','AR droit','Arrière','AR gauche','Gauche','Intérieur'];
+  const etat = [2,2,2,1,1,0,0,0]; // 2 synchronisé, 1 en attente, 0 à faire
+  const pict = `<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4,28 C4,22 9,20 16,19 L24,12 C28,10 38,10 44,11 L52,19 C56,20 58,23 58,28 L58,31 L4,31 Z" fill="currentColor" opacity=".55"/><circle cx="16" cy="31" r="5" fill="currentColor"/><circle cx="46" cy="31" r="5" fill="currentColor"/></svg>`;
+  const dessiner = () => {
+    const courant = etat.indexOf(0);
+    $('angles').innerHTML = angles.map((a,i) => `<button type="button" class="${etat[i]?'ok':''} ${etat[i]===1?'attente':''} ${i===courant?'courant':''}" aria-label="${a} : ${etat[i]===2?'photo synchronisée':etat[i]===1?'photo en attente de synchronisation':i===courant?'à photographier maintenant':'à photographier'}">${pict}${a}</button>`).join('');
+    const n = etat.filter(Boolean).length, att = etat.filter(x => x===1).length + 1; // + le dommage n° 2 saisi hors ligne
+    $('nb-photos').textContent = n; $('barre-photos').style.width = (n/8*100)+'%';
+    $('attente').textContent = att + (att>1?' éléments':' élément');
+    $('photo-suivante').textContent = courant < 0 ? 'Faire signer le client' : 'Photographier : ' + angles[courant].replace('AR','arrière').replace('AV','avant').toLowerCase();
+  };
+  $('photo-suivante').addEventListener('click', () => { const i = etat.indexOf(0); if (i >= 0) { etat[i] = 1; dessiner(); } });
+  dessiner();
+
+  // Carburant
+  let niveau = 6;
+  const jauge = () => {
+    $('jauge').innerHTML = Array.from({length:8}, (_,i) => `<button type="button" class="${i<niveau?'plein':''}" aria-label="Niveau ${i+1} sur 8" aria-pressed="${i+1===niveau}"></button>`).join('');
+    $('carbu').textContent = niveau + '/8';
+  };
+  $('jauge').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; niveau = [...b.parentElement.children].indexOf(b)+1; jauge(); });
+  jauge();
+
+  // Mission
+  $('demarrer').addEventListener('click', e => {
+    const b = e.currentTarget; const on = b.classList.toggle('encours');
+    b.textContent = on ? 'Mission en cours · arrivé chez le client ?' : 'Démarrer la mission';
+  });
+})();
+</script>
+</body>
+</html>

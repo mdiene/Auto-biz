@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toyota Land Cruiser Prado 2021 · auto-biz · Maquette v0 fiche véhicule</title>
+<meta name="description" content="Maquette v0 : fiche véhicule du site public (galerie, vue 360°, défauts annotés, inspection, fiche technique, prix et réservation).">
+<style>
+:root{
+  --nuit:#0b0d12; --nuit-2:#12151d; --nuit-3:#1a1e29; --ligne:#262b38;
+  --texte:#eef0f4; --doux:#a4abbb; --sable:#e8b04b; --sable-2:#f4cf86; --cuivre:#c9733b; --vert:#3fbf8a; --rouge:#ef6b5b;
+  --rayon:18px; --ease:cubic-bezier(.2,.7,.1,1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--nuit);color:var(--texte);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sable)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.3rem 0 1rem}
+.lead{color:var(--doux);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:44px;
+  padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;transition:transform .3s var(--ease),background .3s,box-shadow .3s;text-align:center}
+.btn-or{background:linear-gradient(135deg,var(--sable),var(--cuivre));color:#1a1206;box-shadow:0 8px 30px -10px rgba(232,176,75,.6)}
+.btn-or:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(232,176,75,.75)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--texte);border:1px solid var(--ligne)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-wa{background:#167d3f;color:#fff}
+.carte{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:var(--rayon)}
+.bandeau-maquette{background:var(--sable);color:#1a1206;text-align:center;font-size:.78rem;font-weight:700;padding:.3rem 1rem}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
+.logo span{color:var(--sable)}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
+.nav ul a{text-decoration:none;color:var(--doux);font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--texte)}
+@media (max-width:860px){.nav ul{display:none}}
+.fil{font-size:.85rem;color:var(--doux);padding:1.2rem 0 .6rem}
+.fil ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.fil li+li::before{content:"›";margin-right:.4rem}
+
+/* Mise en page principale */
+.haut{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media (max-width:960px){.haut{grid-template-columns:minmax(0,1fr)}}
+.titre h1{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800}
+.titre .meta{color:var(--doux);margin:.3rem 0 1rem}
+.puces{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.puce{font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--ligne);color:var(--doux)}
+.puce.ok{background:rgba(63,191,138,.12);color:var(--vert);border-color:rgba(63,191,138,.35)}
+
+/* Galerie */
+.galerie .scene{position:relative;aspect-ratio:16/10;border-radius:var(--rayon);overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 75%,rgba(232,176,75,.22),transparent 70%),linear-gradient(180deg,#151925,#0b0d12)}
+.galerie .scene .sol{position:absolute;left:10%;right:10%;bottom:13%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,176,75,.35),transparent);filter:blur(6px)}
+.galerie .vue{position:absolute;inset:8% 6% 10%;display:grid;place-items:center;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.galerie .vue svg{width:100%;height:100%}
+.galerie .vue.sort{opacity:0;transform:scale(.97)}
+#voiture-360{transition:transform .25s var(--ease)}
+.legende-vue{position:absolute;left:1rem;top:1rem;font-size:.8rem;background:rgba(11,13,18,.75);border:1px solid var(--ligne);padding:.3rem .7rem;border-radius:999px}
+.compteur-photos{position:absolute;right:1rem;top:1rem;font-size:.8rem;background:rgba(11,13,18,.75);border:1px solid var(--ligne);padding:.3rem .7rem;border-radius:999px}
+.rotation{position:absolute;left:1rem;right:1rem;bottom:.8rem;display:flex;align-items:center;gap:.8rem;background:rgba(11,13,18,.75);border:1px solid var(--ligne);border-radius:999px;padding:.35rem .9rem}
+.rotation label{font-size:.8rem;color:var(--doux);white-space:nowrap}
+.rotation input{flex:1;accent-color:var(--sable);min-width:0;height:28px}
+.rotation output{font-variant-numeric:tabular-nums;font-size:.8rem;width:3.2em;text-align:right}
+.vignettes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin-top:.7rem}
+.vignettes button{aspect-ratio:16/10;border-radius:12px;border:2px solid var(--ligne);background:var(--nuit-2);cursor:pointer;padding:.35rem;display:grid;place-items:center;transition:border-color .25s,transform .25s var(--ease);color:var(--doux);position:relative}
+.vignettes button:hover{transform:translateY(-2px)}
+.vignettes button[aria-pressed=true]{border-color:var(--sable)}
+.vignettes svg{width:100%;height:100%}
+@media (max-width:600px){.vignettes span{display:none}}
+.vignettes span{position:absolute;bottom:2px;left:0;right:0;font-size:.62rem;text-align:center;color:var(--doux)}
+
+/* Bloc prix */
+.achat{position:sticky;top:84px;padding:1.4rem;display:grid;gap:1rem}
+.achat .prix{font-size:2.1rem;font-weight:800;color:var(--sable);line-height:1}
+.achat .sous{font-size:.85rem;color:var(--doux)}
+.mensualite{padding:1rem;border-radius:14px;background:var(--nuit);border:1px solid var(--ligne);display:grid;gap:.6rem}
+.mensualite .lignes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mensualite label{display:grid;gap:.2rem;font-size:.78rem;color:var(--doux)}
+select,input[type=number]{font:inherit;color:var(--texte);background:var(--nuit-2);border:1px solid var(--ligne);border-radius:10px;padding:.55rem .6rem;width:100%;min-height:44px}
+.mensualite .resultat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;border-top:1px dashed var(--ligne);padding-top:.6rem}
+.mensualite output{font-size:1.35rem;font-weight:800;white-space:nowrap}
+.note{font-size:.75rem;color:var(--doux)}
+.actions{display:grid;gap:.6rem}
+.actions .duo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.paiements{display:flex;flex-wrap:wrap;gap:.3rem .4rem;justify-content:center;font-size:.75rem;color:var(--doux)}
+.paiements b{color:var(--texte)}
+.confiance{list-style:none;display:grid;gap:.4rem;font-size:.85rem;color:var(--doux)}
+.confiance li::before{content:"✓ ";color:var(--vert);font-weight:800}
+
+section.bloc{padding:3.5rem 0 0}
+
+/* Défauts */
+.defauts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:860px){.defauts{grid-template-columns:minmax(0,1fr)}}
+.plan{position:relative;padding:1.5rem}
+.point{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;cursor:pointer;background:var(--sable);color:#1a1206;font-weight:800;box-shadow:0 0 0 0 rgba(232,176,75,.6);animation:pulse 2.4s infinite;transition:transform .25s var(--ease)}
+.point[aria-pressed=true]{transform:scale(1.18);background:var(--sable-2)}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(232,176,75,0)}100%{box-shadow:0 0 0 0 rgba(232,176,75,0)}}
+.liste-defauts{list-style:none;display:grid;gap:.6rem}
+.liste-defauts button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--nuit-2);border:1px solid var(--ligne);border-radius:14px;padding:.8rem 1rem;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;transition:border-color .25s,background .25s}
+.liste-defauts button[aria-pressed=true]{border-color:var(--sable);background:var(--nuit-3)}
+.liste-defauts .n{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--sable);color:#1a1206;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.liste-defauts b{font-size:.95rem}
+.liste-defauts small{color:var(--doux);font-size:.83rem}
+.gravite{font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
+.g-leger{background:rgba(63,191,138,.14);color:var(--vert)}
+.g-moyen{background:rgba(232,176,75,.16);color:var(--sable)}
+
+/* Inspection */
+.score{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.anneau{width:84px;height:84px;flex:none}
+.anneau circle{fill:none;stroke-width:9}
+.score b{font-size:1.3rem}
+.inspection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+@media (max-width:760px){.inspection{grid-template-columns:minmax(0,1fr)}}
+details.cat{background:var(--nuit-2);border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+details.cat summary{list-style:none;cursor:pointer;padding:.9rem 1rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:center}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat summary .barre{grid-column:1/-1;height:6px;border-radius:6px;background:var(--nuit-3);overflow:hidden}
+details.cat summary .barre i{display:block;height:100%;background:linear-gradient(90deg,var(--vert),#7fe0b4);width:0;transition:width 1.2s var(--ease)}
+.vu details.cat summary .barre i,details.cat.vu summary .barre i{width:var(--v)}
+details.cat summary .compte{font-size:.85rem;color:var(--doux)}
+details.cat[open] summary{border-bottom:1px solid var(--ligne)}
+details.cat ul{list-style:none;padding:.7rem 1rem 1rem;display:grid;gap:.35rem;font-size:.87rem}
+details.cat li{display:flex;justify-content:space-between;gap:1rem}
+details.cat li span:last-child{color:var(--vert);font-weight:600;white-space:nowrap}
+details.cat li.obs span:last-child{color:var(--sable)}
+
+/* Fiche technique */
+.technique{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+@media (max-width:860px){.technique{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.technique div{padding:1rem;border-radius:14px;background:var(--nuit-2);border:1px solid var(--ligne)}
+.technique dt{font-size:.78rem;color:var(--doux)}
+.technique dd{font-weight:700}
+.historique{list-style:none;margin-top:1rem;display:grid;gap:.5rem;font-size:.9rem;color:var(--doux)}
+.historique b{color:var(--texte)}
+
+/* Similaires */
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:860px){.grille{grid-template-columns:minmax(0,1fr)}}
+.vehicule{overflow:hidden;text-decoration:none;transition:transform .45s var(--ease),border-color .3s}
+.vehicule:hover{transform:translateY(-6px);border-color:#3a4152}
+.vehicule .visuel{aspect-ratio:16/9;display:grid;place-items:center;padding:1rem}
+.vehicule .visuel svg{width:80%}
+.vehicule .infos{padding:.9rem 1.1rem 1.1rem;border-top:1px solid var(--ligne)}
+.vehicule .meta{color:var(--doux);font-size:.85rem}
+.vehicule b{display:block;margin-top:.4rem;font-size:1.1rem}
+
+footer{margin-top:4rem;padding:2.5rem 0 6rem;color:var(--doux);font-size:.88rem;border-top:1px solid var(--ligne)}
+.barre-mobile{display:none}
+@media (max-width:960px){
+  .barre-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:.6rem;align-items:center;justify-content:space-between;padding:.7rem 4vw;background:rgba(11,13,18,.92);backdrop-filter:blur(12px);border-top:1px solid var(--ligne)}
+  .barre-mobile b{color:var(--sable);font-size:1.05rem;display:block;line-height:1.1}
+  .barre-mobile small{color:var(--doux);font-size:.72rem}
+  .achat{position:static}
+}
+.toast{position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--nuit-3);border:1px solid var(--sable);padding:.7rem 1.1rem;border-radius:12px;z-index:70;transition:opacity .3s,transform .3s var(--ease);max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.revele{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.revele.vu{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .revele{opacity:1;transform:none}
+  details.cat summary .barre i{width:var(--v)}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="bandeau-maquette" role="note">Maquette v0 · données fictives · fiche véhicule</div>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="auto-biz, accueil">auto<span>·</span>biz</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html#catalogue" aria-current="page">Acheter</a></li>
+        <li><a href="location.html">Louer</a></li>
+        <li><a href="index.html#import">Importer</a></li>
+        <li><a href="index.html#inspection">Reprise &amp; inspection</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ghost" href="../espace-client/suivi-import.html">Espace client</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#catalogue">Catalogue</a></li><li aria-current="page">Toyota Land Cruiser Prado</li></ol>
+  </nav>
+
+  <div class="haut">
+    <div>
+      <div class="titre">
+        <div class="puces"><span class="puce ok">Inspecté · 118/120</span><span class="puce ok">Garantie 12 mois</span><span class="puce">Réf. AB-0421</span><span class="puce">Aussi à louer</span></div>
+        <h1>Toyota Land Cruiser Prado TX</h1>
+        <p class="meta">2021 · 48 000 km · Diesel 2,8 L · Automatique · 7 places · Blanc nacré</p>
+      </div>
+
+      <section class="galerie" aria-label="Galerie photos et vue 360°">
+        <div class="scene">
+          <div class="sol" aria-hidden="true"></div>
+          <div class="vue" id="vue" role="img" aria-label="Vue extérieure, profil gauche"></div>
+          <span class="legende-vue" id="legende" aria-hidden="true">Vue 360° · extérieur</span>
+          <span class="compteur-photos" aria-hidden="true">36 photos</span>
+          <div class="rotation" id="rotation">
+            <label for="angle">Faire tourner</label>
+            <input type="range" id="angle" min="0" max="345" step="15" value="0" aria-valuetext="0 degré, profil gauche">
+            <output for="angle" id="angle-sortie">0°</output>
+          </div>
+        </div>
+        <div class="vignettes" role="group" aria-label="Choisir une vue">
+          <button type="button" aria-pressed="true" data-vue="360" aria-label="Vue 360° extérieur"></button>
+          <button type="button" aria-pressed="false" data-vue="avant" aria-label="Face avant"></button>
+          <button type="button" aria-pressed="false" data-vue="interieur" aria-label="Intérieur et tableau de bord"></button>
+          <button type="button" aria-pressed="false" data-vue="arriere" aria-label="Face arrière"></button>
+          <button type="button" aria-pressed="false" data-vue="jante" aria-label="Jante et pneu"></button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="carte achat" aria-labelledby="titre-prix">
+      <div>
+        <h2 id="titre-prix" class="sr">Prix et réservation</h2>
+        <p class="prix" id="prix"></p>
+        <p class="sous">Prix TTC affiché · immatriculé · révision faite</p>
+      </div>
+      <div class="mensualite">
+        <div class="lignes">
+          <label>Apport<select id="apport"><option value="0.2">20 %</option><option value="0.3" selected>30 %</option><option value="0.5">50 %</option></select></label>
+          <label>Durée<select id="duree"><option value="12">12 mois</option><option value="24">24 mois</option><option value="36" selected>36 mois</option></select></label>
+        </div>
+        <div class="resultat"><span class="sous">Mensualité indicative</span><output id="mensualite" aria-live="polite"></output></div>
+        <p class="note">Montant indicatif hors frais financiers, à confirmer par notre partenaire bancaire.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-or" type="button" data-toast="Acompte de 500 000 FCFA : choisissez Wave ou Orange Money à l'étape suivante. Réservation garantie 72 h.">Réserver avec acompte (Wave / Orange Money)</button>
+        <div class="duo">
+          <button class="btn btn-ghost" type="button" data-toast="Choisissez un créneau d'essai : mardi 10 h, mercredi 15 h ou samedi 11 h.">Demander un essai</button>
+          <button class="btn btn-ghost" type="button" data-toast="Estimation de reprise : envoyez 4 photos et le kilométrage de votre véhicule.">Proposer ma reprise</button>
+        </div>
+        <a class="btn btn-wa" href="#" data-toast="Ouverture de WhatsApp avec la référence AB-0421 pré-remplie.">Poser une question sur WhatsApp</a>
+      </div>
+      <p class="paiements"><span>Acompte en ligne</span><b>Wave</b>·<b>Orange Money</b>·<span>ou en agence</span></p>
+      <ul class="confiance">
+        <li>Rapport d'inspection complet publié ci-dessous</li>
+        <li>Acompte remboursé si le véhicule ne correspond pas</li>
+        <li>Livraison possible à Dakar, Thiès, Saint-Louis</li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="bloc" aria-labelledby="titre-defauts">
+    <p class="eyebrow revele">Transparence</p>
+    <h2 id="titre-defauts" class="revele d1">3 défauts constatés, tous montrés</h2>
+    <div class="defauts">
+      <div class="carte plan revele">
+        <div style="position:relative" id="plan">
+          <svg viewBox="0 0 600 220" aria-hidden="true">
+            <path d="M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z" fill="#4a5265"/>
+            <path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/>
+            <circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/>
+          </svg>
+        </div>
+      </div>
+      <ul class="liste-defauts" id="liste-defauts"></ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-labelledby="titre-inspection">
+    <p class="eyebrow revele">Rapport d'inspection</p>
+    <h2 id="titre-inspection" class="revele d1">120 points contrôlés le 28 novembre 2026</h2>
+    <div class="carte score revele">
+      <svg class="anneau" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="42" stroke="#1a1e29"/>
+        <circle cx="50" cy="50" r="42" stroke="#3fbf8a" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="5" transform="rotate(-90 50 50)"/>
+        <text x="50" y="57" text-anchor="middle" fill="#eef0f4" font-size="22" font-weight="800">98 %</text>
+      </svg>
+      <div><b>118 points conformes sur 120</b><p class="sous" style="color:var(--doux)">2 observations mineures · contrôleur : atelier auto-biz Dakar · rapport PDF signé disponible</p></div>
+      <a class="btn btn-ghost" href="#" style="margin-left:auto" data-toast="Téléchargement du rapport d'inspection (PDF fictif).">Télécharger le rapport</a>
+    </div>
+    <div class="inspection" id="inspection"></div>
+  </section>
+
+  <section class="bloc" aria-labelledby="titre-technique">
+    <p class="eyebrow revele">Fiche technique</p>
+    <h2 id="titre-technique" class="revele d1">Caractéristiques et historique</h2>
+    <dl class="technique revele">
+      <div><dt>Moteur</dt><dd>2,8 L D-4D · 204 ch</dd></div>
+      <div><dt>Transmission</dt><dd>Automatique 6 rapports · 4×4</dd></div>
+      <div><dt>Consommation mixte</dt><dd>8,1 L / 100 km</dd></div>
+      <div><dt>Places</dt><dd>7 · 3 rangées</dd></div>
+      <div><dt>Mise en circulation</dt><dd>Mars 2021</dd></div>
+      <div><dt>Provenance</dt><dd>Import Belgique, 2024</dd></div>
+      <div><dt>Équipements</dt><dd>Caméra 360°, GPS, cuir</dd></div>
+      <div><dt>Climatisation</dt><dd>Automatique tri-zone</dd></div>
+      <div><dt>Clés</dt><dd>2 clés · carnet complet</dd></div>
+    </dl>
+    <ul class="historique revele d1">
+      <li><b>Mai 2024</b> · importé de Belgique, dédouané à Dakar, dossier complet</li>
+      <li><b>Juin 2025</b> · révision 40 000 km (huile, filtres, plaquettes avant)</li>
+      <li><b>Novembre 2026</b> · inspection 120 points, pneus avant remplacés</li>
+    </ul>
+  </section>
+
+  <section class="bloc" aria-labelledby="titre-similaires">
+    <p class="eyebrow revele">Vous aimerez aussi</p>
+    <h2 id="titre-similaires" class="revele d1">Véhicules similaires</h2>
+    <div class="grille" id="similaires"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">auto·biz — maquette v0 du 2026-12-05 · Projet Mozaïc · Marques citées à titre d'exemple ; contenus et prix fictifs.</div></footer>
+
+<div class="barre-mobile" aria-label="Réservation rapide" role="region">
+  <div><b id="prix-mobile"></b><small>ou <span id="mens-mobile"></span> / mois indicatif</small></div>
+  <button class="btn btn-or" type="button" data-toast="Acompte de 500 000 FCFA : choisissez Wave ou Orange Money à l'étape suivante.">Réserver</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nombre = n => new Intl.NumberFormat('fr-FR').format(Math.round(n));
+  const fcfa = n => nombre(n) + ' FCFA';
+  const $ = id => document.getElementById(id);
+  const PRIX = 32500000;
+
+  // Visuels SVG
+  const CORPS = 'M40,150 C40,122 68,110 112,104 L192,68 C222,54 300,48 362,54 C412,59 452,84 482,104 L542,114 C566,119 576,134 576,150 L576,166 L40,166 Z';
+  const defs = `<defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1f3f7"/><stop offset="1" stop-color="#8d94a5"/></linearGradient><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#1b2130"/><stop offset="1" stop-color="#3b465f"/></linearGradient></defs>`;
+  const vues = {
+    profil: `<svg viewBox="0 0 600 220">${defs}<g id="voiture-360"><path d="${CORPS}" fill="url(#cg)"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="url(#vg)"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="url(#vg)"/><rect x="520" y="124" width="40" height="8" rx="4" fill="#e8b04b"/><rect x="44" y="126" width="22" height="8" rx="4" fill="#ef6b5b"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="22" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="22" fill="#525a6b"/></g></svg>`,
+    avant: `<svg viewBox="0 0 600 220">${defs}<rect x="190" y="150" width="46" height="56" rx="10" fill="#0b0d12"/><rect x="364" y="150" width="46" height="56" rx="10" fill="#0b0d12"/><path d="M170,120 C170,96 190,88 214,86 L240,40 C250,28 350,28 360,40 L386,86 C410,88 430,96 430,120 L430,182 L170,182 Z" fill="url(#cg)"/><path d="M248,46 L352,46 L374,88 L226,88 Z" fill="url(#vg)"/><rect x="186" y="104" width="58" height="18" rx="9" fill="#e8b04b"/><rect x="356" y="104" width="58" height="18" rx="9" fill="#e8b04b"/><rect x="256" y="112" width="88" height="30" rx="6" fill="#2b3142"/><g stroke="#525a6b" stroke-width="3"><line x1="262" y1="120" x2="338" y2="120"/><line x1="262" y1="128" x2="338" y2="128"/><line x1="262" y1="136" x2="338" y2="136"/></g><rect x="268" y="156" width="64" height="16" rx="3" fill="#eef0f4"/><text x="300" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#0b0d12">DK-0421-AB</text></svg>`,
+    arriere: `<svg viewBox="0 0 600 220">${defs}<rect x="190" y="150" width="46" height="56" rx="10" fill="#0b0d12"/><rect x="364" y="150" width="46" height="56" rx="10" fill="#0b0d12"/><path d="M172,118 C172,96 192,88 216,86 L242,38 C252,28 348,28 358,38 L384,86 C408,88 428,96 428,118 L428,182 L172,182 Z" fill="url(#cg)"/><path d="M252,44 L348,44 L366,84 L234,84 Z" fill="url(#vg)"/><rect x="184" y="96" width="30" height="48" rx="8" fill="#ef6b5b"/><rect x="386" y="96" width="30" height="48" rx="8" fill="#ef6b5b"/><circle cx="300" cy="118" r="26" fill="#2b3142"/><circle cx="300" cy="118" r="18" fill="#525a6b"/><rect x="268" y="156" width="64" height="16" rx="3" fill="#eef0f4"/><text x="300" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#0b0d12">DK-0421-AB</text></svg>`,
+    interieur: `<svg viewBox="0 0 600 220"><rect x="20" y="20" width="560" height="190" rx="24" fill="#151925"/><path d="M20,120 C150,90 450,90 580,120 L580,210 L20,210 Z" fill="#2a2420"/><rect x="250" y="70" width="110" height="60" rx="8" fill="#0b0d12" stroke="#3b465f"/><rect x="258" y="78" width="94" height="44" rx="4" fill="#1b2a3f"/><path d="M266,108 L290,92 L310,104 L344,86" stroke="#e8b04b" stroke-width="3" fill="none"/><circle cx="150" cy="140" r="56" fill="none" stroke="#0b0d12" stroke-width="14"/><circle cx="150" cy="140" r="14" fill="#0b0d12"/><line x1="150" y1="140" x2="96" y2="140" stroke="#0b0d12" stroke-width="10"/><line x1="150" y1="140" x2="204" y2="140" stroke="#0b0d12" stroke-width="10"/><rect x="420" y="90" width="120" height="18" rx="9" fill="#3b465f"/><circle cx="460" cy="160" r="20" fill="#3b465f"/><circle cx="510" cy="160" r="20" fill="#3b465f"/></svg>`,
+    jante: `<svg viewBox="0 0 600 220"><circle cx="300" cy="110" r="100" fill="#0b0d12"/><circle cx="300" cy="110" r="66" fill="#8d94a5"/><circle cx="300" cy="110" r="58" fill="#525a6b"/><g fill="#a9b0bf">${[0,72,144,216,288].map(a=>`<rect x="294" y="56" width="12" height="54" rx="5" transform="rotate(${a} 300 110)"/>`).join('')}</g><circle cx="300" cy="110" r="14" fill="#e8b04b"/><text x="300" y="214" text-anchor="middle" fill="#a4abbb" font-size="13">265/65 R17 · gomme 7 mm</text></svg>`
+  };
+  const mini = {
+    '360': vues.profil.replace('id="voiture-360"',''), avant: vues.avant, interieur: vues.interieur, arriere: vues.arriere, jante: vues.jante
+  };
+  const legendes = {'360':'Vue 360° · extérieur', avant:'Face avant', interieur:'Intérieur · tableau de bord', arriere:'Face arrière', jante:'Jante et pneu'};
+
+  const vue = $('vue'), rotation = $('rotation'), angle = $('angle');
+  const vignettes = document.querySelectorAll('.vignettes button');
+  vignettes.forEach(b => { b.innerHTML = mini[b.dataset.vue].replace(/id="(cg|vg)"/g,'id="$1-'+b.dataset.vue+'"').replace(/url\(#(cg|vg)\)/g,'url(#$1-'+b.dataset.vue+')') + `<span aria-hidden="true">${legendes[b.dataset.vue].split(' · ')[0]}</span>`; });
+
+  let courante = '360';
+  const nomAngle = a => a===0?'profil gauche':a<90?'trois-quarts avant gauche':a===90?'face avant':a<180?'trois-quarts avant droit':a===180?'profil droit':a<270?'trois-quarts arrière droit':a===270?'face arrière':'trois-quarts arrière gauche';
+  const dessiner360 = () => {
+    const a = +angle.value, r = a*Math.PI/180, c = Math.cos(r);
+    $('angle-sortie').textContent = a + '°';
+    angle.setAttribute('aria-valuetext', a + ' degrés, ' + nomAngle(a));
+    vue.setAttribute('aria-label', 'Vue extérieure, ' + nomAngle(a));
+    if (Math.abs(c) < 0.38) {
+      const face = Math.sin(r) > 0 ? 'avant' : 'arriere';
+      if (vue.dataset.face !== face) { vue.innerHTML = vues[face]; vue.dataset.face = face; }
+      return;
+    }
+    if (vue.dataset.face !== 'profil') { vue.innerHTML = vues.profil; vue.dataset.face = 'profil'; }
+    const sx = Math.sign(c) * Math.max(Math.abs(c), .5);
+    const g = document.getElementById('voiture-360');
+    g.style.transformOrigin = '300px 110px';
+    g.style.transform = `scaleX(${sx.toFixed(3)})`;
+  };
+  const changerVue = v => {
+    courante = v;
+    vignettes.forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === v));
+    $('legende').textContent = legendes[v];
+    rotation.hidden = v !== '360';
+    const appliquer = () => {
+      if (v === '360') { vue.dataset.face = ''; dessiner360(); }
+      else { vue.innerHTML = vues[v]; vue.dataset.face = ''; vue.setAttribute('aria-label', legendes[v]); }
+      vue.classList.remove('sort');
+    };
+    if (reduit) return appliquer();
+    vue.classList.add('sort'); setTimeout(appliquer, 220);
+  };
+  vignettes.forEach(b => b.addEventListener('click', () => changerVue(b.dataset.vue)));
+  angle.addEventListener('input', dessiner360);
+  changerVue('360');
+
+  // Prix et mensualité (indicatif, sans taux)
+  $('prix').textContent = fcfa(PRIX); $('prix-mobile').textContent = fcfa(PRIX);
+  const calculer = () => {
+    const m = PRIX * (1 - +$('apport').value) / +$('duree').value;
+    $('mensualite').textContent = fcfa(Math.round(m/1000)*1000);
+    $('mens-mobile').textContent = fcfa(Math.round(m/1000)*1000);
+  };
+  $('apport').addEventListener('change', calculer); $('duree').addEventListener('change', calculer); calculer();
+
+  // Défauts annotés
+  const defauts = [
+    {x:5, y:62, t:'Pare-chocs avant gauche', d:'Micro-rayure de 4 cm, vernis seulement. Sans incidence.', g:'léger'},
+    {x:44, y:24, t:'Pare-brise', d:'Impact de 2 mm hors champ de vision. Remplacé à la livraison.', g:'moyen'},
+    {x:78, y:74, t:'Jante arrière gauche', d:'Frottement de trottoir sur 3 cm. Retouche proposée.', g:'léger'}
+  ];
+  const plan = $('plan'), liste = $('liste-defauts');
+  defauts.forEach((d,i) => {
+    const p = document.createElement('button');
+    p.type='button'; p.className='point'; p.textContent=i+1; p.style.left=d.x+'%'; p.style.top=d.y+'%';
+    p.setAttribute('aria-label', `Défaut ${i+1} : ${d.t}`); p.setAttribute('aria-pressed','false'); p.dataset.i=i;
+    plan.appendChild(p);
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" aria-pressed="false" data-i="${i}"><span class="n" aria-hidden="true">${i+1}</span><b>${d.t}<span class="gravite ${d.g==='léger'?'g-leger':'g-moyen'}">${d.g}</span></b><small>${d.d}</small></button>`;
+    liste.appendChild(li);
+  });
+  const choisir = i => document.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => choisir(b.dataset.i)));
+  choisir(1);
+
+  // Inspection par catégories
+  const cats = [
+    ['Moteur et transmission', 24, 24, [['Niveau et état d\'huile','Conforme'],['Courroie et galets','Conforme'],['Boîte automatique (passages)','Conforme'],['Fuites','Aucune']]],
+    ['Freinage', 12, 12, [['Plaquettes avant','70 %'],['Disques','Conforme'],['Liquide de frein','Conforme']]],
+    ['Carrosserie et vitrage', 22, 20, [['Pare-chocs avant','Observation',1],['Pare-brise','Observation',1],['Alignement des ouvrants','Conforme']]],
+    ['Pneus et trains roulants', 16, 16, [['Pneus avant (neufs)','8 mm'],['Pneus arrière','7 mm'],['Amortisseurs','Conforme']]],
+    ['Électricité et électronique', 26, 26, [['Batterie','12,6 V'],['Diagnostic calculateurs','Aucun défaut'],['Caméras et capteurs','Conforme']]],
+    ['Habitacle et confort', 20, 20, [['Climatisation (sortie)','6 °C'],['Sièges et cuir','Conforme'],['Multimédia','Conforme']]]
+  ];
+  $('inspection').innerHTML = cats.map(([n,t,ok,items],i) => `
+    <details class="cat revele d${i%3}" ${i<2?'open':''}>
+      <summary><b>${n}</b><span class="compte">${ok}/${t} conformes</span><span class="barre" aria-hidden="true"><i style="--v:${Math.round(ok/t*100)}%"></i></span></summary>
+      <ul>${items.map(([a,b,o]) => `<li class="${o?'obs':''}"><span>${a}</span><span>${b}</span></li>`).join('')}</ul>
+    </details>`).join('');
+
+  // Similaires
+  const sil = col => `<svg viewBox="0 0 600 220" aria-hidden="true"><path d="${CORPS}" fill="${col}"/><path d="M205,74 C230,62 290,58 330,60 L338,104 L150,104 Z" fill="#1b2130"/><path d="M350,61 C392,63 432,80 458,104 L356,104 Z" fill="#1b2130"/><circle cx="150" cy="166" r="40" fill="#0b0d12"/><circle cx="150" cy="166" r="20" fill="#525a6b"/><circle cx="468" cy="166" r="40" fill="#0b0d12"/><circle cx="468" cy="166" r="20" fill="#525a6b"/></svg>`;
+  const sim = [
+    ['Hyundai Santa Fe', '2022 · 29 000 km · Diesel · Auto', 24900000, '#9fb4d8'],
+    ['Mitsubishi Pajero Sport', '2021 · 52 000 km · Diesel · Auto', 21500000, '#c9ccd3'],
+    ['Kia Sorento', '2022 · 35 000 km · Essence · Auto', 23800000, '#6b7488']
+  ];
+  $('similaires').innerHTML = sim.map(([m,meta,p,col],i) => `
+    <a class="carte vehicule revele d${i}" href="#">
+      <div class="visuel" style="background:radial-gradient(70% 60% at 50% 70%, ${col}22, transparent)">${sil(col)}</div>
+      <div class="infos"><h3>${m}</h3><p class="meta">${meta}</p><b>${fcfa(p)}</b></div>
+    </a>`).join('');
+
+  // Retour utilisateur
+  const toast = $('toast'); let minuterie;
+  document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); toast.textContent = b.dataset.toast; toast.classList.add('on');
+    clearTimeout(minuterie); minuterie = setTimeout(() => toast.classList.remove('on'), 3500);
+  }));
+
+  // Révélations
+  if ('IntersectionObserver' in window && !reduit) {
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } }), {threshold:.12});
+    document.querySelectorAll('.revele').forEach(el => obs.observe(el));
+  } else document.querySelectorAll('.revele').forEach(el => el.classList.add('vu'));
+})();
+</script>
+</body>
+</html>
