@@ -84,6 +84,7 @@ Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/
 | `vehicule_echeances` | assurance, visite technique, vignette, carte grise | alertes (EX-024) |
 | `vehicule_couts` | acquisition, préparation, entretien, sinistre, import (lien) | coût complet calculé (EX-023) |
 | `depots_vente` | déposant, prix plancher, commission, mandat | lien vers client déposant |
+| `reversements_deposants` | prix de vente, commission, montant reversé, date de paiement | reversé = prix − commission (check) ; seule la commission est une recette (BK-014, EX-045) |
 
 ### Clients et prospection (M5, M6)
 | Table | Rôle | Notes |
@@ -108,7 +109,8 @@ Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/
 | Table | Rôle | Notes |
 |---|---|---|
 | `tarifs_location` | catégorie × formule (jour, semaine, mois, forfaits), saison | |
-| `locations` | client, véhicule, `periode tstzrange`, avec/sans chauffeur, montant, caution | `EXCLUDE USING gist` (EP-04, R-12) |
+| `locations` | client, véhicule, `periode tstzrange`, avec/sans chauffeur, montant, caution | `EXCLUDE USING gist` (EP-04, R-12) ; un véhicule par contrat au MVP, `location_vehicules` en V1 (DEC-012) |
+| `location_avenants` | ancienne et nouvelle fin, tarif, motif, validation | prolongation : `periode` étendue dans la même transaction (EX-055) |
 | `etats_des_lieux` + `edl_photos` + `edl_dommages` | départ et retour, carburant, km, signature | créés hors ligne (id client), synchronisation idempotente |
 | `chauffeurs_missions` | chauffeur, location, trajet, horaires, frais | pas de paie |
 | `liste_vigilance` | impayés, sinistres | accès restreint |
@@ -130,7 +132,7 @@ Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/
 | `paiements` | montant, date, mode, auteur, opération rattachée, référence de transaction | jamais supprimé ; référence unique par concession (EX-064) ; saisie manuelle (montant, référence, capture) puis validation par un responsable (DEC-009, EX-068) |
 | `cheques` | numéro, banque, tireur, montant, date d'échéance, statut (reçu, déposé, encaissé, impayé, annulé), paiement rattaché | suivi jusqu'à l'encaissement ; jamais supprimé (EX-065) |
 | vue `v_soldes_operations` | par vente ou réservation : prix, acomptes, reliquat restant | acomptes de réservation par Wave ou autre mode (EX-066) |
-| `cautions` + `cautions_mouvements` | encaissement, restitution, retenue justifiée | compte séparé des recettes (R-14) |
+| `cautions` + `cautions_mouvements` | encaissement, restitution, retenue justifiée | compte séparé des recettes (R-14) ; mode, référence de transaction et session de caisse sur chaque mouvement (EX-069) |
 | `echeanciers` + `echeances` | ventes à tempérament, relances | balance âgée (vue) |
 | `factures_fournisseurs` + `paiements_fournisseurs` | dettes fournisseurs | |
 | `avoirs_fournisseurs` | avoirs reçus | |

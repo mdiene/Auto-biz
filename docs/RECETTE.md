@@ -51,6 +51,7 @@ Automatisation : SQL (pgTAP ou scripts d'assertion, modèle dans `jaraaf/auto-bi
 | EX-042 | Une facture émise ne se modifie pas ; correction par avoir lié à la facture |
 | EX-043 | Reprise : le véhicule repris entre au parc « en préparation », sa valeur est déduite du prix |
 | EX-044 | Devis, facture, reçu et contrat PDF lisibles, numérotés, à l'identité de la concession |
+| EX-045 | Dépôt-vente : le reversement au déposant = prix de vente − commission ; seule la commission est un chiffre d'affaires et entre dans la marge du véhicule (BK-014) |
 
 ## M3 Locations
 | Id | Critère |
@@ -60,6 +61,8 @@ Automatisation : SQL (pgTAP ou scripts d'assertion, modèle dans `jaraaf/auto-bi
 | EX-052 | Prix calculé selon la grille (jour, semaine, forfait, chauffeur, options) ; caution séparée des recettes |
 | EX-053 | État des lieux départ/retour avec photos et signature ; différences signalées automatiquement |
 | EX-054 | Retard : pénalité calculée selon le paramètre, validée avant facturation |
+| EX-055 | Prolongation d'une location par avenant (ex. jour vers semaine) : refusée si elle chevauche une autre location du véhicule, la base restant seule garante (BK-014) |
+| EX-056 | **V1** : plusieurs véhicules sur un même contrat, sans chevauchement par véhicule (reporté, le MVP garde un véhicule par contrat) |
 
 ## M9 Finances
 | Id | Critère |
@@ -73,6 +76,7 @@ Automatisation : SQL (pgTAP ou scripts d'assertion, modèle dans `jaraaf/auto-bi
 | EX-066 | Pour une vente ou une réservation : acomptes (Wave ou autre mode), reliquat restant et solde cohérents dans la fiche et dans le rapport |
 | EX-067 | Le plafond mobile money par transaction est lu dans `parametres_legaux` (source, date) ; un montant supérieur est refusé avec un message ; aucune valeur en dur |
 | EX-068 | Un paiement saisi à la main (montant, référence, capture) n'est compté qu'après validation par un responsable ; la saisie et la validation sont journalisées |
+| EX-069 | Une caution encaissée en espèces ou par mobile money apparaît au rapprochement de caisse mais jamais dans le chiffre d'affaires ; la même référence de transaction est refusée entre un paiement et une caution (BK-014) |
 
 ## M4 Importations
 | Id | Critère |

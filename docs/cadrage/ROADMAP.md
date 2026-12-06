@@ -35,22 +35,24 @@ Repères : **MVP ≈ 14 semaines** (mi-mars 2027) ; **V1 complète ≈ 31 semain
 | ROAD-10 | Schéma parc (véhicules, photos, documents, statuts, historique, coûts) | M1 | **C** | ROAD-01 | base-donnees |
 | ROAD-11 | Écrans parc : liste, fiche, galerie, statuts | M1 | courant | ROAD-10 | developpeur-web |
 | ROAD-12 | Inspection, défauts annotés, 360°, échéances | M1 | courant | ROAD-11 | developpeur-web |
-| ROAD-13 | Dépôt-vente et coût complet | M1 | courant | ROAD-11 | developpeur-web |
+| ROAD-13 | Dépôt-vente, reversements au déposant (commission seule en recette) et coût complet | M1 | courant | ROAD-11 | developpeur-web |
 | ROAD-20 | Site public : accueil + motion | M13 | courant | ROAD-05 | designer, developpeur-web |
 | ROAD-21 | Site public : catalogue, filtres, comparateur | M13 | courant | ROAD-10 | developpeur-web |
 | ROAD-22 | Site public : fiche véhicule, demande → prospect | M13 | courant | ROAD-21, ROAD-06 | developpeur-web |
 | ROAD-23 | SEO, données structurées, performance, accessibilité | M13 | courant | ROAD-22 | developpeur-web, testeur |
 | ROAD-30 | Ventes : devis, étapes, réservation | M2 | courant | ROAD-11, ROAD-06 | developpeur-web |
-| ROAD-31 | Factures, avoirs, reçus, PDF | M2 | **C** | ROAD-03 | developpeur-web, base-donnees |
+| ROAD-31 | Factures, avoirs, reçus, PDF (Q14 tranchée avant ouverture) | M2 | **C** | ROAD-03, ROAD-50a | developpeur-web, base-donnees |
 | ROAD-32 | Reprise (trade-in), livraison signée | M2 | courant | ROAD-30 | developpeur-web |
 | ROAD-33 | Prospection : pipeline, tâches, conversion | M6 | courant | ROAD-22 | developpeur-web |
-| ROAD-40 | Schéma locations + contrainte d'exclusion + tarifs | M3 | **C** | ROAD-10 | base-donnees |
+| ROAD-40 | Schéma locations (un véhicule par contrat) + avenants de prolongation + contrainte d'exclusion + tarifs | M3 | **C** | ROAD-10 | base-donnees |
 | ROAD-41 | Réservations, calendrier, contrats, cautions | M3 | courant | ROAD-40 | developpeur-web |
 | ROAD-42 | État des lieux numérique (PWA, photos, signature) | M3 | courant | ROAD-41 | developpeur-web |
 | ROAD-43 | Chauffeurs et missions ; réservation de location sur le site | M3/M13 | courant | ROAD-41 | developpeur-web |
-| ROAD-50 | Caisse, paiements, cautions | M9 | **C** | ROAD-31 | base-donnees, developpeur-web |
-| ROAD-51 | Créances, échéanciers, relances, balance âgée | M9 | courant | ROAD-50 | developpeur-web |
-| ROAD-52 | Dettes fournisseurs, avoirs fournisseurs, exports | M9 | courant | ROAD-50 | developpeur-web |
+| ROAD-50a | Paiements saisis à la main, validation, reçus REC-, référence de transaction unique (MVP) | M9 | **C** | ROAD-03, ROAD-06 | base-donnees, developpeur-web |
+| ROAD-50b | Caisse et clôture, cautions (avec mode, référence, session de caisse), chèques | M9 | **C** | ROAD-50a, ROAD-40 | base-donnees, developpeur-web |
+| ROAD-95 | Jeu de démonstration (concession fictive, véhicules des maquettes, 2 locations dont une prolongée) | — | **C** (base) | ROAD-50a, ROAD-41 | base-donnees |
+| ROAD-51 | Créances, échéanciers, relances, balance âgée | M9 | courant | ROAD-50b | developpeur-web |
+| ROAD-52 | Dettes fournisseurs, avoirs fournisseurs, exports | M9 | courant | ROAD-50b | developpeur-web |
 | ROAD-60 | Importations : dossiers, étapes, frais, coût de revient | M4 | **C** | ROAD-10, ROAD-03 | base-donnees, developpeur-web |
 | ROAD-61 | Suivi d'import côté client | M4/M13 | courant | ROAD-60 | developpeur-web |
 | ROAD-62 | SAV, garanties, entretiens, sinistres | M7 | courant | ROAD-10 | developpeur-web |

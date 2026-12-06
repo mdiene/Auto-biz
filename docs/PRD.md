@@ -65,11 +65,13 @@ Parcours démontrable : **site → prospect → devis → vente**.
 - M1 Parc : fiche véhicule, photos, statuts, coûts, inspection, défauts annotés, échéances.
 - M13 Site V1 : accueil, catalogue filtrable, fiche véhicule, demande → prospect, WhatsApp, SEO de base.
 - M2 Ventes : devis, réservation avec acompte, facture, avoir, reprise, livraison.
+- M9 noyau (ROAD-50a) : `paiements` saisis à la main et reçus REC-, pour que la boucle devis → acompte → reçu → facture soit entière dans le MVP (BK-014). Caisse, cautions, échéanciers et créances restent en V1.
+- Jeu de démonstration (lot après « GO codage ») : une concession fictive, véhicules des maquettes, clients fictifs, sans donnée réelle.
 - M6 Prospection : pipeline, tâches, relances, motifs de perte.
 
 ### V1 complète (≈ 31 semaines, cible début juillet 2027)
 MVP + :
-- M3 Locations : grille tarifaire, réservations sans chevauchement, cautions séparées, état des lieux photo (PWA puis app), chauffeurs et missions, réservation de location sur le site.
+- M3 Locations : grille tarifaire, réservations sans chevauchement (un véhicule par contrat ; plusieurs véhicules sur un contrat attendent la V1, décision de Moussa, BK-014), prolongations par avenant, cautions séparées, état des lieux photo (PWA puis app), chauffeurs et missions, réservation de location sur le site.
 - M9 Finances : caisse et clôture, paiements saisis à la main (espèces, virement, chèque avec suivi, Wave ou autre mobile money ; acomptes de réservation et reliquats ; DEC-009), créances et échéanciers, balance âgée, dettes fournisseurs, avoirs, exports comptables.
 - M4 Importations : dossiers, étapes, frais en devise, coût de revient, suivi par le client.
 - M7 SAV, M10 Documents et signature simple, M8 Secrétariat, M12 Tableaux de bord et notifications.
@@ -159,7 +161,7 @@ Registre complet : `docs/cadrage/RISQUES.md`. Les trois qui pèsent le plus sur 
 
 ## 12. Questions ouvertes (à trancher avec les porteurs)
 
-`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16 : **réponses par défaut adoptées par Moussa le 2026-12-05** (DEC-008). Pile A, multi-concession dès la V1, PWA puis app terrain, paiement saisi à la main sans agrégateur (DEC-009), Supabase en fin de projet (DEC-010), charte provisoire « auto-biz » ; à confirmer avec les porteurs, chaque changement passe par une décision datée. Avant M3 : Q8 (conditions de location). Avant M9 : Q14 (régime fiscal, mentions de facture).
+`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16 : **réponses par défaut adoptées par Moussa le 2026-12-05** (DEC-008). Pile A, multi-concession dès la V1, PWA puis app terrain, paiement saisi à la main sans agrégateur (DEC-009), Supabase en fin de projet (DEC-010), charte provisoire « auto-biz » ; à confirmer avec les porteurs, chaque changement passe par une décision datée. Avant M3 : Q8 (conditions de location). Avant ROAD-31 (facture, dans le MVP) : Q14 (régime fiscal, mentions de facture), aucune règle fiscale n'étant reprise sans confirmation du comptable (BK-014).
 
 ## 13. Jalons
 

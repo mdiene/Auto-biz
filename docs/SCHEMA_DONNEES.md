@@ -2,7 +2,7 @@
 
 Statut : **proposé** (modèle logique détaillé). Les migrations SQL seront écrites par l'agent `base-donnees` après « GO codage », lot par lot (ROAD-01, 03, 10, 40, 50, 60…), chacune avec son retour arrière.
 Base : PostgreSQL 17 local → Supabase (ADR-001, ADR-003 acceptés le 2026-12-05) ; multi-concession par `concession_id` + RLS (ADR-002 accepté). Vue d'ensemble : `docs/ARCHITECTURE.md`. Essai : `jaraaf/auto-biz/bekneeg/tests/essai-pile-sql/`.
-Images des diagrammes : `docs/schema/*.png` (générées depuis ce fichier ; rendu non régénéré après DEC-009 à DEC-011, voir le résumé de l'agent).
+Images des diagrammes : `docs/schema/*.png` (générées depuis ce fichier ; rendu non régénéré après DEC-009 à DEC-011 et BK-014 : les blocs Mermaid de ce fichier font foi).
 
 ## Conventions communes (non répétées dans les diagrammes)
 
@@ -116,6 +116,7 @@ erDiagram
   VEHICULES ||--o{ VEHICULE_ECHEANCES : "expire"
   VEHICULES ||--o{ VEHICULE_COUTS : "coute"
   VEHICULES ||--o| DEPOTS_VENTE : "mandat"
+  DEPOTS_VENTE ||--o{ REVERSEMENTS_DEPOSANTS : "reverse au deposant"
   VEHICULE_MEDIAS ||--o{ VEHICULE_MEDIAS : "derive_de"
   VEHICULES {
     uuid id PK
@@ -132,6 +133,7 @@ erDiagram
     text usage "vente, location, les_deux"
     text categorie_location
     text provenance "achat_local, import, depot_vente, reprise"
+    text regime_fiscal_code "cle vers parametres_legaux ; valeurs et regles a confirmer (Q14, classe C), aucune valeur en dur"
     text statut "en_preparation, disponible, reserve, en_location, en_maintenance, vendu, retire"
     bigint prix_achat_fcfa
     bigint prix_vente_fcfa
@@ -192,6 +194,16 @@ erDiagram
     bigint prix_plancher_fcfa
     numeric commission_pct "fixee par la concession"
     date mandat_jusqu_au
+  }
+  REVERSEMENTS_DEPOSANTS {
+    uuid id PK
+    uuid depot_vente_id FK
+    uuid vente_id FK
+    bigint prix_vente_fcfa
+    bigint commission_fcfa "seul chiffre d'affaires de la concession"
+    bigint reverse_fcfa "prix - commission, check"
+    date paye_le "NULL = a reverser"
+    timestamptz annule_le "jamais supprime, R-13"
   }
 ```
 
@@ -350,6 +362,7 @@ erDiagram
   TARIFS_LOCATION ||--o{ LOCATIONS : "tarife"
   CLIENTS ||--o{ LOCATIONS : "loue"
   VEHICULES ||--o{ LOCATIONS : "sans chevauchement"
+  LOCATIONS ||--o{ LOCATION_AVENANTS : "prolonge"
   LOCATIONS ||--o{ ETATS_DES_LIEUX : "depart et retour"
   ETATS_DES_LIEUX ||--o{ EDL_PHOTOS : "8 angles"
   ETATS_DES_LIEUX ||--o{ EDL_DOMMAGES : "releve"
@@ -377,6 +390,15 @@ erDiagram
     boolean avec_chauffeur
     bigint montant_fcfa
     text statut "option, confirmee, en_cours, terminee, annulee"
+  }
+  LOCATION_AVENANTS {
+    uuid id PK
+    uuid location_id FK
+    timestamptz ancienne_fin
+    timestamptz nouvelle_fin "locations.periode etendue dans la meme transaction"
+    uuid tarif_id FK "nouvelle formule eventuelle (jour vers semaine)"
+    text motif
+    uuid valide_par "membre responsable"
   }
   ETATS_DES_LIEUX {
     uuid id PK "genere sur le telephone"
@@ -423,6 +445,9 @@ erDiagram
     uuid caution_id FK
     text type "encaissement, restitution, retenue"
     bigint montant_fcfa
+    text mode "especes, virement, cheque, mobile_money"
+    text reference_transaction "unique avec celles de paiements, voir references_transactions"
+    uuid caisse_session_id FK "V1 : rapprochement de caisse, jamais une recette"
     text justification "obligatoire si retenue"
     uuid validation_id FK
   }
@@ -671,11 +696,18 @@ Secrétariat aussi : `appels`, `visites`, `courriers` (numéro de registre, sens
 | R-11 véhicule non louable | déclencheur `security definer` sur `locations` | EP-03 |
 | R-12 pas de chevauchement | `exclude using gist (vehicule_id with =, periode with &&) where (statut <> 'annulee')` | EP-04 |
 | R-17 numérotation | `compteurs` + verrou de ligne | EP-07 (20 créations concurrentes) |
-| R-13 paiement jamais supprimé | pas de droit `delete` ; annulation tracée | à tester (ROAD-50) |
-| EX-064 référence de transaction | `unique (concession_id, reference_transaction) where reference_transaction is not null` | à tester (ROAD-50) |
-| EX-068 paiement compté après validation | `v_soldes_operations` ne somme que `valide_le is not null and annule_le is null` ; `check (valide_par <> saisi_par)` | à tester (ROAD-50) |
-| EX-065 chèque | `check (statut in (...))`, FK composée vers `paiements`, statut journalisé, pas de droit `delete` | à tester (ROAD-50) |
-| EX-067 plafond mobile money | lu dans `parametres_legaux` (`plafond_mobile_money_fcfa`), jamais en constante | à tester (ROAD-50) |
+| R-13 paiement jamais supprimé | pas de droit `delete` ; annulation tracée | à tester (ROAD-50a) |
+| EX-064 référence de transaction | `unique (concession_id, reference_transaction) where reference_transaction is not null` | à tester (ROAD-50a) |
+| EX-068 paiement compté après validation | `v_soldes_operations` ne somme que `valide_le is not null and annule_le is null` ; `check (valide_par <> saisi_par)` | à tester (ROAD-50a) |
+| EX-065 chèque | `check (statut in (...))`, FK composée vers `paiements`, statut journalisé, pas de droit `delete` | à tester (ROAD-50b) |
+| EX-067 plafond mobile money | lu dans `parametres_legaux` (`plafond_mobile_money_fcfa`), jamais en constante | à tester (ROAD-50a) |
+| BK-014 reversement | `check (reverse_fcfa = prix_vente_fcfa - commission_fcfa)` ; `v_marges_vehicules` ne compte que `commission_fcfa` pour un véhicule `provenance = depot_vente` | à tester (ROAD-13) |
+| BK-014 prolongation | `location_avenants` + extension de `locations.periode` dans la même transaction : la contrainte R-12 reste seule garante, une prolongation qui chevauche échoue | à tester (ROAD-41) |
+| BK-014 référence unique paiements et cautions | table `references_transactions (concession_id, reference, source_type, source_id)` avec `unique (concession_id, reference)`, alimentée par `paiements` et `cautions_mouvements` ; une clé unique ne traverse pas deux tables (proposition à valider par `base-donnees`) | à tester (ROAD-50a) |
+| BK-014 caution hors recettes | `cautions_mouvements` n'entre jamais dans les recettes ni dans `v_marges_vehicules` (R-14) ; elle apparaît au rapprochement de caisse via `caisse_session_id` | à tester (ROAD-50b) |
+| BK-014 régime fiscal | `vehicules.regime_fiscal_code` référence `parametres_legaux` ; contrainte de clé étrangère, aucune liste de valeurs dans le schéma ; règles de calcul à confirmer (Q14) | à tester (ROAD-10, ROAD-31) |
 | DEC-011 âge | contrôle sur `dossiers_import` seulement ; aucune contrainte d'âge sur `vehicules` (occasion, dépôt-vente, revente) | à tester (ROAD-10) |
+
+Report de la V1 (décision de Moussa, BK-014) : `location_vehicules` (plusieurs véhicules sur un contrat) n'est pas au schéma du MVP ni de ROAD-40 ; `locations.vehicule_id` reste unique. Si la V1 l'introduit, la contrainte d'exclusion passera sur `location_vehicules` et `locations` deviendra le contrat.
 
 Volume : environ 75 tables et 8 vues pour la V1 complète ; le MVP (M0, M1, M5 min., M2, M6, M13) en utilise une trentaine.
