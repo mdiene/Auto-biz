@@ -30,6 +30,16 @@ Mis à jour : 2026-12-06 (bilan de projet).
 - [x] Cadrage : réponses par défaut Q1 à Q16 adoptées (DEC-008), ADR-001 à 003 acceptés → `docs/adr/`
 - [x] Bëkk-néeg BK-011 (suggestions design) et BK-012 (emplacements photos) ; BK-014 : analyse externe du PRD et du schéma G4, 6 correctifs retenus
 
+- [x] Benchmarks BK-003 (pile), BK-004 (paiements, messagerie), BK-005 (marché, réglementation), BK-006 (mobile) : premier passage par l'agent `chercheur` (2026-12-06), sources de seconde main, chiffres « à confirmer » → `jaraaf/auto-biz/bekneeg/benchmarks/`. Prompts NotebookLM et Gemini non lancés.
+- [x] Téléphones de l'équipe : Android d'entrée de gamme en majorité, quelques iPhone (BK-006 §5 bis)
+
+## Questions ouvertes issues des benchmarks
+1. Rôles Supabase (`anon`, `authenticated`, `service_role`) et schéma `auth` absents du Postgres Docker nu : ADR à écrire (touche ADR-002 et ADR-003).
+2. Hors ligne : file d'envoi locale ou PowerSync (licence FSL) : décision Moussa.
+3. Paiement V1 : Wave Business en direct ou agrégateur (PayDunya, Flutterwave) : décision Moussa avec les porteurs.
+4. Import : limite d'âge du véhicule (décret du 24/10/2025) et règle de l'année 2016 : à vérifier auprès des Douanes ; TVA et régime de la marge : classe C, « à confirmer ».
+5. Version du SDK Expo (BK-003 : 56 en bêta ; BK-006 : 56 sorti) : à recouper avant l'essai.
+
 ## À faire (Moussa)
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.
 2. Répondre aux questions Q1 à Q5 de `docs/QUESTIONS_PROPRIETAIRE.md` (avec les porteurs).
