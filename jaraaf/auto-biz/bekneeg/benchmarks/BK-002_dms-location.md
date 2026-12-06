@@ -26,17 +26,17 @@ Complète BK-001 §3 (non repris ici). Consultation de toutes les sources : **20
 | M3, M9 | Location longue durée : échéancier de facturation récurrente | partiel (M3 tarif mois ; échéancier lié aux ventes seules) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
 | M3 | Devis de location converti en réservation sans ressaisie | partiel (devis en M2 ; statut « option » au schéma) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
 | M3 | Règle de retard paramétrable : tolérance, tarif horaire, plafond journalier (tolérance et plafond : proposition) | partiel (M3 « retards, pénalités » ; aucun champ au tarif) | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
-| M3 | Durée minimale et jours sans départ ni retour | non | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
+| M3 | Durée minimale et jours sans départ ni retour | non (CDC v2 §3 M3 : tarifs sans cette règle) | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
 | M1 | Dépôt-vente : frais refacturés au déposant (préparation, annonce) déduits du reversement | partiel (M1 : commission seule) | retenir, à arbitrer | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
 | M1, M10 | Relevé de vente et de reversement remis au déposant (PDF) | partiel (M1 « reversement ») | retenir | V1 | S5 https://help.dealersolutions.com.au/Accounting/net_selling_price.htm |
-| M1 | Fin de mandat sans vente : alerte, restitution signée, état du véhicule | partiel (date de fin de mandat au schéma) | retenir | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
-| M1 | Préparation avant vente : tâches, coût approuvé, jours jusqu'à « disponible » (réutiliser tâches et coûts) | partiel (statut « en préparation », coûts) | retenir | V1 | S6 https://www.vauto.com/irecon/ |
+| M1 | Fin de mandat sans vente : alerte, restitution signée, état du véhicule | partiel (CDC v2 §3 M1 : provenance dépôt-vente ; date de fin de mandat au schéma) | retenir | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
+| M1 | Préparation avant vente : tâches, coût approuvé, jours jusqu'à « disponible » (réutiliser tâches et coûts) | partiel (CDC v2 §3 M1 : statut « en préparation », coûts) | retenir | V1 | S6 https://www.vauto.com/irecon/ |
 | M2, M8 | Registre d'essai : véhicule, permis contrôlé, kilométrage départ et retour, avis du client | partiel (§5 « Demander un essai » ; rendez-vous) | retenir | V1 | S7 https://keyloop.com/products/keyloop-autoline-dms |
 | M7 | Sinistre hors location (essai, mission, parc) | partiel (M7 : sinistres de location ; schéma lié à `locations`) | retenir | V1 | S10 https://www.odoo.com/documentation/18.0/applications/hr/fleet.html |
 | M3, M6 | Apporteur d'affaires en location (hôtel, agence) et sa commission | non (commissions en vente seulement) | retenir si les porteurs le pratiquent | V2 | S1 https://boost.hqrentalsoftware.com/faq |
-| M15 | Amendes détectées dans des bases publiques et débit automatique de carte | non | écarter (aucun agrégateur, DEC-009 ; pas de base sénégalaise vérifiée) | - | S3 https://rentlysoft.com/en/fines-module |
+| M15 | Amendes détectées dans des bases publiques et débit automatique de carte | non (CDC v2 §3 M3 et M15) | écarter (aucun agrégateur, DEC-009 ; pas de base sénégalaise vérifiée) | - | S3 https://rentlysoft.com/en/fines-module |
 | M15 | Péages automatiques, tarification dynamique, coupons, distribution multi-canal | non (saisons en M3) | écarter (échelle ; marketplace hors périmètre) | - | S1 https://boost.hqrentalsoftware.com/faq |
-| M1 | Priorisation de la préparation par IA et cotes de marché | non | écarter (IA hors périmètre) | - | S6 https://www.vauto.com/irecon/ |
+| M1 | Priorisation de la préparation par IA et cotes de marché (analyse : non lu dans le résumé de S6) | non (CDC v2 §3 M1 ; PRD §5 hors périmètre) | écarter (IA hors périmètre) | - | S6 https://www.vauto.com/irecon/ |
 
 Points à porter au schéma (analyse, à arbitrer par `base-donnees` et Moussa, classe C si migration ou RLS) :
 - `reversements_deposants` impose `reverse = prix - commission` : la déduction de frais y est impossible en l'état.
@@ -64,9 +64,9 @@ Grille commune (produits cités, repères seulement, aucun à intégrer) :
 | 4 | Cautions détenues | `v_cautions_detenues` (`cautions_mouvements`) |
 | 5 | Taux d'occupation (jours loués / jours louables) | `v_occupation_location` (`locations.periode`, `vehicules.usage`, `evenements` pour la maintenance) |
 | 6 | Retours en retard (fin dépassée, encore en cours) | `locations.statut`, `locations.periode`, `location_avenants` |
-| 7 | Véhicules en stock depuis plus de 90 jours et valeur | `v_stock`, `vehicules.prix_achat_fcfa` ; date d'entrée manquante (voir §2) |
+| 7 | Véhicules en stock depuis plus de 90 jours et valeur (dépôt-vente comptés à part, hors valeur) | `v_stock`, `vehicules.prix_achat_fcfa` ; date d'entrée manquante (voir §2) |
 | 8 | Marge réelle des ventes du mois (dépôt-vente : commission seule) | `v_marges_vehicules`, `vehicule_couts`, `ventes.livree_le` |
-| 9 | Délai de première réponse à un prospect | `prospects.created_at`, première `interactions.created_at` |
+| 9 | Délai de première réponse à un prospect (interactions sortantes seules ; prospects sans réponse affichés à part avec leur ancienneté) | `prospects.created_at`, première `interactions.created_at` |
 | 10 | Imports en retard et écart au budget | `dossiers_import` (`arrivee_estimee`, `etape`, `budget_fcfa`), `import_frais.montant_fcfa` |
 
 ## 4. Limites
