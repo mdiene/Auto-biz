@@ -1,6 +1,6 @@
 # ADR-006 : CRM (modules M5 clients et M6 prospection)
 
-Statut : **proposé** le 2026-12-06 (lot BK-007). L'acceptation est une décision J (Jaraaf). Source : `jaraaf/auto-biz/bekneeg/benchmarks/BK-007_crm-open-source.md`.
+Statut : **accepté** le 2026-12-06 par Jaraaf (ticket T-20261206-1800-adr006-crm-option-b, réponse A). Proposé le 2026-12-06 (lot BK-007). Source : `jaraaf/auto-biz/bekneeg/benchmarks/BK-007_crm-open-source.md`.
 
 ## Contexte
 Le CDC impose une fiche client unique pour ventes, locations et SAV. Twenty, EspoCRM et Frappe CRM sont sous AGPLv3 (Twenty : plus des fichiers Enterprise sous licence commerciale) ; Atomic CRM est sous MIT, sur Supabase.

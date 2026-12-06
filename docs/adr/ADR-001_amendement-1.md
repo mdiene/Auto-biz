@@ -1,6 +1,6 @@
 # ADR-001, amendement 1 : ajustements issus du benchmark BK-003
 
-Statut : **proposé** le 2026-12-06 (lot BK-003). ADR-001 reste accepté tel quel tant que cet amendement n'est pas accepté : modifier un ADR accepté est une décision J (Jaraaf) ; les points 1 et 2 touchent la RLS et sont C (Moussa). Source : `jaraaf/auto-biz/bekneeg/benchmarks/BK-003_pile-technique.md` (§5, §9).
+Statut : **accepté** le 2026-12-06 : points 1 et 4 par Jaraaf (ticket T-20261206-1700-adr001-amendement-veille, réponse A) ; points 2 et 3 (RLS locale, test de garde) par Moussa (ticket T-20261206-1705-rls-local-compat-et-test-garde, réponse A). Proposé le 2026-12-06 (lot BK-003). Source : `jaraaf/auto-biz/bekneeg/benchmarks/BK-003_pile-technique.md` (§5, §9).
 
 ## Décision proposée (option A confirmée)
 1. **Filament** : la mention « Filament v4 » de l'option B devient « Filament v4 ou v5 » (v5 existe ; v4 reste supporté jusqu'au 2027-01-15, à confirmer). Aucun effet sur l'option A.
