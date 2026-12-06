@@ -19,14 +19,13 @@ flowchart LR
     PG[(Postgres<br/>RLS par concession)]
     ST[(Stockage privé<br/>URL signées)]
   end
-  EXT[Wave / Orange Money<br/>WhatsApp / SMS / e-mail]
+  EXT[WhatsApp / SMS / e-mail<br/>pas d'API de paiement en V1, DEC-009]
   W --> API
   B --> API
   M --> API
   API --> PG
   API --> ST
   J --> PG
-  EXT -- webhooks signés --> API
   API --> EXT
 ```
 
@@ -118,7 +117,7 @@ Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/
 | Table | Rôle | Notes |
 |---|---|---|
 | `fournisseurs` | vendeurs, transitaires, transporteurs | |
-| `dossiers_import` | fournisseur, pays, véhicule, client éventuel, étape, budget | contrôle d'âge via `parametres_legaux` (EX-071) |
+| `dossiers_import` | fournisseur, pays, véhicule, client éventuel, étape, budget | contrôle d'âge via `parametres_legaux` (EX-071), à l'import seulement : aucune limite pour revente, achat-vente ni dépôt-vente de véhicules déjà au Sénégal (DEC-011) |
 | `import_frais` | composante, montant, devise, taux, date du taux | R-15 |
 | `import_etapes` | historique des étapes et dates | visible côté client (EX-072) |
 
@@ -128,7 +127,9 @@ Schéma détaillé par domaine (colonnes, types, relations, diagrammes) : `docs/
 ### Finances (M9)
 | Table | Rôle | Notes |
 |---|---|---|
-| `paiements` | montant, date, mode, auteur, opération rattachée, référence de transaction | jamais supprimé ; référence unique par concession (EX-064) |
+| `paiements` | montant, date, mode, auteur, opération rattachée, référence de transaction | jamais supprimé ; référence unique par concession (EX-064) ; saisie manuelle (montant, référence, capture) puis validation par un responsable (DEC-009, EX-068) |
+| `cheques` | numéro, banque, tireur, montant, date d'échéance, statut (reçu, déposé, encaissé, impayé, annulé), paiement rattaché | suivi jusqu'à l'encaissement ; jamais supprimé (EX-065) |
+| vue `v_soldes_operations` | par vente ou réservation : prix, acomptes, reliquat restant | acomptes de réservation par Wave ou autre mode (EX-066) |
 | `cautions` + `cautions_mouvements` | encaissement, restitution, retenue justifiée | compte séparé des recettes (R-14) |
 | `echeanciers` + `echeances` | ventes à tempérament, relances | balance âgée (vue) |
 | `factures_fournisseurs` + `paiements_fournisseurs` | dettes fournisseurs | |
@@ -169,12 +170,13 @@ Toutes ces relations sont des clés étrangères composées sur `concession_id`.
 - Client final : rôle `client`, accès limité à ses propres lignes (`clients.user_id = auth.uid()`), jamais aux notes internes.
 - Garage partenaire et déposant : rôles restreints à leurs dossiers.
 - Stockage : chemin `concession_id/objet/id/fichier`, politique d'accès identique à la table, URL signées courtes (R-03).
-- Webhooks de paiement : signature vérifiée, idempotence par référence de transaction, journalisés.
+- Paiements : aucun webhook ni API de paiement en V1 (DEC-009). Saisie manuelle, référence de transaction unique par concession, validation par un responsable, journal d'audit ; plafond mobile money par transaction lu dans `parametres_legaux` (EX-067).
 
 ## 7. Hors ligne mobile
 Identifiants générés sur le téléphone (uuid), file locale, envoi idempotent ; le serveur refuse un état des lieux en conflit et l'app le signale (EX-081). Choix de la bibliothèque de synchronisation : BK-003 / BK-006.
 
 ## 8. Points ouverts
 - Q1 (pile) conditionne `apps/` ; le schéma reste valable pour l'option B (Laravel + Filament).
-- Plafonds mobile money pour les gros acomptes (BK-004).
+- Plafond mobile money : 2 000 000 FCFA par transaction directe, déclaré par Moussa (DEC-009), à saisir dans `parametres_legaux` ; à rapprocher de l'instruction BCEAO citée par BK-004 (à confirmer).
+- Supabase : intégration repoussée en fin de projet, rôles `anon`/`authenticated`/`service_role` inclus (DEC-010).
 - Paramètres légaux : TVA, âge des véhicules importés, mentions de facture (BK-005, classe C).

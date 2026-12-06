@@ -69,12 +69,16 @@ Automatisation : SQL (pgTAP ou scripts d'assertion, modèle dans `jaraaf/auto-bi
 | EX-062 | Clôture de caisse : écart entre théorique et compté justifié avant validation |
 | EX-063 | Balance âgée des créances (0-30, 31-60, 61-90, +90) cohérente avec les échéances |
 | EX-064 | Une référence de transaction mobile money ne peut être enregistrée qu'une fois |
+| EX-065 | Un chèque suit ses statuts (reçu, déposé, encaissé, impayé, annulé) ; il n'est jamais supprimé ; le paiement n'est compté encaissé qu'à l'encaissement |
+| EX-066 | Pour une vente ou une réservation : acomptes (Wave ou autre mode), reliquat restant et solde cohérents dans la fiche et dans le rapport |
+| EX-067 | Le plafond mobile money par transaction est lu dans `parametres_legaux` (source, date) ; un montant supérieur est refusé avec un message ; aucune valeur en dur |
+| EX-068 | Un paiement saisi à la main (montant, référence, capture) n'est compté qu'après validation par un responsable ; la saisie et la validation sont journalisées |
 
 ## M4 Importations
 | Id | Critère |
 |---|---|
 | EX-070 | Coût de revient en FCFA = somme des composantes ; devise, taux et date du taux conservés |
-| EX-071 | Contrôle d'âge du véhicule selon `parametres_legaux` (valeur à confirmer) avec message clair |
+| EX-071 | Contrôle d'âge du véhicule selon `parametres_legaux` (valeur à confirmer) avec message clair ; ne s'applique qu'à l'import : revente, achat-vente et dépôt-vente de véhicules déjà au Sénégal sans limite d'âge (DEC-011) |
 | EX-072 | Le client voit l'étape de son dossier et rien d'autre |
 
 ## M14 Mobile

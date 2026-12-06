@@ -34,11 +34,11 @@ Mis à jour : 2026-12-06 (bilan de projet).
 - [x] Téléphones de l'équipe : Android d'entrée de gamme en majorité, quelques iPhone (BK-006 §5 bis)
 
 ## Questions ouvertes issues des benchmarks
-1. Rôles Supabase (`anon`, `authenticated`, `service_role`) et schéma `auth` absents du Postgres Docker nu : ADR à écrire (touche ADR-002 et ADR-003).
-2. Hors ligne : file d'envoi locale ou PowerSync (licence FSL) : décision Moussa.
-3. Paiement V1 : Wave Business en direct ou agrégateur (PayDunya, Flutterwave) : décision Moussa avec les porteurs.
-4. Import : limite d'âge du véhicule (décret du 24/10/2025) et règle de l'année 2016 : à vérifier auprès des Douanes ; TVA et régime de la marge : classe C, « à confirmer ».
-5. Version du SDK Expo (BK-003 : 56 en bêta ; BK-006 : 56 sorti) : à recouper avant l'essai.
+Tranchées par Moussa le 2026-12-06 : paiement (DEC-009 : saisie manuelle, pas d'agrégateur), Supabase repoussé en fin de projet (DEC-010, rôles `anon`/`authenticated` inclus), limite d'âge réservée à l'import (DEC-011).
+1. Hors ligne : file d'envoi locale ou PowerSync (licence FSL) : décision Moussa.
+2. Import : décret du 24/10/2025 (10 ans) et règle de l'année 2016 : à vérifier auprès des Douanes ; TVA et régime de la marge : classe C, « à confirmer ».
+3. Plafond mobile money de 2 000 000 FCFA : à saisir dans `parametres_legaux` ; BK-004 cite une instruction BCEAO qui parle d'avoirs de 4 M FCFA : à rapprocher.
+4. Version du SDK Expo (BK-003 : 56 en bêta ; BK-006 : 56 sorti) : à recouper avant l'essai.
 
 ## À faire (Moussa)
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.

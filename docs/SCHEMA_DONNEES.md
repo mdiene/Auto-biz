@@ -2,7 +2,7 @@
 
 Statut : **proposé** (modèle logique détaillé). Les migrations SQL seront écrites par l'agent `base-donnees` après « GO codage », lot par lot (ROAD-01, 03, 10, 40, 50, 60…), chacune avec son retour arrière.
 Base : PostgreSQL 17 local → Supabase (ADR-001, ADR-003 acceptés le 2026-12-05) ; multi-concession par `concession_id` + RLS (ADR-002 accepté). Vue d'ensemble : `docs/ARCHITECTURE.md`. Essai : `jaraaf/auto-biz/bekneeg/tests/essai-pile-sql/`.
-Images des diagrammes : `docs/schema/*.png` (générées depuis ce fichier).
+Images des diagrammes : `docs/schema/*.png` (générées depuis ce fichier ; rendu non régénéré après DEC-009 à DEC-011, voir le résumé de l'agent).
 
 ## Conventions communes (non répétées dans les diagrammes)
 
@@ -89,7 +89,7 @@ erDiagram
   }
   PARAMETRES_LEGAUX {
     uuid id PK
-    text cle "tva, age_max_import..."
+    text cle "tva, age_max_import, plafond_mobile_money_fcfa..."
     text valeur
     text source "obligatoire"
     date date_effet
@@ -460,7 +460,7 @@ erDiagram
     uuid client_id FK "import a la demande"
     uuid vehicule_id FK
     text pays_origine
-    int annee_vehicule "controle via parametres_legaux"
+    int annee_vehicule "seul controle d'age du schema, via parametres_legaux (DEC-011)"
     text etape "commande, preparation, expedie, en_transit, arrive_port, dedouanement, receptionne, annule"
     text conteneur
     text connaissement
@@ -521,6 +521,8 @@ erDiagram
   CLIENTS ||--o{ PAIEMENTS : "regle"
   FACTURES ||--o{ PAIEMENTS : "soldee par"
   CAISSE_SESSIONS ||--o{ PAIEMENTS : "encaisse en especes"
+  PAIEMENTS ||--o| CHEQUES : "rattache"
+  DOCUMENTS ||--o{ PAIEMENTS : "capture"
   CAISSES ||--o{ CAISSE_SESSIONS : "ouvre et clot"
   CAISSE_SESSIONS ||--o{ CAISSE_MOUVEMENTS : "enregistre"
   VENTES ||--o| ECHEANCIERS : "a temperament"
@@ -537,11 +539,24 @@ erDiagram
     uuid objet_id
     bigint montant_fcfa
     text mode "especes, virement, cheque, wave, orange_money, free_money"
-    text reference_transaction "unique si mobile money"
+    text reference_transaction "saisie a la main, unique par concession"
+    uuid capture_document_id FK "DOCUMENTS : capture ou justificatif"
     date paye_le
-    uuid auteur_id
+    uuid saisi_par
+    uuid valide_par "responsable, different de saisi_par"
+    timestamptz valide_le "NULL = ne compte pas encore"
     timestamptz annule_le "jamais supprime"
     text motif_annulation
+  }
+  CHEQUES {
+    uuid id PK
+    text numero
+    text banque
+    text tireur
+    bigint montant_fcfa
+    date echeance_le
+    text statut "recu, depose, encaisse, impaye, annule"
+    uuid paiement_id FK "paiement rattache"
   }
   CAISSES {
     uuid id PK
@@ -598,6 +613,12 @@ erDiagram
   }
 ```
 
+Règles de paiement (DEC-009, EX-065 à EX-068) :
+- Aucun webhook ni API de paiement : le paiement est saisi à la main (montant, mode, `reference_transaction`, capture liée à `documents`) par `saisi_par`, puis validé par un responsable (`valide_par`, `valide_le`). Tant que `valide_le` est nul, il ne compte ni dans les soldes ni dans la caisse. Jamais supprimé : annulation tracée (`annule_le`, `annule_par`, `motif_annulation`).
+- `cheques` : changement de `statut` journalisé dans `evenements` (`objet_type = 'cheque'`, R-18) ; jamais supprimé ; clé étrangère composée `(concession_id, paiement_id) → paiements(concession_id, id)` (R-05). RLS comme les autres tables métier (R-01).
+- Plafond mobile money par transaction : aucune constante dans le schéma ni le code. Clé `plafond_mobile_money_fcfa` de `parametres_legaux` (valeur `2000000` FCFA déclarée par Moussa, source « Moussa », `decide_par` = Moussa, `a_confirmer` = vrai, `date_effet` renseignée). Le contrôle de saisie lit cette clé pour les modes `wave`, `orange_money`, `free_money`.
+- Vue `v_soldes_operations` (`security_invoker`, filtrée par RLS) : une ligne par vente ou réservation avec `prix_fcfa`, `acomptes_valides_fcfa` (somme des `paiements` validés et non annulés, `bigint`), `reliquat_fcfa` = prix − acomptes validés. Les acomptes de réservation (Wave ou autre mode) y comptent dès leur validation (EX-066).
+
 Dépenses : `depenses` (catégorie, montant_fcfa, véhicule ou dossier lié, justificatif). Vues de pilotage (M12) : `v_stock`, `v_occupation_location`, `v_marges_vehicules`, `v_creances_agees` (0-30, 31-60, 61-90, +90 jours), `v_dettes_a_payer`, `v_cautions_detenues`, `v_pipeline`, `v_solde_client` (factures − avoirs − encaissements, R-19).
 
 ## 8. Documents et secrétariat (M8, M10)
@@ -651,6 +672,10 @@ Secrétariat aussi : `appels`, `visites`, `courriers` (numéro de registre, sens
 | R-12 pas de chevauchement | `exclude using gist (vehicule_id with =, periode with &&) where (statut <> 'annulee')` | EP-04 |
 | R-17 numérotation | `compteurs` + verrou de ligne | EP-07 (20 créations concurrentes) |
 | R-13 paiement jamais supprimé | pas de droit `delete` ; annulation tracée | à tester (ROAD-50) |
-| EX-064 référence mobile money | `unique (concession_id, reference_transaction) where reference_transaction is not null` | à tester (ROAD-50) |
+| EX-064 référence de transaction | `unique (concession_id, reference_transaction) where reference_transaction is not null` | à tester (ROAD-50) |
+| EX-068 paiement compté après validation | `v_soldes_operations` ne somme que `valide_le is not null and annule_le is null` ; `check (valide_par <> saisi_par)` | à tester (ROAD-50) |
+| EX-065 chèque | `check (statut in (...))`, FK composée vers `paiements`, statut journalisé, pas de droit `delete` | à tester (ROAD-50) |
+| EX-067 plafond mobile money | lu dans `parametres_legaux` (`plafond_mobile_money_fcfa`), jamais en constante | à tester (ROAD-50) |
+| DEC-011 âge | contrôle sur `dossiers_import` seulement ; aucune contrainte d'âge sur `vehicules` (occasion, dépôt-vente, revente) | à tester (ROAD-10) |
 
 Volume : environ 75 tables et 8 vues pour la V1 complète ; le MVP (M0, M1, M5 min., M2, M6, M13) en utilise une trentaine.

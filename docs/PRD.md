@@ -70,13 +70,13 @@ Parcours démontrable : **site → prospect → devis → vente**.
 ### V1 complète (≈ 31 semaines, cible début juillet 2027)
 MVP + :
 - M3 Locations : grille tarifaire, réservations sans chevauchement, cautions séparées, état des lieux photo (PWA puis app), chauffeurs et missions, réservation de location sur le site.
-- M9 Finances : caisse et clôture, paiements (espèces, virement, Wave, Orange Money saisis), créances et échéanciers, balance âgée, dettes fournisseurs, avoirs, exports comptables.
+- M9 Finances : caisse et clôture, paiements saisis à la main (espèces, virement, chèque avec suivi, Wave ou autre mobile money ; acomptes de réservation et reliquats ; DEC-009), créances et échéanciers, balance âgée, dettes fournisseurs, avoirs, exports comptables.
 - M4 Importations : dossiers, étapes, frais en devise, coût de revient, suivi par le client.
 - M7 SAV, M10 Documents et signature simple, M8 Secrétariat, M12 Tableaux de bord et notifications.
 - M14 phase B : app Expo terrain (patron, état des lieux hors ligne, chauffeurs).
 
 ### V2 (après la V1)
-Paiement en ligne Wave / Orange Money via agrégateur ; app client (M14 phase C) ; site en anglais ; OCR des pièces à la demande ; détourage automatique des miniatures (BK-013) ; télématique GPS ; ouverture d'une 2ᵉ concession réelle.
+Paiement en ligne (aucun agrégateur prévu pour l'instant, DEC-009) ; app client (M14 phase C) ; site en anglais ; OCR des pièces à la demande ; détourage automatique des miniatures (BK-013) ; télématique GPS ; ouverture d'une 2ᵉ concession réelle.
 
 ### Hors périmètre
 Paie et déclarations sociales ; comptabilité certifiée et télédéclarations ; stock de pièces détachées ; marketplace ouverte à d'autres vendeurs ; 3D temps réel sur tout le catalogue ; tout traitement par IA en tâche de fond.
@@ -98,7 +98,7 @@ Chaque récit renvoie à ses critères de recette (`docs/RECETTE.md`).
 4. Au retour, les différences sont signalées ; la retenue sur caution est justifiée et validée ; la caution n'entre jamais dans les recettes (R-14).
 
 **P3. Un import suivi comme un colis**
-1. Le responsable import crée le dossier, saisit les frais en devise avec taux et date (EX-070) ; l'âge du véhicule est contrôlé selon `parametres_legaux` (EX-071, valeur à confirmer).
+1. Le responsable import crée le dossier, saisit les frais en devise avec taux et date (EX-070) ; l'âge du véhicule est contrôlé selon `parametres_legaux` (EX-071, valeur à confirmer), à l'import seulement : aucune limite d'âge pour revente, achat-vente ni dépôt-vente de véhicules déjà au Sénégal (DEC-011).
 2. Le client voit l'étape, l'arrivée estimée, ses documents et ses acomptes, rien d'autre (EX-072).
 
 **P4. La matinée du patron**
@@ -128,7 +128,7 @@ Le détail par module (M0 à M15) est dans le CDC v2 §3, les règles de gestion
 | Performance | back-office < 1 s (p95) ; recherche catalogue < 300 ms ; site : Core Web Vitals ci-dessus sur mobile 4G |
 | Réseau | conçu pour 3G/4G irrégulière ; état des lieux et missions hors ligne avec synchronisation sans perte |
 | Disponibilité | 99,5 % mensuel (cible) ; RPO 24 h, RTO 4 h ; restauration testée chaque trimestre |
-| Sécurité | 2FA patron et comptable ; documents sensibles en stockage privé, URL signées courtes ; webhooks signés ; journal d'audit |
+| Sécurité | 2FA patron et comptable ; documents sensibles en stockage privé, URL signées courtes ; paiements validés par un responsable ; journal d'audit |
 | Données personnelles | consentement, durée de conservation, droit d'accès ; conformité à la loi sénégalaise et déclaration à la CDP **à confirmer** (G4, `aegis-conformite-app`) |
 | Accessibilité | WCAG 2.2 AA ; `prefers-reduced-motion` respecté ; modes jour et nuit |
 | Volumes | 50 véhicules et 10 utilisateurs par concession ; dimensionné pour 50 concessions |
@@ -148,9 +148,9 @@ Le détail par module (M0 à M15) est dans le CDC v2 §3, les règles de gestion
 | Pile A : Next.js + Postgres → Supabase + Expo (Q1, ADR-001) | option B Laravel + Filament sur Postgres ; le modèle de données reste valable |
 | Multi-concession dès le schéma (Q2) | sinon refonte coûteuse plus tard |
 | PWA puis app Expo terrain (Q3) | sinon responsive seulement, état des lieux hors ligne plus faible |
-| Paiement en ligne en V2 (Q4) | V1 : saisie du mode et de la référence de transaction |
+| Paiement saisi à la main, sans agrégateur ni API (Q4, DEC-009) | le client paie sur son téléphone, le personnel saisit montant, référence et validation ; plafond mobile money 2 000 000 FCFA lu dans `parametres_legaux` |
 | Photos, textes, logo fournis par les porteurs (Q5, RSK-06) | site retardé ou générique |
-| Contrat Orange Money, WhatsApp Business (BK-004) | Wave d'abord, saisie manuelle |
+| WhatsApp Business (BK-004) | SMS et e-mail en repli ; paiements : saisie manuelle (DEC-009) |
 | Paramètres légaux sourcés (TVA, mentions de facture, âge des imports) | facturation bloquée sur ces points (classe C) |
 
 ## 11. Risques principaux
@@ -159,7 +159,7 @@ Registre complet : `docs/cadrage/RISQUES.md`. Les trois qui pèsent le plus sur 
 
 ## 12. Questions ouvertes (à trancher avec les porteurs)
 
-`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16 : **réponses par défaut adoptées par Moussa le 2026-12-05** (DEC-008). Pile A, multi-concession dès la V1, PWA puis app terrain, paiement en ligne en V2, charte provisoire « auto-biz » ; à confirmer avec les porteurs, chaque changement passe par une décision datée. Avant M3 : Q8 (conditions de location). Avant M9 : Q14 (régime fiscal, mentions de facture).
+`docs/QUESTIONS_PROPRIETAIRE.md`, Q1 à Q16 : **réponses par défaut adoptées par Moussa le 2026-12-05** (DEC-008). Pile A, multi-concession dès la V1, PWA puis app terrain, paiement saisi à la main sans agrégateur (DEC-009), Supabase en fin de projet (DEC-010), charte provisoire « auto-biz » ; à confirmer avec les porteurs, chaque changement passe par une décision datée. Avant M3 : Q8 (conditions de location). Avant M9 : Q14 (régime fiscal, mentions de facture).
 
 ## 13. Jalons
 

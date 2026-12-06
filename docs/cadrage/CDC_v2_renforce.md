@@ -68,7 +68,7 @@ Ordre révisé (voir `ROADMAP.md`) : **M0 → M5 minimal → M1 → M13 V1 → M
 
 ### M4 — Importations [v1 + compléments]
 - **[v1]** Dossier (fournisseur, pays d'origine, véhicule), commande, facture, devise, taux de change, étapes (commandé → préparation → expédié → en transit → arrivé au port → dédouanement → réceptionné ou annulé), frais (transport, assurance, transit, douane, manutention), documents (facture, connaissement, documents douaniers), coût de revient en FCFA, réception, alertes de retard et de dépassement de budget.
-- **[+]** **Contrôle de l'âge du véhicule** à l'importation selon la réglementation en vigueur (la veille web signale un décret de 2025 qui fixerait la limite à 10 ans pour les véhicules particuliers : **à confirmer** sur source officielle, valeur dans `parametres_legaux`).
+- **[+]** **Contrôle de l'âge du véhicule** à l'importation selon la réglementation en vigueur (la veille web signale un décret de 2025 qui fixerait la limite à 10 ans pour les véhicules particuliers : **à confirmer** sur source officielle, valeur dans `parametres_legaux`). S'applique **à l'import seulement** : aucune limite d'âge pour la revente, l'achat-vente et le dépôt-vente de véhicules déjà au Sénégal (DEC-011).
 - **[+]** **Import à la demande pour un client** : le client commande un véhicule, verse un acompte, suit les étapes sur son espace (comme un suivi de colis).
 - **[+]** Transitaire et numéro de dossier en douane ; numéro de conteneur et lien de suivi du transporteur.
 - **[+]** Estimateur de coût d'import (outil interne et, si validé, simulateur public avec mention « estimation non contractuelle »).
@@ -104,7 +104,8 @@ Ordre révisé (voir `ROADMAP.md`) : **M0 → M5 minimal → M1 → M13 V1 → M
 - **[+]** **Créances clients** : échéanciers de paiement (vente à tempérament), relances automatiques (WhatsApp/SMS/e-mail, modèles validés), **balance âgée** (0-30, 31-60, 61-90, +90 jours).
 - **[+]** **Dettes fournisseurs** : factures fournisseurs (import, garages, transitaires), échéances, paiements, solde par fournisseur.
 - **[+]** **Avoirs** : avoirs clients (remboursement, geste commercial, annulation) liés à une facture ; avoirs fournisseurs.
-- **[+]** Rapprochement des paiements mobile money (import du relevé ou webhook) ; un paiement = une référence de transaction unique.
+- **[+]** Paiements saisis à la main, sans agrégateur ni API (DEC-009) : le client paie sur son téléphone (Wave ou autre), le personnel saisit montant, référence et capture, un responsable valide ; un paiement = une référence de transaction unique. Rapprochement avec le relevé en import de fichier.
+- **[+]** Achat de véhicule : espèces, virement ou chèque ; **suivi des chèques** (reçu, déposé, encaissé, impayé). Acomptes de réservation et reliquats par vente ; plafond mobile money de 2 000 000 FCFA par transaction directe lu dans `parametres_legaux`.
 - **[+]** Export comptable (CSV/Excel) au format attendu par le cabinet comptable ; plan de comptes simplifié paramétrable.
 - **[v1]** Règle : outil de gestion interne, ne remplace ni un logiciel comptable certifié ni les obligations fiscales. Tout taux (TVA, retenues) vit dans `parametres_legaux` (classe C).
 
@@ -134,7 +135,7 @@ Détail des fonctions et de la direction visuelle : voir §5.
 - Authentification biométrique, notifications push, mode hors ligne, mises à jour à distance.
 
 ### M15 — Intégrations [+]
-- Paiement : Wave (Checkout et Payout documentés publiquement selon la veille), Orange Money (contrat requis), agrégateur à choisir (BK-004).
+- Paiement : aucune intégration ni agrégateur pour l'instant (DEC-009) ; saisie manuelle (M9). Les pistes de BK-004 (Wave Business, PayDunya, Flutterwave) restent en réserve.
 - Messagerie : WhatsApp Business API (facturation au message, à confirmer), SMS, e-mail transactionnel.
 - Cartographie (agences, missions chauffeur), calendrier (iCal), export comptable.
 - Option V2 : télématique GPS des véhicules de location.
@@ -192,7 +193,7 @@ Détail des fonctions et de la direction visuelle : voir §5.
 | Volumes | — | 50 véhicules, 10 utilisateurs par concession ; dimensionné pour 50 concessions, 5 000 véhicules, 50 000 photos |
 | Temps de réponse | — | pages back-office < 1 s (p95) ; recherche catalogue < 300 ms côté serveur |
 | Disponibilité | hébergement fiable, HTTPS | 99,5 % mensuel visé ; RPO 24 h (sauvegarde quotidienne chiffrée + point dans le temps si offre Supabase le permet), RTO 4 h ; restauration testée chaque trimestre |
-| Sécurité | auth, autorisations, CSRF, hachage | + RLS, 2FA patron/comptable, URL signées pour documents, limitation de débit, journal d'audit, webhooks signés, revue `securite` à chaque lot C |
+| Sécurité | auth, autorisations, CSRF, hachage | + RLS, 2FA patron/comptable, URL signées pour documents, limitation de débit, journal d'audit, paiements validés par un responsable, revue `securite` à chaque lot C |
 | Données personnelles | — | conformité à la loi sénégalaise sur les données personnelles et déclaration à la CDP (à confirmer), consentement, durée de conservation, droit d'accès |
 | Réseau | connexion requise | conçu pour 3G/4G irrégulière : pages légères, images adaptatives, hors ligne mobile |
 | Tests | — | unitaires, intégration SQL/RLS, E2E web (Playwright), recette par module (`EX-`) |
