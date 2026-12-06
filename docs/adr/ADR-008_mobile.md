@@ -8,7 +8,7 @@ ADR-001 retient Expo dans un monorepo TypeScript. Moussa précise (2026-12-06) q
 ## Décision proposée
 1. **Patron, terrain, chauffeurs** : Expo (React Native, TypeScript), qui partage les types et la validation du monorepo (ADR-001). Version du SDK épinglée, montée de version planifiée par semestre (S2, S3).
 2. **Clients** : PWA d'abord (zéro installation, lien WhatsApp). Une PWA seule ne suffit pas sur le terrain : sur iPhone, push et tâches de fond sont limités (S6).
-3. **Hors ligne** : file d'envoi locale persistante, sur deux ou trois flux seulement (état des lieux photo, saisie de prospect, frais chauffeur). Photos compressées avant envoi, envoi idempotent, conflit signalé et jamais écrasé en silence (règles `.claude/rules/mobile.md`). Le dernier écrit gagne sauf pour les finances. Le comportement en arrière-plan reste **à tester** avant de figer l'état des lieux.
+3. **Hors ligne** : file d'envoi locale persistante, sur deux ou trois flux seulement (état des lieux photo, saisie de prospect, frais chauffeur), ouverts un à un : même un produit établi (Fleetio Go) limite le hors ligne aux seules inspections (S5). Photos compressées avant envoi, envoi idempotent, conflit signalé et jamais écrasé en silence (règles `.claude/rules/mobile.md`). Le comportement en arrière-plan reste **à tester** avant de figer l'état des lieux.
 4. **Essai avant de figer** : l'état des lieux hors ligne est essayé sur un Android d'entrée de gamme (essai hors ligne photo, hors périmètre de ce lot).
 
 ## Alternatives écartées
