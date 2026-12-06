@@ -1,9 +1,11 @@
 # Tableau de bord : auto-biz
 
-Mis à jour : 2026-12-05 (session de cadrage initiale).
+Mis à jour : 2026-12-06 (bilan de projet).
 
 ## État
-- Porte courante : **G0-G1** (recherche, benchmark). Aucun code produit.
+- Porte courante : **G4 faite (brouillon)**, en attente de validation par Moussa avant G5. Aucun code produit.
+- Décisions : réponses par défaut Q1 à Q16 adoptées (DEC-008) ; ADR-001 à ADR-003 acceptés.
+- Trousse Tabax : installée sur le poste (`.claude/settings*.json`, `.scratch/`, `.xamxam/`) mais non commitée ; commande de vérification rapide et carte Xamxam à renseigner.
 - Trousse Tabax : non installée (conteneur cloud sans PowerShell ni `C:\IT-Mozaic`). À faire par Moussa sur son poste.
 
 ## Fait
@@ -24,6 +26,10 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 - [x] Architecture et modèle de données logique (G4, brouillon, ~70 tables par module, clés composées) → `docs/ARCHITECTURE.md`
 - [x] Maquettes v0 des fonctionnalités et captures par l'agent designer → `maquettes/index.html`, `maquettes/captures/`
 
+- [x] G4 : schéma de données détaillé par domaine, 8 diagrammes → `docs/schema/`, `docs/SCHEMA_DONNEES.md`
+- [x] Cadrage : réponses par défaut Q1 à Q16 adoptées (DEC-008), ADR-001 à 003 acceptés → `docs/adr/`
+- [x] Bëkk-néeg BK-011 (suggestions design) et BK-012 (emplacements photos) ; BK-014 : analyse externe du PRD et du schéma G4, 6 correctifs retenus
+
 ## À faire (Moussa)
 1. Lire `docs/cadrage/00_ETAPE0_BRIEF.md` et donner le feu vert G0.
 2. Répondre aux questions Q1 à Q5 de `docs/QUESTIONS_PROPRIETAIRE.md` (avec les porteurs).
@@ -33,5 +39,7 @@ Mis à jour : 2026-12-05 (session de cadrage initiale).
 6. Après `maj-depot` : reporter dans les fichiers de la trousse les règles propres à auto-biz si `REVIEW.md` ou `.scratch\skills.md` ont été remplacés (sauvegarde indiquée par l'installateur) ; compléter `.scratch\host-profile.md`. Si `jaraaf.ps1 proposer` refuse une fiche BK, la recréer par `jaraaf.ps1 idee`. BK-011 et BK-012 sont déjà chez le designer : à régulariser par Jaraaf.
 
 ## Prochaines étapes (orchestrateur)
-- Après retour des benchmarks : `benchmarks/BK-00x.md` notés, recommandation, ADR-001 accepté ou modifié.
-- Essai de pile G1 selon le protocole, puis PRD (G2).
+- Moussa : feu vert G0 formel (non tracé dans le dépôt), validation de G2 (PRD) à G4 (schéma), puis « GO codage ».
+- Commiter la trousse Tabax après relecture de `.claude/settings.json` ; renseigner `.scratch/scratch.config.json` et la carte Xamxam.
+- Premier lot envisagé : échafaudage de la pile (ADR-001) et migrations par l'agent `base-donnees`, avec retours arrière.
+- Chiffres légaux et fiscaux (Q9, Q14, classe C) : rester « à confirmer » dans `parametres_legaux` jusqu'à décision de Moussa.

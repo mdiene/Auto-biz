@@ -22,3 +22,13 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 .claude/HANDOFF*.md
+
+# scratch
+.scratch/worktrees/
+.scratch/inbox/
+.scratch/reports/
+.scratch/merge-queue.jsonl
+.scratch/.consolidation.lock
+.scratch/lots/
+.scratch/accords/
+.scratch/revues/

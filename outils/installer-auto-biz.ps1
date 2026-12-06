@@ -29,6 +29,7 @@ $kit = Join-Path $Racine 'scratch-kit'
 $version = Join-Path $kit 'VERSION'
 if (-not (Test-Path $version)) { throw "Trousse Tabax absente : $version" }
 $v = (Get-Content $version -Raw).Trim()
+if ($v -match 'kit=(\d+(\.\d+)+)') { $v = $Matches[1] }   # format 0.20 : kit=0.20 method=3.1 ...
 if ([version]$v -lt [version]'0.19') { throw "Tabax $v trop ancienne (0.19 au moins, version avec Xamxam)." }
 Write-Host "Tabax $v trouvée."
 git -C $Depot rev-parse HEAD *> $null
