@@ -2,7 +2,12 @@
 ## Carte (carte.md)
 Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recopier. 80 lignes au plus ; les 10 premières entrent dans l'INDEX.
 - (à remplir)
-## Sujets (0)
+## Sujets (1)
+- [dms-location](sujets/dms-location.md)
 ## Dernières décisions (decisions.md)
 ## Derniers lots (journal/)
+- 2026-12-06 lot BK-005 (87208ab2)
+- 2026-12-06 lot BK-006 (d072cf18)
+- 2026-12-06 lot BK-008 (4a2c3e7c)
+- 2026-12-07 lot BK-002 (cded8fe8)
 ## Leçons actives (0, lecons/)
