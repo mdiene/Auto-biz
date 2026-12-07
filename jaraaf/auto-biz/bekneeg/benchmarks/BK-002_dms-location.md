@@ -20,22 +20,22 @@ Complète BK-001 §3 (non repris ici). Consultation de toutes les sources : **20
 
 | Module | Fonctionnalité | Couvert par CDC v2 | Avis | Version | Source |
 |---|---|---|---|---|---|
-| M3 | Contraventions : saisie manuelle, conducteur retrouvé par date et heure, refacturation, retenue sur caution validée | non (M3 : « frais supplémentaires » seulement) | retenir | V1 | S3 https://rentlysoft.com/en/fines-module ; S1 https://boost.hqrentalsoftware.com/faq |
-| M3 | Remplacement du véhicule en cours de location (panne, accident) : état des lieux des deux véhicules, contrat lié | non (§3 M3 ; schéma : un véhicule par location) | retenir | V1 | S8 https://docs.infor.com/resrent/12.x/en-us/resrentolh/hop1534184386702.html ; S9 https://tomorrows-journey.helpscoutdocs.com/article/216-exchanging-a-vehicle |
-| M3, M5 | Client entreprise : payeur distinct du conducteur, bon de commande ; facture groupée plus tard | partiel (M5 : fiche entreprise) | retenir | V1 (groupée V2) | S1 https://boost.hqrentalsoftware.com/faq |
-| M3, M9 | Location longue durée : échéancier de facturation récurrente | partiel (M3 tarif mois ; échéancier lié aux ventes seules) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
-| M3 | Devis de location converti en réservation sans ressaisie | partiel (devis en M2 ; statut « option » au schéma) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
-| M3 | Règle de retard paramétrable : tolérance, tarif horaire, plafond journalier (tolérance et plafond : proposition) | partiel (M3 « retards, pénalités » ; aucun champ au tarif) | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
+| M3 | Contraventions : saisie manuelle, conducteur retrouvé par date et heure, refacturation, retenue sur caution validée | non (CDC v2 §3 M3 : « frais supplémentaires » seulement) | retenir | V1 | S3 https://rentlysoft.com/en/fines-module ; S1 https://boost.hqrentalsoftware.com/faq |
+| M3 | Remplacement du véhicule en cours de location (panne, accident) : état des lieux des deux véhicules, contrat lié | non (CDC v2 §3 M3 ; schéma : un véhicule par location) | retenir | V1 | S8 https://docs.infor.com/resrent/12.x/en-us/resrentolh/hop1534184386702.html ; S9 https://tomorrows-journey.helpscoutdocs.com/article/216-exchanging-a-vehicle |
+| M3, M5 | Client entreprise : payeur distinct du conducteur, bon de commande ; facture groupée plus tard | partiel (CDC v2 §3 M5 : fiche entreprise) | retenir | V1 (groupée V2) | S1 https://boost.hqrentalsoftware.com/faq |
+| M3, M9 | Location longue durée : échéancier de facturation récurrente | partiel (CDC v2 §3 M3 : tarif au mois ; §3 M9 : échéanciers pour la vente seule) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
+| M3 | Devis de location converti en réservation sans ressaisie | partiel (CDC v2 §3 M2 : devis de vente ; statut « option » au schéma) | retenir | V1 | S1 https://boost.hqrentalsoftware.com/faq |
+| M3 | Règle de retard paramétrable : tolérance, tarif horaire, plafond journalier (tolérance et plafond : proposition) | partiel (CDC v2 §3 M3 : « retards, pénalités » ; aucun champ au tarif) | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
 | M3 | Durée minimale et jours sans départ ni retour | non (CDC v2 §3 M3 : tarifs sans cette règle) | retenir | V1 | S2 https://www.odoo.com/documentation/18.0/applications/sales/rental.html |
-| M1 | Dépôt-vente : frais refacturés au déposant (préparation, annonce) déduits du reversement | partiel (M1 : commission seule) | retenir, à arbitrer | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
-| M1, M10 | Relevé de vente et de reversement remis au déposant (PDF) | partiel (M1 « reversement ») | retenir | V1 | S5 https://help.dealersolutions.com.au/Accounting/net_selling_price.htm |
+| M1 | Dépôt-vente : frais refacturés au déposant (préparation, annonce) déduits du reversement | partiel (CDC v2 §3 M1 : commission seule) | retenir, à arbitrer | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
+| M1, M10 | Relevé de vente et de reversement remis au déposant (PDF) | partiel (CDC v2 §3 M1 : « reversement ») | retenir | V1 | S5 https://help.dealersolutions.com.au/Accounting/net_selling_price.htm |
 | M1 | Fin de mandat sans vente : alerte, restitution signée, état du véhicule | partiel (CDC v2 §3 M1 : provenance dépôt-vente ; date de fin de mandat au schéma) | retenir | V1 | S4 https://help.dealersolutions.com.au/Accounting/the_lifecycle_of_a_consignment.htm |
 | M1 | Préparation avant vente : tâches, coût approuvé, jours jusqu'à « disponible » (réutiliser tâches et coûts) | partiel (CDC v2 §3 M1 : statut « en préparation », coûts) | retenir | V1 | S6 https://www.vauto.com/irecon/ |
-| M2, M8 | Registre d'essai : véhicule, permis contrôlé, kilométrage départ et retour, avis du client | partiel (§5 « Demander un essai » ; rendez-vous) | retenir | V1 | S7 https://keyloop.com/products/keyloop-autoline-dms |
-| M7 | Sinistre hors location (essai, mission, parc) | partiel (M7 : sinistres de location ; schéma lié à `locations`) | retenir | V1 | S10 https://www.odoo.com/documentation/18.0/applications/hr/fleet.html |
-| M3, M6 | Apporteur d'affaires en location (hôtel, agence) et sa commission | non (commissions en vente seulement) | retenir si les porteurs le pratiquent | V2 | S1 https://boost.hqrentalsoftware.com/faq |
+| M2, M8 | Registre d'essai : véhicule, permis contrôlé, kilométrage départ et retour, avis du client | partiel (CDC v2 §5 : « Demander un essai » ; §3 M8 : rendez-vous) | retenir | V1 | S7 https://keyloop.com/products/keyloop-autoline-dms |
+| M7 | Sinistre hors location (essai, mission, parc) | partiel (CDC v2 §3 M7 : sinistres de location ; schéma lié à `locations`) | retenir | V1 | S10 https://www.odoo.com/documentation/18.0/applications/hr/fleet.html |
+| M3, M6 | Apporteur d'affaires en location (hôtel, agence) et sa commission | non (CDC v2 §3 M2 : commissions en vente ; §3 M3 et M6 : aucun apporteur) | retenir si les porteurs le pratiquent | V2 | S1 https://boost.hqrentalsoftware.com/faq |
 | M15 | Amendes détectées dans des bases publiques et débit automatique de carte | non (CDC v2 §3 M3 et M15) | écarter (aucun agrégateur, DEC-009 ; pas de base sénégalaise vérifiée) | - | S3 https://rentlysoft.com/en/fines-module |
-| M15 | Péages automatiques, tarification dynamique, coupons, distribution multi-canal | non (saisons en M3) | écarter (échelle ; marketplace hors périmètre) | - | S1 https://boost.hqrentalsoftware.com/faq |
+| M15 | Péages automatiques, tarification dynamique, coupons, distribution multi-canal | non (CDC v2 §3 M3 : saisons seules ; §3 M15) | écarter (échelle ; marketplace hors périmètre) | - | S1 https://boost.hqrentalsoftware.com/faq |
 | M1 | Priorisation de la préparation par IA et cotes de marché (analyse : non lu dans le résumé de S6) | non (CDC v2 §3 M1 ; PRD §5 hors périmètre) | écarter (IA hors périmètre) | - | S6 https://www.vauto.com/irecon/ |
 
 Points à porter au schéma (analyse, à arbitrer par `base-donnees` et Moussa, classe C si migration ou RLS) :
@@ -60,7 +60,7 @@ Grille commune (produits cités, repères seulement, aucun à intégrer) :
 |---|---|---|
 | 1 | Encaissé du jour (validé, non annulé, hors cautions) | `paiements` : `montant_fcfa`, `paye_le`, `valide_le`, `annule_le` |
 | 2 | Créances échues par tranche d'âge | `v_creances_agees` |
-| 3 | Dettes à payer sous 7 jours | `v_dettes_a_payer` (`factures_fournisseurs.echeance`) |
+| 3 | Dettes échues et à échoir sous 7 jours | `v_dettes_a_payer` (`factures_fournisseurs.echeance`) |
 | 4 | Cautions détenues | `v_cautions_detenues` (`cautions_mouvements`) |
 | 5 | Taux d'occupation (jours loués / jours louables) | `v_occupation_location` (`locations.periode`, `vehicules.usage`, `evenements` pour la maintenance) |
 | 6 | Retours en retard (fin dépassée, encore en cours) | `locations.statut`, `locations.periode`, `location_avenants` |
